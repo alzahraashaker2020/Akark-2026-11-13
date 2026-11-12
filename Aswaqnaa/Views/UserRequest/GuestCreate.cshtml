@@ -1,0 +1,18 @@
+﻿@model AswaqnaDAL.ViewModels.GuestInterestViewModel
+@using AswaqnaDAL.Resources
+@{ViewData["Title"]=Labels.GuestInterest;}
+<section class="bf-interests"><div class="bf-interest-shell bf-interest-narrow">
+<a asp-controller="Home" asp-action="SingleDetails" asp-route-id="@Model.OrderId" class="bf-interest-back">@Labels.PropertyViewDetails</a>
+<header><span class="bf-interest-eyebrow">@Labels.GuestInterest</span><h1>@(Model.InterestType==2?Labels.InterestBuy:Labels.InterestRent)</h1><p>@Labels.GuestIntro</p></header>
+<div class="bf-interest-panel"><h2>@Model.OrderTitle</h2>
+<form asp-action="GuestCreate" method="post">
+<div asp-validation-summary="All" class="text-danger" role="alert"></div>
+<input type="hidden" asp-for="OrderId"/><input type="hidden" asp-for="FormProof"/>
+<div class="bf-guest-honeypot" aria-hidden="true"><label for="Website">Website</label><input id="Website" name="Website" tabindex="-1" autocomplete="off" /></div>
+<label asp-for="ContactName"></label><input asp-for="ContactName" autocomplete="name" maxlength="100" class="form-control"/><span asp-validation-for="ContactName" class="text-danger"></span>
+<label asp-for="ContactPhone"></label><input asp-for="ContactPhone" autocomplete="tel" type="tel" dir="ltr" maxlength="24" class="form-control"/><span asp-validation-for="ContactPhone" class="text-danger"></span>
+<label asp-for="ContactEmail"></label><input asp-for="ContactEmail" autocomplete="email" type="email" dir="ltr" maxlength="254" class="form-control"/><span asp-validation-for="ContactEmail" class="text-danger"></span>
+<label asp-for="Message"></label><textarea asp-for="Message" rows="3" maxlength="2000" class="form-control"></textarea><span asp-validation-for="Message" class="text-danger"></span>
+<label class="bf-guest-consent"><input asp-for="ContactConsent" required/><span>@Labels.GuestConsent</span></label><span asp-validation-for="ContactConsent" class="text-danger"></span>
+<button class="bf-interest-primary" type="submit">@Labels.GuestSubmit</button>
+</form></div></div></section>

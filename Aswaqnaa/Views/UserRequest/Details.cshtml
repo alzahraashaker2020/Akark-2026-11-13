@@ -1,0 +1,61 @@
+﻿@model AswaqnaDAL.ViewModels.UserRequestThreadViewModel
+@using AswaqnaDAL.Resources
+@using Aswaqnaa.Help
+@{var request=Model.Request;ViewData["Title"]=Labels.InterestConversation;Layout="~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";}
+<section class="bf-interests"><div class="bf-interest-shell">
+<a asp-action="Index" class="bf-interest-back">@Labels.InterestBack</a>
+<header><div class="bf-interest-tags"><span class="bf-interest-state state-@request.State">@UserRequestPresentation.Status(request)</span><span>@UserRequestPresentation.Kind(request)</span></div><h1>@(request.OrderTitle??request.Order?.Title??Labels.InterestDeletedListing)</h1><p>@Labels.InterestCustomer: @UserRequestPresentation.CustomerName(request) · @Labels.InterestMerchant: @UserRequestPresentation.Name(request.Client?.User)</p>
+@if(Model.ListingVisible){<a asp-controller="Home" asp-action="SingleDetails" asp-route-id="@request.OrderId" class="bf-interest-back">@Labels.PropertyViewDetails</a>}
+</header>
+@if(TempData["InterestMessage"]!=null){<div class="alert alert-success" role="status">@TempData["InterestMessage"]</div>}
+<div asp-validation-summary="All" class="text-danger" role="alert"></div>
+@if(!Model.ListingVisible){<p class="bf-interest-notice">@(request.OrderId.HasValue?Labels.InterestInactive:Labels.InterestDeletedListing)</p>}
+@if(Model.IsAdmin){<p class="bf-interest-notice">@Labels.InterestAdminReadOnly</p>}
+@if(request.IsInterest && !Model.BeforeMessageId.HasValue){<a asp-action="Details" asp-route-id="@request.RequestId" class="bf-interest-notice bf-interest-update" hidden data-interest-updates-url="@Url.Action("Updates","UserRequest",new{id=request.RequestId})" data-last-message="@(Model.Messages.LastOrDefault()?.Id??0)" data-last-event="@(Model.Events.LastOrDefault()?.Id??0)" data-status="@request.State">@Labels.InterestNewUpdates</a>}
+@if(!string.IsNullOrWhiteSpace(request.ContactPhone)){<div class="bf-interest-panel"><h2>@Labels.GuestContactDetails</h2><p>@request.ContactName</p><p><a href="tel:@request.ContactPhone" dir="ltr">@request.ContactPhone</a></p>@if(!string.IsNullOrWhiteSpace(request.ContactEmail)){<p><a href="mailto:@request.ContactEmail" dir="ltr">@request.ContactEmail</a></p>}@if(!request.UserId.HasValue){<p class="bf-interest-note">@Labels.GuestContactHelp</p>}</div>}
+<div class="bf-interest-thread-grid">
+<main class="bf-interest-panel"><div class="bf-interest-chat-title"><h2>@Labels.InterestConversation</h2><a asp-action="Details" asp-route-id="@request.RequestId">@Labels.InterestRefresh</a></div>
+@if(!request.IsInterest){<p class="bf-interest-notice">@Labels.InterestLegacy</p><p class="bf-interest-message-body">@request.Message</p>@if(!string.IsNullOrWhiteSpace(request.ClientReply)){<hr/><p class="bf-interest-message-body">@request.ClientReply</p>}}
+else
+{
+    @if(Model.HasOlder){<a asp-action="Details" asp-route-id="@request.RequestId" asp-route-beforeMessageId="@Model.Messages.First().Id" class="bf-interest-older">@Labels.InterestOlderMessages</a>}
+    @if(Model.BeforeMessageId.HasValue){<a asp-action="Details" asp-route-id="@request.RequestId" class="bf-interest-older">@Labels.InterestLatestMessages</a>}
+    @if(!Model.Messages.Any()){<p class="bf-interest-empty">@Labels.InterestNoMessages</p>}
+    <div class="bf-interest-messages">
+    @foreach(var message in Model.Messages)
+    {
+        <article class="bf-interest-bubble @(message.SenderId==Model.ActorId?"is-own":"")"><div class="bf-interest-message-author">@(message.SenderId.HasValue?UserRequestPresentation.Name(message.Sender):request.ContactName??Labels.GuestSender) <small>@(message.FromClient?Labels.InterestMerchant:Labels.InterestCustomer)</small></div><p class="bf-interest-message-body" dir="auto">@message.Body</p><footer><time datetime="@message.SentOn.ToString("O")">@message.SentOn.ToString("yyyy-MM-dd HH:mm") UTC</time>@if(message.SenderId==Model.ActorId){<span>@(message.ReadOn.HasValue?Labels.InterestRead:Labels.InterestReceived)</span>}</footer></article>
+    }
+    </div>
+    @if(!Model.IsAdmin && request.State<2 && request.UserId.HasValue)
+    {
+        <form asp-action="Send" method="post" class="bf-interest-compose">
+            <input type="hidden" name="RequestId" value="@request.RequestId" /><input type="hidden" name="OperationKey" value="@Model.Reply.OperationKey" />
+            <label for="Body">@Labels.InterestMessage</label><textarea id="Body" name="Body" rows="4" maxlength="2000" required class="form-control" aria-describedby="interest-message-help">@Model.Reply.Body</textarea><small id="interest-message-help">@Labels.InterestMessageHelp</small><button type="submit" class="bf-interest-primary">@Labels.InterestSend</button>
+        </form>
+    }
+    else if(!Model.IsAdmin && request.UserId.HasValue){<p class="bf-interest-notice">@Labels.InterestReadOnly</p>}
+}
+</main>
+<aside>
+@if(request.IsInterest && !Model.IsAdmin)
+{
+    <div class="bf-interest-panel bf-interest-actions">
+        <h2>@Labels.InterestStatus</h2><p>@Labels.InterestCloseHelp</p>
+        @if(Model.IsCustomer)
+        {
+            @if(request.State<2){<form asp-action="ChangeStatus" method="post"><input type="hidden" name="id" value="@request.RequestId" /><input type="hidden" name="status" value="3" /><input type="hidden" name="rowVersion" value="@Convert.ToBase64String(request.RowVersion)" /><button class="bf-interest-secondary" type="submit">@Labels.InterestCancel</button></form>}
+            @if(request.State==3 && Model.ListingVisible){<form asp-action="ChangeStatus" method="post"><input type="hidden" name="id" value="@request.RequestId" /><input type="hidden" name="status" value="0" /><input type="hidden" name="rowVersion" value="@Convert.ToBase64String(request.RowVersion)" /><button class="bf-interest-primary" type="submit">@Labels.InterestReopen</button></form>}
+        }
+        else
+        {
+            @if(request.State==0){<form asp-action="ChangeStatus" method="post"><input type="hidden" name="id" value="@request.RequestId" /><input type="hidden" name="status" value="1" /><input type="hidden" name="rowVersion" value="@Convert.ToBase64String(request.RowVersion)" /><button class="bf-interest-primary" type="submit">@Labels.InterestMarkContacted</button></form>}
+            @if(request.State<2){<form asp-action="ChangeStatus" method="post"><input type="hidden" name="id" value="@request.RequestId" /><input type="hidden" name="status" value="2" /><input type="hidden" name="rowVersion" value="@Convert.ToBase64String(request.RowVersion)" /><button class="bf-interest-secondary" type="submit">@Labels.InterestClose</button></form>}
+        }
+    </div>
+    @if(!Model.BeforeMessageId.HasValue){<form asp-action="MarkRead" method="post" data-interest-read hidden><input type="hidden" name="id" value="@request.RequestId" /><input type="hidden" name="rowVersion" value="@Convert.ToBase64String(request.RowVersion)" /></form>}
+}
+<div class="bf-interest-panel"><h2>@Labels.InterestHistory</h2><ol class="bf-interest-timeline">@foreach(var entry in Model.Events){<li><strong>@UserRequestPresentation.Event(entry.EventType)</strong><span>@Labels.InterestSender: @(entry.ActorId.HasValue?UserRequestPresentation.Name(entry.Actor):request.ContactName??Labels.GuestSender)</span><time>@entry.OccurredOn.ToString("yyyy-MM-dd HH:mm") UTC</time></li>}</ol></div>
+</aside>
+</div>
+</div></section>

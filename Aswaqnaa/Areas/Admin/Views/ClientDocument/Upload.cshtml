@@ -1,0 +1,15 @@
+@using AswaqnaDAL.Resources
+@model AswaqnaDAL.ViewModels.ClientDocumentUploadViewModel
+@{ ViewData["Title"] = Labels.UploadDocument; var ar = System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "ar"; }
+<h1>@Labels.UploadDocument</h1>
+<h2>@(ar ? Model.Requirement.DocumentType.Name : Model.Requirement.DocumentType.NameEn)</h2>
+<p>@Labels.UploadInstructions</p><p>@Labels.MinFiles: @Model.Requirement.MinFiles | @Labels.MaxFiles: @Model.Requirement.MaxFiles | @Labels.MaxFileSizeMB: @Model.Requirement.MaxFileSizeMB</p>
+<p>@Labels.AllowedFormats: @if(Model.Requirement.AllowImages){<span>@Labels.AllowImages </span>} @if(Model.Requirement.AllowPdf){<span>@Labels.AllowPdf</span>}</p>
+<form asp-action="Upload" asp-route-id="@Model.ClientTypeDocumentId" method="post" enctype="multipart/form-data">
+<input type="hidden" asp-for="ClientTypeDocumentId" />
+<div asp-validation-summary="All" class="text-danger" role="alert"></div>
+<div class="form-group"><label asp-for="Files"></label><input asp-for="Files" type="file" multiple class="form-control" accept="@(Model.Requirement.AllowImages ? ".jpg,.jpeg,.png" : "")@(Model.Requirement.AllowImages && Model.Requirement.AllowPdf ? "," : "")@(Model.Requirement.AllowPdf ? ".pdf" : "")" /><span asp-validation-for="Files" class="text-danger"></span></div>
+<div class="form-group"><label asp-for="ExpiryDate"></label>@if(Model.Requirement.RequireExpiryDate){<span> (@Labels.IsRequired)</span>}<input asp-for="ExpiryDate" type="date" class="form-control" /><span asp-validation-for="ExpiryDate" class="text-danger"></span></div>
+<button type="submit" class="btn btn-primary">@Labels.UploadDocument</button> <a asp-action="Index">@Labels.BackToList</a>
+</form>
+@section Scripts { <partial name="~/Views/Shared/_ValidationScriptsPartial.cshtml" /> }

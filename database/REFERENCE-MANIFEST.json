@@ -1,0 +1,513 @@
+{
+  "date": "2026-11-13",
+  "schemaSource": "Current EF Core model with reviewed existing physical FK delete actions",
+  "referenceSource": "Isolated local development database; explicit lookup allowlist",
+  "excluded": "All user/customer and transactional tables; uploaded image names and private audit foreign keys",
+  "tables": [
+    {
+      "table": "ClientTypes",
+      "rows": 4,
+      "privateForeignKeysCleared": []
+    },
+    {
+      "table": "ClientUserRoles",
+      "rows": 4,
+      "privateForeignKeysCleared": []
+    },
+    {
+      "table": "Countres",
+      "rows": 8,
+      "privateForeignKeysCleared": []
+    },
+    {
+      "table": "DocumentTypes",
+      "rows": 3,
+      "privateForeignKeysCleared": []
+    },
+    {
+      "table": "Fields",
+      "rows": 3,
+      "privateForeignKeysCleared": []
+    },
+    {
+      "table": "Industries",
+      "rows": 1,
+      "privateForeignKeysCleared": []
+    },
+    {
+      "table": "PromotionProducts",
+      "rows": 1,
+      "privateForeignKeysCleared": []
+    },
+    {
+      "table": "Role",
+      "rows": 5,
+      "privateForeignKeysCleared": []
+    },
+    {
+      "table": "Subscriptions",
+      "rows": 2,
+      "privateForeignKeysCleared": []
+    },
+    {
+      "table": "TypeOfOrders",
+      "rows": 2,
+      "privateForeignKeysCleared": []
+    },
+    {
+      "table": "Categories",
+      "rows": 3,
+      "privateForeignKeysCleared": []
+    },
+    {
+      "table": "ClientTypeDocuments",
+      "rows": 8,
+      "privateForeignKeysCleared": []
+    },
+    {
+      "table": "Governorates",
+      "rows": 10,
+      "privateForeignKeysCleared": []
+    },
+    {
+      "table": "Subscriptiontypes",
+      "rows": 3,
+      "privateForeignKeysCleared": []
+    },
+    {
+      "table": "Cites",
+      "rows": 5,
+      "privateForeignKeysCleared": []
+    },
+    {
+      "table": "FetureSubscriptions",
+      "rows": 8,
+      "privateForeignKeysCleared": []
+    },
+    {
+      "table": "IndustryCategories",
+      "rows": 0,
+      "privateForeignKeysCleared": []
+    },
+    {
+      "table": "ProductsOrServices",
+      "rows": 2,
+      "privateForeignKeysCleared": []
+    },
+    {
+      "table": "Areaes",
+      "rows": 6,
+      "privateForeignKeysCleared": []
+    },
+    {
+      "table": "ProductFields",
+      "rows": 6,
+      "privateForeignKeysCleared": []
+    },
+    {
+      "table": "ProductData",
+      "rows": 0,
+      "privateForeignKeysCleared": [
+        "clientID",
+        "OrdersId"
+      ]
+    }
+  ],
+  "baselineMigrations": [
+    "20210216132726_test1",
+    "20210216134455_storeg",
+    "20210314130013_Rate",
+    "20210314130618_UserRate",
+    "20210316083404_UseRequest16-03",
+    "20210316084407_UserReq-UpdatMsg",
+    "20210316133321_changeState",
+    "20210316163548_SaveOrders",
+    "20210318131348_ClientSaved",
+    "20210319133205_19-03",
+    "20210321112743_20-03",
+    "20210321124041_21-03",
+    "20210321225213_valueandtotalval2-03",
+    "20210323121342_SavedOrderFlag",
+    "20261101120000_ClientTypes",
+    "20261101170000_ClientTypeLink",
+    "20261101190000_DocumentRequirements",
+    "20261101200000_ClientDocumentUploads",
+    "20261101210000_ClientUsers",
+    "20261101220000_PackageCatalog",
+    "20261101230000_PackageSubscriptions",
+    "20261101233000_OrderPromotions",
+    "20261102010000_UserRequestInterests",
+    "20261102023000_GuestInterests",
+    "20261102040000_OrderHistory",
+    "20261102140000_PackageUpgradeRequests",
+    "20261102190000_AccountSecurity",
+    "20261109190000_AdministrationAccess",
+    "20261111150000_SiteContactSettings"
+  ],
+  "foreignKeyDeleteActions": [
+    {
+      "constraint": "FK_RequestDetails_Requests",
+      "action": "NO ACTION"
+    },
+    {
+      "constraint": "FK_Requests_Users",
+      "action": "NO ACTION"
+    },
+    {
+      "constraint": "FK_RolePrivilage_Privialge_PrivilageID",
+      "action": "CASCADE"
+    },
+    {
+      "constraint": "FK_RolePrivilage_Role_RoleID",
+      "action": "CASCADE"
+    },
+    {
+      "constraint": "FK_SavedOrders_AppUsers_UserId",
+      "action": "NO ACTION"
+    },
+    {
+      "constraint": "FK_SavedOrders_Clients_clientId",
+      "action": "CASCADE"
+    },
+    {
+      "constraint": "FK_SavedOrders_Orders_OrderId",
+      "action": "CASCADE"
+    },
+    {
+      "constraint": "FK_Subscriptiontypes_Subscriptions_SubscriptionId",
+      "action": "CASCADE"
+    },
+    {
+      "constraint": "FK_UserRequestEvents_AppUsers_ActorId",
+      "action": "NO ACTION"
+    },
+    {
+      "constraint": "FK_UserRequestEvents_UserRequests_RequestId",
+      "action": "NO ACTION"
+    },
+    {
+      "constraint": "FK_UserRequestMessages_AppUsers_SenderId",
+      "action": "NO ACTION"
+    },
+    {
+      "constraint": "FK_UserRequestMessages_UserRequests_RequestId",
+      "action": "NO ACTION"
+    },
+    {
+      "constraint": "FK_UserRequests_AppUsers_UserId",
+      "action": "NO ACTION"
+    },
+    {
+      "constraint": "FK_UserRequests_Clients_ClientId",
+      "action": "NO ACTION"
+    },
+    {
+      "constraint": "FK_UserRequests_Orders_OrderId",
+      "action": "SET NULL"
+    },
+    {
+      "constraint": "FK_Advertisment_AdvCategory_CategoryID",
+      "action": "CASCADE"
+    },
+    {
+      "constraint": "FK_AdvImage_Advertisment_AdvertismentID",
+      "action": "CASCADE"
+    },
+    {
+      "constraint": "FK_Users_Role",
+      "action": "NO ACTION"
+    },
+    {
+      "constraint": "FK_Areaes_Cites_CityId",
+      "action": "CASCADE"
+    },
+    {
+      "constraint": "FK_Categories_IndustryFields",
+      "action": "NO ACTION"
+    },
+    {
+      "constraint": "FK_Cites_Governorates_GovernmentId",
+      "action": "CASCADE"
+    },
+    {
+      "constraint": "FK_ClientDocumentFiles_ClientDocuments_ClientDocumentId",
+      "action": "NO ACTION"
+    },
+    {
+      "constraint": "FK_ClientDocuments_AppUsers_ReviewedByUserId",
+      "action": "NO ACTION"
+    },
+    {
+      "constraint": "FK_ClientDocuments_AppUsers_SubmittedByUserId",
+      "action": "NO ACTION"
+    },
+    {
+      "constraint": "FK_ClientDocuments_Clients_ClientId",
+      "action": "NO ACTION"
+    },
+    {
+      "constraint": "FK_ClientDocuments_ClientTypeDocuments_ClientTypeDocumentId",
+      "action": "NO ACTION"
+    },
+    {
+      "constraint": "FK_CLientFeatureSubscriptions_AppUsers_CreatedByUserId",
+      "action": "NO ACTION"
+    },
+    {
+      "constraint": "FK_CLientFeatureSubscriptions_Clients_CLientID",
+      "action": "CASCADE"
+    },
+    {
+      "constraint": "FK_CLientFeatureSubscriptions_FetureSubscriptions_FeatureSUbscriptionID",
+      "action": "CASCADE"
+    },
+    {
+      "constraint": "FK_ClientPackageRequests_AppUsers_RequestedByUserId",
+      "action": "NO ACTION"
+    },
+    {
+      "constraint": "FK_ClientPackageRequests_AppUsers_ReviewedByUserId",
+      "action": "NO ACTION"
+    },
+    {
+      "constraint": "FK_ClientPackageRequests_CLientFeatureSubscriptions_ClientSubscriptionId",
+      "action": "NO ACTION"
+    },
+    {
+      "constraint": "FK_ClientPackageRequests_Clients_ClientId",
+      "action": "NO ACTION"
+    },
+    {
+      "constraint": "FK_ClientPackageRequests_FetureSubscriptions_PlanId",
+      "action": "NO ACTION"
+    },
+    {
+      "constraint": "FK_Clients_ClientTypes_ClientTypeId",
+      "action": "NO ACTION"
+    },
+    {
+      "constraint": "FK_Clients_IndustryFields",
+      "action": "CASCADE"
+    },
+    {
+      "constraint": "FK_Clients_Users",
+      "action": "NO ACTION"
+    },
+    {
+      "constraint": "FK_ClientTypeDocuments_ClientTypes_ClientTypeId",
+      "action": "NO ACTION"
+    },
+    {
+      "constraint": "FK_ClientTypeDocuments_DocumentTypes_DocumentTypeId",
+      "action": "NO ACTION"
+    },
+    {
+      "constraint": "FK_ClientUsers_AppUsers_CreatedByUserId",
+      "action": "NO ACTION"
+    },
+    {
+      "constraint": "FK_ClientUsers_AppUsers_UpdatedByUserId",
+      "action": "NO ACTION"
+    },
+    {
+      "constraint": "FK_ClientUsers_AppUsers_UserId",
+      "action": "NO ACTION"
+    },
+    {
+      "constraint": "FK_ClientUsers_Clients_ClientId",
+      "action": "NO ACTION"
+    },
+    {
+      "constraint": "FK_ClientUsers_ClientUserRoles_ClientUserRoleId",
+      "action": "NO ACTION"
+    },
+    {
+      "constraint": "FK_FaildsOrders_Orders_OrderId",
+      "action": "CASCADE"
+    },
+    {
+      "constraint": "FK_FaildsOrders_ProductFields_IdFailds",
+      "action": "NO ACTION"
+    },
+    {
+      "constraint": "FK_FeaturesClients_Clients",
+      "action": "CASCADE"
+    },
+    {
+      "constraint": "FK_FeaturesClients_Features",
+      "action": "CASCADE"
+    },
+    {
+      "constraint": "FK_FetureSubscriptions_Subscriptiontypes_Id_Subscriptiontype",
+      "action": "CASCADE"
+    },
+    {
+      "constraint": "FK_Governorates_Countres_CountryID",
+      "action": "CASCADE"
+    },
+    {
+      "constraint": "FK_ImageOrder_Orders_ImageOrderId",
+      "action": "CASCADE"
+    },
+    {
+      "constraint": "FK_IndustryCategories_Categories",
+      "action": "NO ACTION"
+    },
+    {
+      "constraint": "FK_IndustryCategories_IndustryFields",
+      "action": "NO ACTION"
+    },
+    {
+      "constraint": "FK_Maintenances_AppUsers_UserID",
+      "action": "CASCADE"
+    },
+    {
+      "constraint": "FK_Maintenances_Clients_DealerID",
+      "action": "CASCADE"
+    },
+    {
+      "constraint": "FK_Maintenances_ProductData_ProductDataID",
+      "action": "CASCADE"
+    },
+    {
+      "constraint": "FK_Offers_Clients",
+      "action": "NO ACTION"
+    },
+    {
+      "constraint": "FK_Offers_ProductsOrServices",
+      "action": "CASCADE"
+    },
+    {
+      "constraint": "FK_OrderHistories_AppUsers_ActorUserId",
+      "action": "NO ACTION"
+    },
+    {
+      "constraint": "FK_OrderHistories_AppUsers_OwnerUserId",
+      "action": "NO ACTION"
+    },
+    {
+      "constraint": "FK_OrderHistories_Clients_ClientId",
+      "action": "NO ACTION"
+    },
+    {
+      "constraint": "FK_OrderHistories_Orders_OrderId",
+      "action": "SET NULL"
+    },
+    {
+      "constraint": "FK_OrderPromotions_AppUsers_CreatedByUserId",
+      "action": "NO ACTION"
+    },
+    {
+      "constraint": "FK_OrderPromotions_AppUsers_StoppedByUserId",
+      "action": "NO ACTION"
+    },
+    {
+      "constraint": "FK_OrderPromotions_CLientFeatureSubscriptions_ClientSubscriptionId",
+      "action": "NO ACTION"
+    },
+    {
+      "constraint": "FK_OrderPromotions_Clients_ClientId",
+      "action": "NO ACTION"
+    },
+    {
+      "constraint": "FK_OrderPromotions_Orders_OrderId",
+      "action": "SET NULL"
+    },
+    {
+      "constraint": "FK_OrderPromotions_PromotionCreditLedgers_CreditLedgerId",
+      "action": "NO ACTION"
+    },
+    {
+      "constraint": "FK_OrderPromotions_PromotionProducts_PromotionProductId",
+      "action": "NO ACTION"
+    },
+    {
+      "constraint": "FK_Orders_AppUsers_CreatedByUserId",
+      "action": "NO ACTION"
+    },
+    {
+      "constraint": "FK_Orders_AppUsers_UpdatedByUserId",
+      "action": "NO ACTION"
+    },
+    {
+      "constraint": "FK_Orders_AppUsers_User_Id",
+      "action": "CASCADE"
+    },
+    {
+      "constraint": "FK_Orders_Areaes_Area_Id",
+      "action": "CASCADE"
+    },
+    {
+      "constraint": "FK_Orders_Clients_ClientId",
+      "action": "NO ACTION"
+    },
+    {
+      "constraint": "FK_Orders_ProductsOrServices_Product_Id",
+      "action": "CASCADE"
+    },
+    {
+      "constraint": "FK_Orders_TypeOfOrders_Type_Id",
+      "action": "CASCADE"
+    },
+    {
+      "constraint": "FK_ProductData_Clients",
+      "action": "NO ACTION"
+    },
+    {
+      "constraint": "FK_ProductData_Orders_OrdersId",
+      "action": "NO ACTION"
+    },
+    {
+      "constraint": "FK_ProductData_ProductFields",
+      "action": "NO ACTION"
+    },
+    {
+      "constraint": "FK_ProductData_Products",
+      "action": "NO ACTION"
+    },
+    {
+      "constraint": "FK_ProductFields_Fields",
+      "action": "CASCADE"
+    },
+    {
+      "constraint": "FK_ProductFields_Products",
+      "action": "CASCADE"
+    },
+    {
+      "constraint": "FK_Products_Categories",
+      "action": "CASCADE"
+    },
+    {
+      "constraint": "FK_PromotionCreditLedgers_AppUsers_CreatedByUserId",
+      "action": "NO ACTION"
+    },
+    {
+      "constraint": "FK_PromotionCreditLedgers_CLientFeatureSubscriptions_ClientSubscriptionId",
+      "action": "NO ACTION"
+    },
+    {
+      "constraint": "FK_PromotionCreditLedgers_Clients_ClientId",
+      "action": "NO ACTION"
+    },
+    {
+      "constraint": "FK_Ratings_AppUsers_UserID",
+      "action": "CASCADE"
+    },
+    {
+      "constraint": "FK_Ratings_Clients_ClientID",
+      "action": "CASCADE"
+    },
+    {
+      "constraint": "FK_Ratings_ProductsOrServices_ProductOrServeID",
+      "action": "CASCADE"
+    },
+    {
+      "constraint": "FK_RequestDetails_Clients",
+      "action": "NO ACTION"
+    },
+    {
+      "constraint": "FK_RequestDetails_Products",
+      "action": "NO ACTION"
+    }
+  ]
+}

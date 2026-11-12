@@ -1,0 +1,1 @@
+﻿SET XACT_ABORT ON; BEGIN TRANSACTION; IF EXISTS(SELECT 1 FROM dbo.ClientPackageRequests) THROW 51001,'Requests exist; rollback requires a reviewed data-retention plan.',1; DROP TABLE dbo.ClientPackageRequests; DELETE dbo.__EFMigrationsHistory WHERE MigrationId=N'20261102140000_PackageUpgradeRequests'; COMMIT;

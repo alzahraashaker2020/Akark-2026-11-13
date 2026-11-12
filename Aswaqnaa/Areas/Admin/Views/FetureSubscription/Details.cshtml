@@ -1,0 +1,8 @@
+@using AswaqnaDAL.Resources
+@using AswaqnaDAL.ViewModels
+@model AswaqnaDAL.Models.FetureSubscription
+@{ViewData["Title"]=Labels.PackageDetails;}
+<div class="bf-packages"><header class="bf-page-head"><div><span class="bf-eyebrow">@Labels.PackagePlans</span><h1>@Model.Name</h1><p>@Labels.PackageCatalogNotice</p></div><div class="bf-actions"><a class="bf-button bf-secondary" asp-action="Index">@Labels.BackToList</a>@if(Model.IsConfigured){<a class="bf-button" asp-action="Edit" asp-route-id="@Model.Id">@Labels.Edit</a>}</div></header>
+@if(Model.IsConfigured){<partial name="~/Views/Shared/_PackageCards.cshtml" model="new PackageCardsViewModel{Plans=new[]{Model},CanEdit=false}" /><div class="bf-actions" style="margin-top:24px"><a class="bf-button bf-danger" asp-action="Delete" asp-route-id="@Model.Id">@Labels.Deactivate</a></div>}else{<div class="bf-panel"><span class="bf-pill bf-neutral">@Labels.PackageLegacy</span><p style="margin-top:14px">@Model.Description</p><p class="bf-note">@Labels.PackageLegacyReadOnly</p></div>}
+</div>
+@section Scripts{<script src="~/js/packages.js" asp-append-version="true"></script>}

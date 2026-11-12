@@ -1,0 +1,5 @@
+@using AswaqnaDAL.Resources
+@model AswaqnaDAL.Models.PromotionProduct
+@{ViewData["Title"]=Labels.PromotionProducts;}
+<div class="bf-packages"><header class="bf-page-head"><div><span class="bf-eyebrow">@Labels.PromotionProducts</span><h1>@Labels.Create</h1><p>@Labels.PromotionProductIntro</p></div><a class="bf-link" asp-action="Index">@Labels.BackToList</a></header><form asp-action="Create" method="post" data-single-submit><partial name="_Fields" model="Model" /><div class="bf-actions"><button type="submit" class="bf-button">@Labels.Save</button><a class="bf-button bf-secondary" asp-action="Index">@Labels.BackToList</a></div></form></div>
+@section Scripts{<partial name="~/Views/Shared/_ValidationScriptsPartial.cshtml" /><script src="~/js/packages.js" asp-append-version="true"></script>}

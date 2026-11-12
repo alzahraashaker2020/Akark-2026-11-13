@@ -1,0 +1,10 @@
+﻿@using AswaqnaDAL.Resources
+@using Aswaqnaa.Help
+@{var portal=PortalLogin.Kind(User);var workspace=ViewData["PortalSurface"] as string=="workspace";}
+<div class="bf-portal-context portal-@portal" aria-label="@Labels.PortalCurrentRole"><div><strong>@(workspace?PortalLogin.Workspace(portal):Labels.PortalPublic)</strong><span>@Labels.PortalCurrentRole: @PortalLogin.Name(portal) @if(User.Identity.IsAuthenticated){<bdi>· @User.Identity.Name</bdi>}</span></div><nav><partial name="~/Views/Shared/_Notifications.cshtml" />
+@if(workspace){<a asp-area="" asp-controller="Home" asp-action="Index">@Labels.PortalBrowse</a>}
+else if(User.Identity.IsAuthenticated){<a href="@PortalLogin.Landing(User)">@Labels.PortalOpenWorkspace</a>}
+else{<a asp-area="" asp-controller="Login" asp-action="Index">@Labels.PortalSignIn</a><a asp-area="" asp-controller="Login" asp-action="CreatNewUser">@Labels.PortalRegisterUser</a>}
+@if(User.IsInRole("User")){<a href="/Admin/SavedOrders/MySavedOrders">@Labels.WorkspaceSaved</a>}
+@if(User.Identity.IsAuthenticated){<form asp-area="" asp-controller="Login" asp-action="Logout" method="post"><button type="submit">@Labels.PortalSignOut</button></form>}
+</nav></div>

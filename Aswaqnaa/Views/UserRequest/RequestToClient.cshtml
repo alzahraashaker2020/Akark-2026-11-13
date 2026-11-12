@@ -1,0 +1,61 @@
+﻿@model IEnumerable<AswaqnaDAL.Models.UserRequest>
+
+@{
+    ViewData["Title"] = "RequestToClient";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+
+<h1 class="alert alert-info text-center">طلبات المستخدمين</h1>
+<hr/>
+
+<div class="row">
+    @foreach (var item in Model)
+    {
+        <div class="card col-6">
+            <div class="card-header"> <span>اسم الراسل:</span><span class="text-primary">@item.user.UserName </span></div>
+            
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-1"> <img src="/images/@item.user.Image" height="37px"/> </div>
+                    <div class="col-11">
+                        <h4 class="alert alert-secondary">@item.Message</h4>
+                    </div>
+
+
+                </div>
+                
+            </div>
+
+            <div class="card-footer">
+                
+                <div class="row">
+
+                    <div class="col-8">
+                        <small class="text-muted"><span> تم الارسال يوم:</span><span>@item.SendedOn.ToShortDateString()</span></small>
+                    </div>
+                    <div class="col-4">
+                        @if ((item.State) == 0)
+                        {
+                            <a asp-action="CLientResponse" asp-route-OrderId="@item.OrderId" asp-route-ReqNum="@item.RequestId" class="btn btn-outline-info">للتواصل </a>
+                            <form asp-action="CLientCancelResponse" method="post" style="display:inline-block">
+                                <input id="RequestId" name="RequestId" value="@item.RequestId" hidden/>
+                               <button type="submit" class="btn btn-outline-danger"> الغاء</button>
+                            </form>
+                        }
+                        else if ((item.State) == 1)
+                        {<i class="text-success fa fa-check-square ml-1"></i><span class="text-secondary">تم التواصل</span>}
+                        else
+                        {<i class="text-danger fa fa-close ml-1"></i> <span class="text-secondary">تم الرفض </span>}
+
+
+
+</div>
+
+
+</div>
+
+</div>
+
+</div>
+    }
+</div>

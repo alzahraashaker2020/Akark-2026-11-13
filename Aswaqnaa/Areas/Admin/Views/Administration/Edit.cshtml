@@ -1,0 +1,14 @@
+﻿@model AswaqnaDAL.ViewModels.AdministrationViewModel
+@using AswaqnaDAL.Resources
+@using Aswaqnaa.Help
+<h1>@Labels.AdminAccounts</h1><p>@Labels.AdminAccessHelp</p>
+<form class="bf-admin-account-form" asp-action="Save" method="post"><div asp-validation-summary="All" class="text-danger" role="alert"></div>
+<input asp-for="Id" type="hidden"/><input asp-for="Version" type="hidden"/>
+<div class="row"><div class="col-md-6"><label for="UserName">@Labels.PortalUserName</label><input asp-for="UserName" class="form-control" autocomplete="off"/></div><div class="col-md-6"><label for="Email">@Labels.PortalEmail</label><input asp-for="Email" class="form-control" type="email"/></div></div>
+<div class="row"><div class="col-md-6"><label for="Phone">@Labels.PortalPhone</label><input asp-for="Phone" class="form-control" type="tel"/></div><div class="col-md-6"><label for="RoleId">@Labels.AdminRole</label><select asp-for="RoleId" class="form-control"><option value="1">@Labels.AdminRoleAdmin</option><option value="4">@Labels.AdminRoleSupervisor</option></select></div></div>
+<div class="row"><div class="col-md-6"><label for="Password">@Labels.PortalPassword</label><input asp-for="Password" type="password" class="form-control" autocomplete="new-password" value=""/></div><div class="col-md-6"><label for="ConfirmPassword">@Labels.PortalConfirmPassword</label><input asp-for="ConfirmPassword" type="password" class="form-control" autocomplete="new-password" value=""/></div></div>
+<label class="bf-guest-consent"><input asp-for="State"/><span>@Labels.Active</span></label>
+<div class="table-responsive"><table class="table"><thead><tr><th>@Labels.AdminAccounts</th>@foreach(var op in AdminAccess.Operations){<th>@AdminAccess.OperationName(op)</th>}</tr></thead><tbody>
+@foreach(var permissionSection in AdminAccess.Sections){<tr data-admin-section="@permissionSection.Key" data-supervisor="@permissionSection.Supervisor.ToString().ToLowerInvariant()"><th>@permissionSection.Name</th>@foreach(var op in AdminAccess.Operations){var key=permissionSection.Key+"."+op;<td>@if(AdminAccess.Applies(permissionSection.Key,op)){<label class="bf-guest-consent"><input type="checkbox" name="Permissions" value="@key" checked="@Model.Permissions.Contains(key)" aria-label="@(permissionSection.Name+" — "+AdminAccess.OperationName(op))"/><span>@AdminAccess.OperationName(op)</span></label>}else{<span aria-hidden="true">—</span>}</td>}</tr>}
+</tbody></table></div><button class="btn btn-primary" type="submit">@Labels.Save</button> <a asp-action="Index" class="btn btn-outline-secondary">@Labels.BackToList</a></form>
+@section Scripts{<script src="~/js/admin-access.js" asp-append-version="true"></script>}

@@ -1,0 +1,3 @@
+﻿@model AswaqnaDAL.Models.AppUsers
+@using AswaqnaDAL.Resources
+<dl class="bf-account-detail"><div><dt>@Labels.PortalUserName</dt><dd><bdi>@Model.UserName</bdi></dd></div><div><dt>@Labels.AccountRealName</dt><dd>@Model.RealName</dd></div><div><dt>@Labels.PortalEmail</dt><dd><bdi>@Model.Email</bdi></dd></div><div><dt>@Labels.PortalPhone</dt><dd><bdi>@Model.Phone</bdi></dd></div><div><dt>@Labels.PortalAddress</dt><dd>@Model.Address</dd></div><div><dt>@Labels.State</dt><dd>@(Model.State==true?Labels.Active:Labels.Inactive)</dd></div><div><dt>@Labels.AccountRegistered</dt><dd>@Model.SubscrDate?.ToString("yyyy-MM-dd")</dd></div></dl>

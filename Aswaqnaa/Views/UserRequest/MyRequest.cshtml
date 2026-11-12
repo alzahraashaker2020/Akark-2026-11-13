@@ -1,0 +1,182 @@
+﻿@model IEnumerable<AswaqnaDAL.Models.UserRequest>
+
+@{
+    ViewData["Title"] = "MyRequest";
+    Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+<script src="~/lib/jquery3/jquery.js"></script>
+<h1>الطلبات المرسلة للتجار</h1>
+
+
+
+<div class="row">
+    @foreach (var item in Model)
+    {
+        <div class="card col-6 mt-3">
+      
+
+            <div class="card-body">
+                <div class="card-header">
+                    <span> العرض</span>  <a asp-action="SIngleDetails" asp-controller="Home" asp-area=""> @item.Order.Title</a>
+
+
+                </div>
+                <div>
+                    <div class="row">
+                        @*<img class="col-sm-2 img-circle" style="height:50px" src="/images/@item.user.Image" />*@
+                        <h4 class="alert alert-secondary col-sm-10 mt-3">@item.Message</h4>
+
+                    </div>
+                        <small class="text-muted text-left" dir="ltr"><span> تم الارسال يوم:</span><span>@item.SendedOn.ToShortDateString()</span></small>
+                </div>
+                <div class="mt-3">
+                    <div class="row">
+                        @*<img class="col-sm-2 img-circle" style="height:50px" src="/images/@item.Client.User.Image" />*@
+                        <h4 class="alert alert-secondary col-sm-10 mr-4">@item.ClientReply </h4>
+
+                    </div>
+
+                    @if (item.State == 1)
+                    {
+
+                        <small class="text-muted text-left mr-5"><span> تم الرد يوم:</span><span>@item.ReplayedON.ToShortDateString()</span></small>
+                        @*<span class="alert alert-info">@item.Client.User.Phone </span>*@
+
+                    }
+                </div>
+            </div>
+
+            <div class="card-footer">
+
+                <div class="row">
+
+
+                    <div class="col-4">
+                        @if ((item.State) == 0)
+                        {
+                            <i class="text-secondary fa fa-clock-o ml-1"></i><span class="text-secondary">لم يتم الرد بعد</span>
+
+                        }
+                        else if ((item.State) == 1)
+                        {<i class="text-success fa fa-check-square ml-1"></i><span class="text-secondary">تم الرد</span>
+
+                        }
+                        else
+                        {<i class="text-danger fa fa-close ml-1"></i> <span class="text-secondary">تم الرفض </span>}
+
+
+
+                    </div>
+
+                    <div class="col-8" dir="ltr" style="text-align:left">
+                        @if (item.State == 1)
+                        {
+                        <form method="post" action="Rating">
+
+                            <span>
+                                <input type="radio" value="1" id="rate" name="rate" /> سيء
+                                <input type="radio" value="2" id="rate" name="rate" />مقبول
+                                <input type="radio" value="3" id="rate" name="rate" />جيد
+                                <input type="radio" value="4" id="rate" name="rate" /> جيد جدا  
+                                <input type="radio" value="5" id="rate" name="rate" />ممتاز
+                            </span>
+
+                            <input type="hidden" value="@item.ClientId" name="CID" />
+                            <input type="hidden" value="@item.UserId" name="UID" />
+                            <input type="submit"  value="تقيم"/>
+
+                        </form>
+                        }
+                    </div>
+
+
+                </div>
+
+            </div>
+
+        </div>
+    }
+</div>
+
+
+
+
+@*<script>
+    $(".ratingStar").hover(function () {
+        console.log("hi")
+        $(".ratingStar").addClass("fa fa-star").removeClass("fa fa-star-o");
+
+        $(this).addClass("fa fa-star").removeClass("fa fa-star-o");
+        $(this).prevAll(".ratingStar").addClass("fa fa-star").removeClass("fa fa-star-o");
+    });
+</script>*@
+
+
+
+@*<table class="table">
+        <thead>
+            <tr>
+                <th>
+                    @Html.DisplayNameFor(model => model.Message)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.SendedOn)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.ClientReply)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.ReplayedON)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.State)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.user)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.Client)
+                </th>
+                <th>
+                    @Html.DisplayNameFor(model => model.Order)
+                </th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Message)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.SendedOn)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.ClientReply)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.ReplayedON)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.State)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.user.Email)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Client.Id)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Order.Description)
+                    </td>
+                    <td>
+                        <a asp-action="Edit" asp-route-id="@item.RequestId">Edit</a> |
+                        <a asp-action="Details" asp-route-id="@item.RequestId">Details</a> |
+                        <a asp-action="Delete" asp-route-id="@item.RequestId">Delete</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>*@

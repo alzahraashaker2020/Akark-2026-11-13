@@ -1,0 +1,120 @@
+﻿@model IEnumerable<AswaqnaDAL.Models.RequestDetails>
+
+@{
+    ViewData["Title"] = "الطلبات";
+
+}
+<div>
+    <h1> الطلبات</h1>
+    <p>
+        <input type="submit" onclick="location.reload();" value="تحت التنفيذ" class="btn btn-outline-info " /> |
+        <input type="submit" id="ExcutedRequst" value="المنفذة" class="btn btn-outline-success " /> |
+        <input type="submit" id="CanceledRequest" value="الملغاه" class="btn btn-outline-secondary " />
+        <input type="hidden" value="@ViewBag.ClientId" id="client_id" />
+    </p>
+</div>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                رقم الطلب
+            </th>
+            <th>
+                تاريخ الطلب
+            </th>
+            <th>
+                اجمالى الطلب
+            </th>
+            <th>
+                المستخدم
+            </th>
+            <th>
+                حالة الطلب
+            </th>
+            <th>الادوات</th>
+        </tr>
+    </thead>
+    <tbody id="tbodyid">
+        @foreach (var item in Model)
+        {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.Id)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Request.Date)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Total)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Request.User.UserName)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.State)
+            </td>
+            <td>
+                @Html.ActionLink("تعديل", "ClientRequestEdit", new { item.Id }, new { @class = "text-info" }) |
+                @Html.ActionLink("تفاصيل", "ClientRequestDetails", new { item.Id }, new { @class = "text-success" }) 
+               @*@Html.ActionLink("الغاء", "ClientRequestCancel", new { item.Id }, new { @class = "text-danger" })*@
+            </td>
+        </tr>
+        }
+    </tbody>
+</table>
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+<script>
+
+    $(document).ready(function () {
+            var G_url = '@Url.Content("~/")' +"admin/User/";
+            $('#ExcutedRequst').on('click', function () {
+                $("#tbodyid").empty();
+                var url = G_url +"GetExcutedClientRequests";
+                var clientId = $('#client_id').val();
+                var items = '';
+                $.getJSON(url, { ClientId: clientId }, function (data) {
+                    $.each(data.excutedClientRequests, function (i, RequestDetails) {
+                        //console.log(Request);
+                        var jsonDate = RequestDetails.request.date;
+                        var date = new Date(jsonDate);
+                        var FinDate = date.getFullYear() + '/' + (date.getMonth() + 1) + '/' + date.getDate();
+                        items += "<tr><td>" + Request.id + "</td>";
+                        items += "<td>" + FinDate + "</td>";
+                        items += "<td>" + RequestDetails.total + "</td>";
+                        items += "<td>" + RequestDetails.request.user.userName + "</td>";
+                        items += "<td>" + RequestDetails.state + "</td>";
+                        items += "<td><a href='" + G_url + "ClientRequestEdit/" + RequestDetails.id + "' class='text-info'>تعديل</a> | " ;
+                        items += "<a href='" + G_url + "ClientRequestDetails/" + RequestDetails.id + "' class='text-success'>تفاصيل</a> </td>  ";
+                        //items += "<a href='" + G_url + "ClientRequestancel/" + RequestDetails.id + "' class='text-danger'>الغاء</a>";
+                        $('#tbodyid').html(items);
+                    });
+                });
+            });
+            $('#CanceledRequest').on('click', function () {
+                 $("#tbodyid").empty();
+                var url = G_url +"GetCanceledClientRequests";
+                var clientId = $('#client_id').val();
+                var items = '';
+                $.getJSON(url, { ClientId: clientId }, function (data) {
+                    $.each(data.canceledClientRequests, function (i, RequestDetails) {
+                        //console.log(Request);
+                        var jsonDate = RequestDetails.request.date;
+                        var date = new Date(jsonDate);
+                        var FinDate = date.getFullYear() + '/' + (date.getMonth() + 1) + '/' + date.getDate();
+                        items += "<tr><td>" + RequestDetails.id + "</td>";
+                        items += "<td>" + FinDate + "</td>";
+                        items += "<td>" + RequestDetails.total + "</td>";
+                        items += "<td>" + RequestDetails.request.user.userName + "</td>";
+                        items += "<td>" + RequestDetails.state + "</td>";
+                        items += "<td><a href='" + G_url + "ClientRequestEdit/" + RequestDetails.id + "' class='text-info'>تعديل</a> | ";
+                        items += "<a href='" + G_url + "ClientRequestDetails/" + RequestDetails.id +"' class='text-success'>تفاصيل</a> </td> ";
+                        //items += "<a href='" + G_url + "ClientRequestCancel/" + RequestDetails.id + "' class='text-danger'>الغاء</a>";
+                        $('#tbodyid').html(items);
+                    });
+                });
+            });
+        });
+
+</script>
+}

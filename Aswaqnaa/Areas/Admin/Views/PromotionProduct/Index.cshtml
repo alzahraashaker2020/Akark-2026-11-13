@@ -1,0 +1,7 @@
+@using AswaqnaDAL.Resources
+@model IEnumerable<AswaqnaDAL.Models.PromotionProduct>
+@{ViewData["Title"]=Labels.PromotionProducts;var ar=System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName=="ar";}
+<div class="bf-packages"><header class="bf-page-head"><div><span class="bf-eyebrow">@Labels.PromotionBadge</span><h1>@Labels.PromotionProducts</h1><p>@Labels.PromotionProductIntro</p></div><div class="bf-actions"><a class="bf-button" asp-action="Create">@Labels.Create</a><a class="bf-button bf-secondary" asp-controller="FetureSubscription" asp-action="Index">@Labels.PackagePlans</a></div></header>
+@if(TempData["PackageMessage"]!=null){<div class="bf-alert" role="status">@TempData["PackageMessage"]</div>}
+<div class="bf-grid">@foreach(var product in Model){<article class="bf-plan"><div class="bf-pills"><span class="bf-featured-badge"><i class="fa fa-star" aria-hidden="true"></i> @Labels.PromotionBadge</span><span class="bf-pill @(product.State?"":"bf-neutral")">@(product.State?Labels.Active:Labels.Inactive)</span></div><h2>@(ar?product.Name:product.NameEn)</h2><div class="bf-price"><strong>@product.CreditCost</strong><span class="bf-currency">@Labels.PackageCreditUnit</span><small>@product.DurationDays @Labels.PackageDays</small></div><p class="bf-note">@Labels.PromotionNotice</p><div class="bf-actions" style="margin-top:18px"><a class="bf-button bf-secondary" asp-action="Edit" asp-route-id="@product.Id">@Labels.Edit</a></div></article>}</div>
+@if(!Model.Any()){<div class="bf-empty">@Labels.PromotionNoProducts</div>}</div>

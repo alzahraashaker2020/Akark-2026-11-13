@@ -1,0 +1,30 @@
+﻿@model AswaqnaDAL.ViewModels.UserRequestListViewModel
+@using AswaqnaDAL.Resources
+@using Aswaqnaa.Help
+@{ViewData["Title"]=Model.IsCustomer?Labels.InterestMine:Labels.InterestTitle;Layout="~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";}
+<section class="bf-interests"><div class="bf-interest-shell">
+<header class="bf-interest-heading"><div><span class="bf-interest-eyebrow">@Labels.InterestConversation</span><h1>@ViewData["Title"]</h1><p>@(Model.IsCustomer?Labels.InterestMineIntro:Labels.InterestIntro)</p></div>@if(!Model.IsAdmin){<div class="bf-interest-total"><strong>@Model.UnreadCount</strong><span>@Labels.InterestUnread</span></div>}</header>
+<form asp-action="Index" method="get" class="bf-interest-filters">
+    <label for="interest-status">@Labels.InterestStatus</label>
+    <select name="status" id="interest-status" class="form-control"><option value="">@Labels.InterestAnyStatus</option>@for(int i=0;i<4;i++){<option value="@i" selected="@(Model.Status==i)">@UserRequestPresentation.Status(new AswaqnaDAL.Models.UserRequest{IsInterest=true,State=i})</option>}</select>
+    @if(Model.IsAdmin){<label for="interest-merchant">@Labels.InterestMerchant</label><select id="interest-merchant" name="clientId" class="form-control"><option value="">@Labels.InterestAllMerchants</option>@foreach(var merchant in Model.Merchants){<option value="@merchant.Id" selected="@(Model.ClientId==merchant.Id)">@UserRequestPresentation.Name(merchant.User)</option>}</select>}
+    else if(Model.ClientId.HasValue){<input type="hidden" name="clientId" value="@Model.ClientId" />}
+    @if(Model.OrderId.HasValue){<input type="hidden" name="orderId" value="@Model.OrderId" />}
+    <button type="submit" class="bf-interest-primary">@Labels.InterestFilter</button>
+</form>
+@if(!Model.Requests.Any()){<div class="bf-interest-panel bf-interest-empty">@Labels.InterestNoData</div>}
+<div class="bf-interest-list">
+@foreach(var item in Model.Requests)
+{
+    var unread=item.IsInterest && !Model.IsAdmin && (Model.IsCustomer?(!item.UserReadOn.HasValue || item.UpdatedOn>item.UserReadOn):(!item.ClientReadOn.HasValue || item.UpdatedOn>item.ClientReadOn));
+    <article class="bf-interest-panel bf-interest-row @(unread?"is-unread":"")">
+        <div><div class="bf-interest-tags"><span class="bf-interest-state state-@item.State">@UserRequestPresentation.Status(item)</span>@if(item.IsInterest){<span>@UserRequestPresentation.Kind(item)</span>}@if(unread){<span class="bf-interest-dot" title="@Labels.InterestUnread"></span>}</div>
+        <h2><a asp-action="Details" asp-route-id="@item.RequestId">@(item.OrderTitle??item.Order?.Title??Labels.InterestDeletedListing)</a></h2>
+        <p class="bf-interest-parties">@Labels.InterestCustomer: @UserRequestPresentation.CustomerName(item) <span>·</span> @Labels.InterestMerchant: @UserRequestPresentation.Name(item.Client?.User)</p>
+        <time datetime="@item.SendedOn.ToString("O")">@Labels.InterestCreatedOn: @item.SendedOn.ToString("yyyy-MM-dd HH:mm")</time></div>
+        <a asp-action="Details" asp-route-id="@item.RequestId" class="bf-interest-secondary">@Labels.InterestOpen</a>
+    </article>
+}
+</div>
+<nav class="bf-interest-pagination" aria-label="@Labels.InterestTitle">@if(Model.Page>1){<a asp-action="Index" asp-route-page="@(Model.Page-1)" asp-route-status="@Model.Status" asp-route-clientId="@Model.ClientId" asp-route-orderId="@Model.OrderId">‹</a>}<span>@Model.Page / @Model.PageCount</span>@if(Model.Page<Model.PageCount){<a asp-action="Index" asp-route-page="@(Model.Page+1)" asp-route-status="@Model.Status" asp-route-clientId="@Model.ClientId" asp-route-orderId="@Model.OrderId">›</a>}</nav>
+</div></section>

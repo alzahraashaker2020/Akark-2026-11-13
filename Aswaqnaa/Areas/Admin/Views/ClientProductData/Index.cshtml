@@ -1,0 +1,63 @@
+﻿@model IEnumerable<AswaqnaDAL.Models.ProductData>
+
+@{
+    ViewData["Title"] = " المنتجات";
+
+}
+<div>
+    <h1> المنتجات</h1>
+    <p>
+        <a asp-action="Create" class="btn btn-info ">اضافة  منتج</a>
+    </p>
+</div>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Id)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.ProdOrServId)
+            </th>
+            @*<th>
+                @Html.DisplayNameFor(model => model.State)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Date)
+            </th>*@
+            @*<th>
+                @Html.DisplayNameFor(model => model.Qty)
+            </th>*@
+
+
+            <th>الادوات</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.Id)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.ProdOrServ.Name)
+            </td>
+            @*<td class="text-info">
+                @((bool)item.State ? "متوفر":"غير متوفر")
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Date)
+            </td>*@
+            @*<td>
+                @Html.DisplayFor(modelItem => item.Qty)
+            </td>*@
+
+            <td>
+                @Html.ActionLink("تفاصيل", "Details", new { item.ProdOrServ.Id }, new { @class = "text-success" }) |
+                @Html.ActionLink("حذف", "Delete", new { item.ProdOrServ.Id }, new { @class = "text-danger" })
+            </td>
+        </tr>
+        }
+    </tbody>
+</table>

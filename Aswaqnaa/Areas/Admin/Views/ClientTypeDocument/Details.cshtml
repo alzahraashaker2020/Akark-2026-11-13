@@ -1,0 +1,16 @@
+@using AswaqnaDAL.Resources
+@model AswaqnaDAL.Models.ClientTypeDocument
+<h1>@Labels.DocumentRequirements</h1>
+@{ var ar = System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "ar"; }
+<dl><dt>@Labels.ClientTypeName</dt><dd>@(ar ? Model.ClientType.Name : Model.ClientType.NameEn)</dd>
+<dt>@Labels.DocumentTypeName</dt><dd>@(ar ? Model.DocumentType.Name : Model.DocumentType.NameEn)</dd>
+<dt>@Labels.MinFiles</dt><dd>@Model.MinFiles</dd>
+<dt>@Labels.MaxFiles</dt><dd>@Model.MaxFiles</dd>
+<dt>@Labels.MaxFileSizeMB</dt><dd>@Model.MaxFileSizeMB</dd>
+<dt>@Labels.IsRequired</dt><dd>@(Model.IsRequired ? Labels.Yes : Labels.No)</dd>
+<dt>@Labels.AllowImages</dt><dd>@(Model.AllowImages ? Labels.Yes : Labels.No)</dd>
+<dt>@Labels.AllowPdf</dt><dd>@(Model.AllowPdf ? Labels.Yes : Labels.No)</dd>
+<dt>@Labels.RequireExpiryDate</dt><dd>@(Model.RequireExpiryDate ? Labels.Yes : Labels.No)</dd>
+<dt>@Labels.State</dt><dd>@(Model.State ? Labels.Yes : Labels.No)</dd>
+</dl>
+<a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-info">@Labels.Edit</a> <a asp-action="Index">@Labels.BackToList</a>

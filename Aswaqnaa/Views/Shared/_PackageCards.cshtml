@@ -1,0 +1,15 @@
+@using AswaqnaDAL.Resources
+@model AswaqnaDAL.ViewModels.PackageCardsViewModel
+@{var ar=System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName=="ar";}
+<div data-package-cards data-plan-select="@Model.PlanSelectId" data-cycle-select="@Model.CycleSelectId" data-initial-cycle="@Model.BillingPeriodMonths">
+<div class="bf-cycle-row"><span class="bf-note">@Labels.PackageBeforeTax</span><div class="bf-cycle" role="group" aria-label="@Labels.BillingPeriodMonths">
+@foreach(var cycle in new[]{1,3,12}){<button type="button" data-billing-cycle="@cycle" aria-pressed="@(Model.BillingPeriodMonths==cycle?"true":"false")">@(cycle==1?Labels.BillingMonthly:cycle==3?Labels.BillingQuarterly:Labels.BillingAnnual)</button>}
+</div></div><div class="bf-grid @(Model.Plans.Count()==1?"bf-single":"")">
+@foreach(var plan in Model.Plans){<article class="bf-plan @(plan.State?"":"is-inactive") @(Model.SelectedPlanId==plan.Id?"is-selected":"")" data-plan-card="@plan.Id">
+<div class="bf-pills">@if(plan.IsDefaultFree){<span class="bf-pill">@Labels.PackageFreeBadge</span>}else{<span class="bf-pill @(plan.State?"":"bf-neutral")">@(plan.State?Labels.Active:Labels.Inactive)</span>}</div>
+<h2>@(ar?plan.Name:plan.NameEn)</h2><p class="bf-plan-description">@(ar?plan.Description:plan.DescriptionEn)</p>
+<div class="bf-price">@foreach(var months in new[]{1,3,12}){var amount=months==1?plan.MonthlyPrice:months==3?plan.QuarterlyPrice:plan.AnnualPrice;<div data-price-cycle="@months" hidden="@(Model.BillingPeriodMonths!=months)"><strong>@amount.ToString("0.##")</strong><span class="bf-currency">@plan.Currency</span><small>@(months==1?Labels.BillingMonthly:months==3?Labels.BillingQuarterly:Labels.BillingAnnual) · @Labels.TaxRate @plan.TaxRate.ToString("0.##")%</small></div>}</div>
+<ul class="bf-features"><li><span class="bf-feature-icon" aria-hidden="true"><i class="fa fa-building-o"></i></span><strong>@plan.ActiveListingLimit</strong> @Labels.PackageListings</li><li><span class="bf-feature-icon" aria-hidden="true"><i class="fa fa-calendar"></i></span><strong>@plan.ListingDurationDays</strong> @Labels.PackageDays</li><li><span class="bf-feature-icon" aria-hidden="true"><i class="fa fa-picture-o"></i></span><strong>@plan.MaxImages</strong> @Labels.PackageImages</li><li><span class="bf-feature-icon" aria-hidden="true"><i class="fa fa-users"></i></span><strong>@plan.TeamMembersLimit</strong> @Labels.PackageSeats</li><li><span class="bf-feature-icon" aria-hidden="true"><i class="fa fa-star-o"></i></span><strong>@plan.MonthlyPromotionCredits</strong> @Labels.PackageCredits</li></ul>
+<div class="bf-actions">@if(Model.CanChoose){<button type="button" class="bf-button bf-secondary" data-plan-choose="@plan.Id" aria-pressed="@(Model.SelectedPlanId==plan.Id?"true":"false")">@Labels.PackageChoose</button>}@if(Model.CanEdit){<a class="bf-button" asp-area="Admin" asp-controller="FetureSubscription" asp-action="Edit" asp-route-id="@plan.Id">@Labels.Edit</a><a class="bf-button bf-secondary" asp-area="Admin" asp-controller="FetureSubscription" asp-action="Details" asp-route-id="@plan.Id">@Labels.Details</a>}</div>
+</article>}
+</div></div>

@@ -1,0 +1,21 @@
+@using AswaqnaDAL.Resources
+@model IEnumerable<AswaqnaDAL.Models.DocumentType>
+@{ ViewData["Title"] = Labels.DocumentTypes; }
+<h1>@Labels.DocumentTypes</h1>
+@if (TempData["DocumentTypeMessage"] != null) { <div class="alert alert-success" role="status">@TempData["DocumentTypeMessage"]</div> }
+<p><a asp-action="Create" class="btn btn-info">@Labels.Create</a></p>
+<div class="table-responsive"><table class="table table-bordered table-hover">
+    <thead><tr><th>@Labels.NameAr</th><th>@Labels.NameEn</th><th>@Labels.State</th><th>@Labels.Actions</th></tr></thead>
+    <tbody>
+    @foreach (var item in Model)
+    {
+        <tr><td lang="ar" dir="rtl">@item.Name</td><td lang="en" dir="ltr">@item.NameEn</td>
+            <td>@(item.State ? Labels.Active : Labels.Inactive)</td>
+            <td><a asp-action="Edit" asp-route-id="@item.Id">@Labels.Edit</a> |
+                <a asp-action="Details" asp-route-id="@item.Id">@Labels.Details</a>
+                @if (item.State) { <span> | </span><a asp-action="Delete" asp-route-id="@item.Id">@Labels.Deactivate</a> }
+            </td></tr>
+    }
+    @if (!Model.Any()) { <tr><td colspan="4">@Labels.NoDocuments</td></tr> }
+    </tbody>
+</table></div>

@@ -1,0 +1,121 @@
+@using System.Globalization
+@{
+    var pageLanguage = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName;
+    var pageDirection = CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft ? "rtl" : "ltr";
+    var pageAlignment = CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft ? "right" : "left";
+}
+<!DOCTYPE html>
+
+<html lang="@pageLanguage" dir="@pageDirection" class="no-js">
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>@ViewBag.Title</title>
+    <meta name="viewport" content="width=device-width" />
+    <link rel="icon" href="img/maxlogo.png" sizes="20x25">
+    <link rel="icon" href="~/img/logo.png" sizes="20x25">
+    <link href="~/lib/bootstrap/dist/css/bootstrap.min.css" rel="stylesheet" />
+    @*<link type="text/css" rel="stylesheet" href="~/css/bootstrap.min.css" />*@
+    <link type="text/css" rel="stylesheet" href="~/css/slick.css" />
+    <link type="text/css" rel="stylesheet" href="~/css/slick-theme.css" />
+    <link href="~/css/oo.css" rel="stylesheet" />
+    <link type="text/css" rel="stylesheet" href="~/css/nouislider.min.css" />
+    <!-- Font Awesome Icon -->
+    <link rel="stylesheet" href="~/css/font-awesome.min.css">
+    <style>
+        .login-img3-body .login-form {
+            border: 1px solid #B0B6BE;
+          background: #d5e6ce4d;
+        }
+
+        .login-form {
+            max-width: 350px;
+            margin: 100px auto 0;
+            background: #d5e6ce4d;
+            border-radius: 20px
+        }
+
+        .login-wrap {
+            padding: 20px;
+        }
+
+        login-img3-body .login-form p, .login-img2-body .login-form p {
+            color: #34aadc;
+        }
+
+        .login-form .input-group {
+            padding-bottom: 15px;
+        }
+
+        .login-form .input-group {
+            padding-bottom: 15px;
+        }
+
+        .login-form .checkbox {
+            font-weight: normal;
+            font-weight: 300;
+            font-family: 'Lato', sans-serif;
+        }
+
+        .login-form .checkbox {
+            margin-bottom: 14px;
+        }
+
+        .checkbox, .checkbox:hover, .checkbox:focus {
+            border: none;
+        }
+
+        .radio, .checkbox {
+            display: block;
+            min-height: 20px;
+            margin-top: 10px;
+            margin-bottom: 10px;
+            padding-left: 20px;
+            vertical-align: middle;
+        }
+
+        .login-form .btn {
+            border-radius: 0;
+        }
+
+        .btn-block {
+            display: block;
+            width: 100%;
+            padding-left: 0;
+            padding-right: 0;
+        }
+
+        .btn-lg {
+            padding: 10px 16px;
+            font-size: 18px;
+            line-height: 1.33;
+            border-radius: 6px;
+        }
+        /**/
+        .login-img3-body .login-form p, .login-img2-body .login-form p {
+            color: #34aadc;
+        }
+
+        .login-form .login-img {
+            font-size: 50px;
+            font-weight: 300;
+        }
+
+        .login-form p {
+            text-align: center;
+            color: #b6b6b6;
+            font-size: 16px;
+            font-weight: 300;
+        }
+    </style>
+    <style>body { text-align: @pageAlignment; }</style>
+</head>
+<body style="text-align:@pageAlignment;background-image: url('@Url.Content("~/img/bg-1.jpg")');background-size:cover;height:630px">
+    <partial name="~/Views/Shared/_Language.cshtml" />
+    <div>
+        @RenderBody()
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    @RenderSection("Scripts", required: false)
+</body>
+</html>

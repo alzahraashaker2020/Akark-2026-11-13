@@ -1,0 +1,15 @@
+@using AswaqnaDAL.Resources
+@model Aswaqnaa.Models.searchParams
+<form asp-controller="Home" asp-action="Details" method="get" class="bf-home-search bf-search-filter-form" data-property-search data-all="@Labels.BrandAll" data-error="@Labels.BrandLoadError" data-city-url="@Url.Action("GetCity","Login")" data-area-url="@Url.Action("GetArea","Login")" data-product-url="@Url.Action("GetProudct","Login")">
+<div asp-validation-summary="All" class="text-danger bf-search-errors" role="alert"></div>
+@if(Model.Country_Id.HasValue){<input type="hidden" name="Country_Id" value="@Model.Country_Id" />}
+<label for="Gover_Id">@Labels.BrandGovernorate<select asp-for="Gover_Id" asp-items="ViewBag.Govers"><option value="">@Labels.BrandAll</option></select></label>
+<label for="IdCity">@Labels.BrandCity<select asp-for="city_Id" id="IdCity" asp-items="ViewBag.Cities"><option value="">@Labels.BrandAll</option></select></label>
+<label for="IdArea">@Labels.BrandArea<select asp-for="Area_Id" id="IdArea" asp-items="ViewBag.Areas"><option value="">@Labels.BrandAll</option></select></label>
+<label for="Type_Id">@Labels.BrandPurpose<select asp-for="Type_Id" asp-items='new SelectList(ViewBag.Typeorder,"Id","Name")'><option value="">@Labels.BrandAll</option></select></label>
+<label for="IdCategory">@Labels.BrandCategory<select asp-for="Category_Id" id="IdCategory" asp-items='new SelectList(ViewBag.Category,"Id","Name")'><option value="">@Labels.BrandAll</option></select></label>
+<label for="IdProudct">@Labels.BrandPropertyType<select asp-for="Product_Id" id="IdProudct" asp-items="ViewBag.Products"><option value="">@Labels.BrandAll</option></select></label>
+<label for="MinPrice">@Labels.BrandMinPrice<input type="number" name="MinPrice" id="MinPrice" value="@Model.MinPrice" min="0" step="any" placeholder="@Labels.BrandOptional" /></label>
+<label for="MaxPrice">@Labels.BrandMaxPrice<input type="number" name="MaxPrice" id="MaxPrice" value="@Model.MaxPrice" min="0" step="any" placeholder="@Labels.BrandOptional" /></label>
+<div class="bf-search-actions"><p data-search-status role="status" aria-live="polite"></p><button type="submit" class="bf-brand-button">@Labels.BrandSearch</button></div>
+</form>

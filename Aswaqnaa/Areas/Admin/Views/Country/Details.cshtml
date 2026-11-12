@@ -1,0 +1,33 @@
+﻿@model AswaqnaDAL.Models.Countres
+
+@{
+    ViewData["Title"] = "التفاصيل";
+}
+
+        <div class="card " style="width:600px" >
+            <div class="card-header">   الدولة</div>
+            <div class="card-body">
+
+                <div class="form-row">
+                    <label asp-for="Id" class="control-label col-sm-2"> الرقم التعريفى</label>
+                    <input asp-for="Id" class="form-control col-sm-8"  readonly/>
+                 
+                </div>
+                <div class="form-row">
+                    <label asp-for="Name" class="control-label col-sm-2"></label>
+                    <input asp-for="Name" class="form-control col-sm-8" readonly />
+                    
+                </div>
+
+
+            </div>
+  
+
+  
+          </div>
+
+
+        <div>
+            <a asp-action="Edit"  asp-route-id="@Model.Id" class="btn btn-outline-info  ">تعديل </a>
+            <a asp-action="Index" class="btn btn-outline-secondary  ">العوده للقائمة</a>
+        </div>

@@ -1,0 +1,19 @@
+﻿@model AswaqnaDAL.ViewModels.LoginViewModel
+@using AswaqnaDAL.Resources
+@{var portal=ViewData["Portal"] as string??"user";}
+<section class="bf-interests"><div class="bf-interest-shell bf-interest-narrow">
+<a asp-area="" asp-controller="Login" asp-action="Index" asp-route-returnUrl="@ViewData["ReturnUrl"]" class="bf-interest-back">@Labels.PortalChange</a>
+<header><span class="bf-interest-eyebrow">@Aswaqnaa.Help.PortalLogin.Name(portal)</span><h1>@(portal=="merchant"?Labels.AddYourProperty:Labels.PortalSignIn+" — "+Aswaqnaa.Help.PortalLogin.Name(portal))</h1><p>@(portal=="admin"?Labels.PortalAdminHelp:portal=="merchant"?Labels.PortalMerchantHelp:Labels.PortalUserHelp)</p></header>
+@if(User.Identity.IsAuthenticated){<p class="bf-interest-notice">@Labels.PortalSwitchHelp</p>}
+@if(TempData["PortalMessage"]!=null){<p class="alert alert-success" role="status">@TempData["PortalMessage"]</p>}
+<div class="bf-interest-panel"><form asp-area="@(portal=="admin"?"Admin":"")" asp-controller="Login" asp-action="Login" method="post">
+<div asp-validation-summary="All" class="text-danger" role="alert"></div>
+<input type="hidden" name="portal" value="@portal"/><input type="hidden" name="returnUrl" value="@ViewData["ReturnUrl"]"/>
+<label for="UserName">@(portal=="admin"?Labels.PortalUserName:Labels.PortalPhone)</label><input asp-for="UserName" type="@(portal=="admin"?"text":"tel")" inputmode="@(portal=="admin"?"text":"tel")" autocomplete="username" class="form-control"/><span asp-validation-for="UserName" class="text-danger"></span>
+<label asp-for="Password"></label><input asp-for="Password" type="password" autocomplete="current-password" class="form-control" value=""/><span asp-validation-for="Password" class="text-danger"></span>
+<label class="bf-guest-consent"><input asp-for="RememberMe"/><span>@Labels.PortalRemember</span></label>
+<button type="submit" class="bf-interest-primary">@(portal=="merchant"?Labels.AddYourProperty:Labels.PortalSignIn)</button>
+</form></div>
+@if(portal=="user"){<a asp-area="" asp-controller="Login" asp-action="CreatNewUser" class="bf-interest-back">@Labels.PortalRegisterUser</a>}
+@if(portal=="merchant"){<p class="bf-note">@Labels.MerchantAccountPrompt</p><a asp-area="" asp-controller="Login" asp-action="CreatNewClient" class="bf-interest-back">@Labels.AddYourProperty</a>}
+</div></section>

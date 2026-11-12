@@ -1,0 +1,44 @@
+{
+  "prepared_on": "2026-11-10",
+  "complete_current_egypt": false,
+  "coverage_statement": "27 governorates. City/service-area catalogue derived from CAPMAS Jan 2025 population divisions, supplemented by a 2022 survey codebook. Historical village/shiyakha set is partial and dates to 2017; excluded by default from SQL import. Commercial additions are a curated starting set, not an exhaustive compound inventory. No current GIS boundaries or official area measurements supplied.",
+  "governorates": 27,
+  "cities_or_service_areas": 248,
+  "areas_by_kind": {
+    "administrative": 374,
+    "supplementary": 9,
+    "historical": 5600,
+    "real-estate": 22
+  },
+  "excluded_records": 132,
+  "latest_population_reference": "2025-01-01",
+  "historical_boundary_date": "2017-08-14",
+  "historical_review_date": "2024-12-19",
+  "sources": [
+    {
+      "id": "CAPMAS-2025",
+      "url": "https://www.capmas.gov.eg/Admin/Pages%20Files/202541695153اقسام%20ومراكز-الجمهورية.pdf",
+      "retrieved_from": "https://web.archive.org/web/20250620024436/https://www.capmas.gov.eg/Admin/Pages%20Files/202541695153اقسام%20ومراكز-الجمهورية.pdf",
+      "basis": "official report, archived copy",
+      "date": "2025-01-01"
+    },
+    {
+      "id": "CAPMAS-2022-codebook",
+      "url": "https://metadata.capmas.gov.eg/ar/index.php/catalog/1922/variable/F4/V5013?name=STATION_CODE",
+      "basis": "official survey code list, published metadata 2025; survey year 2022",
+      "date": "2022"
+    },
+    {
+      "id": "OCHA-COD-2017",
+      "url": "https://data.humdata.org/dataset/cod-ab-egy",
+      "license": "CC BY-IGO",
+      "coverage": "ADM3 partial; not latest boundaries"
+    },
+    {
+      "id": "Open Admin Data",
+      "url": "https://github.com/open-admin-data/egypt-administrative-divisions",
+      "license": "CC BY 4.0",
+      "basis": "machine-readable mirror of OCHA, not independent 2026 update"
+    }
+  ]
+}

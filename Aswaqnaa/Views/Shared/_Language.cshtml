@@ -1,0 +1,18 @@
+@using System.Globalization
+@using AswaqnaDAL.Resources
+@{
+    var culture = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName;
+    var returnUrl = Context.Request.PathBase.ToString()
+        + Context.Request.Path.ToString() + Context.Request.QueryString.ToString();
+}
+<div class="language-selector" style="padding:8px 16px;background:#f8f9fa;color:#212529;">
+    <form asp-area="" asp-controller="Language" asp-action="Change" method="post"
+          aria-label="@Labels.ChangeLanguage" style="display:flex;align-items:center;gap:8px;margin:0;">
+        <span>@Labels.Language</span>
+        <input type="hidden" name="returnUrl" value="@returnUrl" />
+        <button type="submit" name="culture" value="ar" lang="ar"
+                disabled="@(culture == "ar")" class="btn btn-sm btn-outline-secondary">@Labels.Arabic</button>
+        <button type="submit" name="culture" value="en" lang="en"
+                disabled="@(culture == "en")" class="btn btn-sm btn-outline-secondary">@Labels.English</button>
+    </form>
+</div>

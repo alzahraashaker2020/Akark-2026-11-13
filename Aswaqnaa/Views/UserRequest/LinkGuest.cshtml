@@ -1,0 +1,4 @@
+﻿@model AswaqnaDAL.Models.UserRequest
+@using AswaqnaDAL.Resources
+@{ViewData["Title"]=Labels.GuestLink;}
+<section class="bf-interests"><div class="bf-interest-shell bf-interest-narrow"><header><h1>@Labels.GuestLink</h1><p>@Labels.GuestLinkIntro</p></header><div class="bf-interest-panel"><h2>@Model.OrderTitle</h2><p>@Model.ContactName</p><form asp-action="LinkGuest" method="post"><input type="hidden" name="id" value="@Model.RequestId"/><button type="submit" class="bf-interest-primary">@Labels.GuestLink</button></form></div></div></section>

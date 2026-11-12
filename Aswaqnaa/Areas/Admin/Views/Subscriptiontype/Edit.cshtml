@@ -1,0 +1,55 @@
+﻿@model AswaqnaDAL.ViewModels.SubscriptiontypeViewModel
+
+@{
+    ViewData["Title"] = "حالة الاشتراك";
+}
+
+
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="Edit">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="card " style="width:600px">
+                <div class="card-header">  حالة الاشتراك</div>
+                <div class="card-body">
+
+                    <input asp-for="Id" class="form-control" hidden />
+                    <div class="form-row">
+                        <label asp-for="Name" class="control-label col-sm-2"></label>
+                        
+                        <div class="col-sm-10">
+                            <input asp-for="Name" class="form-control " />
+                            <span asp-validation-for="Name"></span>
+                        </div>
+                   
+                    </div>
+
+                    <div class="form-row">
+                        <label asp-for="SubscriptionId" class="control-label col-sm-2">نوع الحساب</label>
+                        
+                        <div class="col-sm-10">
+                            <select asp-for="SubscriptionId" asp-items="@(new SelectList(@ViewBag.Sub,"Id", "Name"))" class="form-control">
+                                <option value="">--- نوع الحساب ---</option>
+                            </select>                
+                            <span asp-validation-for="SubscriptionId" class="text-danger"></span>
+                        </div>
+                    </div>
+
+
+                </div>
+            </div>
+
+            <div class="form-group">
+                <input type="submit" value="حفظ" class="btn btn-success " />
+                <a asp-action="Index" class="btn btn-outline-secondary  ">العودة للقائمة</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
+
+
+

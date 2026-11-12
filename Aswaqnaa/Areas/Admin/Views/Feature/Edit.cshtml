@@ -1,0 +1,52 @@
+﻿@model AswaqnaDAL.Models.Features
+
+@{
+    ViewData["Title"] = "تعديل";
+
+}
+
+<h1>تعديل </h1>
+
+<h4>ميزة</h4>
+<hr />
+<div class="row">
+    <div class="col-md-6">
+        <form asp-action="Edit">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="form-group">
+                <label asp-for="Id" class="control-label"></label>
+                <input asp-for="Id" readonly class="form-control" />
+            </div>
+            <div class="form-group">
+                <label asp-for="Name" class="control-label"></label>
+                <input asp-for="Name" class="form-control" />
+                <span asp-validation-for="Name" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="SubscrType" class="control-label">نوع الاشتراك فى الميزة</label>
+                <select asp-for="SubscrType" class="form-control">
+                    <option value="">--- اختار نوع الاشتراك فى الميزة  ---</option>
+                    <option value="يوم">يوم</option>
+                    <option value="اسبوع">اسبوع</option>
+                    <option value="شهر">شهر</option>
+                </select>
+                <span asp-validation-for="SubscrType" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="SubscrPrice" class="control-label">سعر الاشتراك</label>
+                <input asp-for="SubscrPrice" class="form-control" />
+                <span asp-validation-for="SubscrPrice" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="حفظ" class="btn btn-info " />
+                <a asp-action="Index" class="btn btn-outline-info  ">العودة للقائمة</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

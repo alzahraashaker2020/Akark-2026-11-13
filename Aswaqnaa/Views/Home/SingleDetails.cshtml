@@ -1,0 +1,338 @@
+﻿@model AswaqnaDAL.ViewModels.OrderViewModel
+
+@{
+    ViewData["Title"] = Model.Title;
+    ViewData["UsePropertyMap"] = true;
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+
+
+
+
+
+
+<!--New property section start-->
+<div class="bf-property-page property-section section pt-100 pt-lg-80 pt-md-70 pt-sm-60 pt-xs-50 pb-100 pb-lg-80 pb-md-70 pb-sm-60 pb-xs-50">
+    <div class="container">
+        <div class="row ">
+
+            <div class="col-lg-8 col-12 order-1 mb-sm-50 mb-xs-50">
+                <div class="row">
+
+                    <!--Property start Single OrderDetails-->
+                    <div class="single-property col-12 mb-50">
+                        <div class="property-inner">
+
+
+                            @*OrderDetailsCard*@
+                            <div class="card bf-property-detail @(Model.IsFeatured ? "bf-featured-card" : "")">
+                                <div class="card-title text-center">
+                                    <h1 class="card-title text-info" id="ordercardtitle">@Model.Title @if(Model.IsFeatured){<span class="bf-featured-badge" data-featured-until="@Model.FeaturedUntil?.ToString("O", System.Globalization.CultureInfo.InvariantCulture)"><i class="fa fa-star" aria-hidden="true"></i> @AswaqnaDAL.Resources.Labels.PromotionBadge</span>}</h1>
+                                </div>
+
+                                <div id="carouselExampleControls" class="carousel slide" data-interval="false" >
+                                    <div class="carousel-inner">
+                                        <div class="carousel-item active">
+                                            <img data-property-image class="card-img-top" src="/images/@Model.UrlImag" alt="@Model.Title" >
+                                        </div>
+                                        @foreach (var item in ((System.Collections.Generic.IEnumerable<AswaqnaDAL.Models.ImageOrder>)ViewBag.ImageOrder).Where(i => i.Url != Model.UrlImag))
+                                        {
+                                            <div class="carousel-item">
+                                                <img data-property-image class="card-img-top" src="/images/@item.Url" alt="@Model.Title" >
+                                            </div>
+                                        }
+
+                                    </div>
+                                    <a class="carousel-control-prev" href="#carouselExampleControls" role="button" data-slide="prev">
+                                        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                                        <span class="sr-only">@AswaqnaDAL.Resources.Labels.PropertyPreviousImage</span>
+                                    </a>
+                                    <a class="carousel-control-next" href="#carouselExampleControls" role="button" data-slide="next">
+                                        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                                        <span class="sr-only">@AswaqnaDAL.Resources.Labels.PropertyNextImage</span>
+                                    </a>
+
+                                    <span class="ordertype" id="ordercardtitleT" dir="@(System.Globalization.CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft ? "rtl" : "ltr")">@Model.Type_name</span>
+                                </div>
+
+                                <div class="card-body meta-wrap content" dir="@(System.Globalization.CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft ? "rtl" : "ltr")" style="text-align:start;">
+                                    @*<h1 class="card-title text-info" id="ordercardtitle">@Model.Title @if(Model.IsFeatured){<span class="bf-featured-badge" data-featured-until="@Model.FeaturedUntil?.ToString("O", System.Globalization.CultureInfo.InvariantCulture)"><i class="fa fa-star" aria-hidden="true"></i> @AswaqnaDAL.Resources.Labels.PromotionBadge</span>}</h1>*@
+                                    <p class="" id="ordercardtitleG">
+                                        <i class="fa fa-map-marker fa-lg text-danger" aria-hidden="true"></i>
+                                        <small class="text-info font-weight-bold h5">@Model.Gover_name - @Model.city_name - @Model.Area_name</small>
+                                    </p>
+
+                                    <p class="bf-property-price" id="ordercardtitleP"><strong>@Model.Value.ToString("N0")</strong> <span>@AswaqnaDAL.Resources.Labels.PropertyCurrency</span></p>
+
+                                    @if (User.Identity.IsAuthenticated)
+                                    {
+                                    @if (ViewBag.Saved != true)
+                                    {
+                                        @using (Html.BeginForm("SaveOrder", "SavedOrders", new { OrderID = Model.Id, area = "Admin" }, FormMethod.Post))
+                                        {
+                                            @Html.AntiForgeryToken()
+                                            <button type="submit" class="btn bf-property-save" aria-label="@AswaqnaDAL.Resources.Labels.PropertySave">
+
+                                                <i class="fa fa-heart-o" aria-hidden="true"></i> @AswaqnaDAL.Resources.Labels.PropertySave
+                                            </button>
+
+                                        }
+                                    }
+
+                                    else //savedBefore
+                                    {
+
+                                        @using (Html.BeginForm("unSaveOrder", "SavedOrders", new { ID = Model.Id, returnUrl = "/Home/SingleDetails/" + Model.Id, area = "Admin" }, FormMethod.Post))
+                                        {
+                                            @Html.AntiForgeryToken()
+                                            <button type="submit" class="btn bf-property-save" aria-label="@AswaqnaDAL.Resources.Labels.PropertyUnsave">
+
+                                                <i class="fa fa-heart" aria-hidden="true"></i> @AswaqnaDAL.Resources.Labels.PropertyUnsave
+                                            </button>
+
+                                        }
+                                    }
+                                    }
+
+                                    @if(!User.Identity.IsAuthenticated) {
+                                     <a class="btn bf-property-save" href="@("/Login/Login?portal=user&returnUrl=" + System.Uri.EscapeDataString("/Home/SingleDetails/" + Model.Id))"><i class="fa fa-heart-o" aria-hidden="true"></i> @AswaqnaDAL.Resources.Labels.PropertySave</a>
+                                    }
+                                    @*  *@
+
+                                </div>
+
+                                <div class="card-footer" dir="@(System.Globalization.CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft ? "rtl" : "ltr")" style="text-align:start">
+                                    <details open>
+                                        <summary class="h3">@AswaqnaDAL.Resources.Labels.PropertyDescription</summary>
+                                        <p class="bf-property-description">
+                                            @Model.Description
+
+                                        </p>
+                                        <h3 class="bf-property-spec-title">@AswaqnaDAL.Resources.Labels.PropertySpecifications</h3>
+                                        @for (int i = 0; i < ViewBag.Failds.Count; i++)
+                                        {
+                                            <i class="bi bi-tags-fill" style="font-size:1.5rem ; color:#2170b2"></i>
+                                            <div style="display:inline-block; margin:3px" class="bf-property-spec">
+                                                <span style=" font-weight:bolder; display:inline-block">
+
+                                                    <i style="display:inline-block;">@ViewBag.Failds[i].NameFailds</i>
+                                                    <i style="display:inline-block;"> @ViewBag.Failds[i].QtyFailds</i>
+                                                </span>
+
+                                            </div>
+                                        }
+
+                                    </details>
+                                </div>
+
+                            </div>
+                            @* END-OrderDetails*@
+
+
+                            @*الموقع*@
+                            <div class="content">
+                                <br /> <hr />
+                                <div class="row">
+                                    <div class="col-12" dir="@(System.Globalization.CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft ? "rtl" : "ltr")">
+                                        <h3 class="bf-property-location-title">@AswaqnaDAL.Resources.Labels.PropertyLocation</h3>
+                                        <input type="hidden" value="@Model.lat" id="locationLat" />
+                                        <input type="hidden" value="@Model.longu" id="locationLong" />
+                                        <div class="" id="mapid" >
+
+                                        </div>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+
+                    <!--singleOrders end-->
+                    <!--CommentSection-->
+                    <!--END Comment Section-->
+
+                </div>
+            </div>
+
+            <div class="col-lg-4 col-12 order-2 pl-30 pl-sm-15 pl-xs-15">
+
+                <!--Sidebar  Client Information-->
+                <div class="sidebar">
+                    <h4 class="sidebar-title" dir="@(System.Globalization.CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft ? "rtl" : "ltr")"><span class="text h4">@AswaqnaDAL.Resources.Labels.PropertyAdvertiser</span><span class="shape"></span></h4>
+
+
+                    <!--Client Card INFO-->
+                    <div class="card">
+                        <div class="card-header text-center">
+                            <i class="bi bi-person-circle" style="font-size: 2rem; color:Highlight; display:inline-block;"></i>
+                            <span style="vertical-align:-6px">@Model.User_Name</span>
+                        </div>
+
+
+
+
+                        <div class="card-footer">
+                            @*<div id="ClientPhone" style="display:inline-block;" class="mr-1">
+                                <i class="bi bi-phone " style="font-size: 1rem; color:green; display:inline-block;"></i>
+                                <span style="vertical-align:-6px">@ViewBag.Client.Phone</span>
+                            </div>
+
+                            <div id="ClientMail" style="display:inline-block">
+                                <i class="bi bi-envelope" style="font-size: 1rem; color:red; display:inline-block;"></i>
+                                <span style="vertical-align:-4px;text-decoration:underline;cursor:pointer" class="text-primary">@ViewBag.Client.Email</span>
+                            </div>*@
+
+
+                            @if(!string.IsNullOrWhiteSpace(Model.AdvertiserPhone))
+                            {<div class="bf-card-contact"><a href="tel:+@Model.AdvertiserPhone">@AswaqnaDAL.Resources.Labels.PropertyCall</a><a target="_blank" rel="noopener noreferrer" href="@("https://wa.me/"+Model.AdvertiserPhone+"?text="+Uri.EscapeDataString(AswaqnaDAL.Resources.Labels.PropertyWhatsAppMessage+" "+Model.Title+" "+Url.Action("SingleDetails","Home",new{id=Model.Id},Context.Request.Scheme)))">@AswaqnaDAL.Resources.Labels.PropertyWhatsApp</a></div>}
+                            @if(Model.Type_Id==1 || Model.Type_Id==2)
+                            {<a asp-controller="UserRequest" asp-action="Create" asp-route-orderId="@Model.Id" class="btn bf-property-contact">@(Model.Type_Id==2?AswaqnaDAL.Resources.Labels.InterestBuy:AswaqnaDAL.Resources.Labels.InterestRent)</a>}
+
+
+                        </div>
+
+
+
+
+                    </div>
+
+                    <!--END Client Card INFO-->
+
+                </div>
+                <!--END-Sidebar Client Information-->
+                <!--FeatureOrders -->
+@if (((System.Collections.Generic.IEnumerable<AswaqnaDAL.ViewModels.OrderViewModel>)ViewBag.FeaturedOrder).Any())
+                {
+                <div class="sidebar">
+                    <h4 class="sidebar-title" dir="@(System.Globalization.CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft ? "rtl" : "ltr")"><span class="text">@AswaqnaDAL.Resources.Labels.FeaturedListings</span><span class="shape"></span></h4>
+
+                    <!--Sidebar FeaturedOrdre-->
+                    <div class="sidebar-property-list pre-scrollable">
+                        @foreach (var item in ViewBag.FeaturedOrder)
+                        {
+
+
+                            <partial name="_PropertyCard" model="(AswaqnaDAL.ViewModels.OrderViewModel)item" />
+                        }
+
+
+
+
+                    </div>
+                    <!--Sidebar END-->
+
+                </div>
+                }
+
+
+
+
+
+
+
+
+            </div>
+
+        </div>
+    </div>
+</div>
+
+
+@*<form action="#basic-example-9" method="post">*@
+<!--<input id="input-9" name="input-9" class="rating rating-loading" style="display:inline">-->
+@*<button type="submit" class="btn btn-outline-primary">تفيم</button>*@
+<!--<button type="submit" id="OrderRequest" class="btn bf-property-contact">@AswaqnaDAL.Resources.Labels.PropertyContact</button>-->
+@*</form>*@
+
+
+
+
+
+
+
+@*<script>
+        $(document).ready(function () {
+            $('#input-3').rating({});
+        });
+    </script>*@
+
+
+
+<script>
+    var mymap = L.map('mapid')//.setView([39, 31], 8);
+    var lat = 0;
+    var long = 0;
+    var marker;
+
+    //onload = function getLocation() {
+    //    (navigator.geolocation)
+    //    navigator.geolocation.getCurrentPosition(showPosition);
+    //}
+
+    onload = function showPosition() {
+        lat = document.getElementById("locationLat").value;
+        long = document.getElementById("locationLong").value;
+        mymap.setView([lat, long], 14);
+        var circle = L.circle([lat, long], {
+            color: 'red',
+            fillColor: '#f03',
+            fillOpacity: 0.2,
+            radius: 500
+        }).addTo(mymap);
+        marker = L.marker([lat, long]).addTo(mymap);
+        //marker.bindPopup("<b>Your Are Here !</b>").openPopup();
+    }
+
+
+
+
+    //set the view (location on map with zoom)
+
+    // view map as (satlite)
+    var googlesat = L.tileLayer('https://{s}.google.com/vt/lyrs=s&x={x}&y={y}&z={z}', {
+        maxZoom: 28,
+        subdomains: ['mt0', 'mt1', 'mt2', 'mt3'],
+        id: 'mapbox/streets-v11',
+        tileSize: 512,
+        zoomOffset: -1
+    })
+    // view map as (street)
+    var googlestrt = L.tileLayer('https://{s}.google.com/vt/lyrs=m&x={x}&y={y}&z={z}', {
+        maxZoom: 20,
+        subdomains: ['mt0', 'mt1', 'mt2', 'mt3'],
+        id: 'mapbox/streets-v11',
+
+        tileSize: 512,
+        zoomOffset: -1
+    }).addTo(mymap)
+
+
+    //[Markers]
+    //BlueMarker On Location
+    //mymap.on('click', onMapClick);
+
+    //function onMapClick(e) {
+    //    mymap.removeLayer(marker)
+    //    marker = L.marker(e.latlng).addTo(mymap);
+    //    marker.bindPopup(`<b> الموقع المحدد!</b>`).openPopup();
+
+    //    //document.getElementById('lat').value = e.latlng.lat;
+    //    //document.getElementById('longu').value = e.latlng.lng;
+
+    //}
+
+
+    //to Navigate Between Street  S&atalitte
+    //toSatalitte
+    //var getstalite = function () {
+    //    googlesat.addTo(mymap);
+    //}
+    ////toStreet
+    //var getstreet = function () {
+    //    mymap.removeLayer(googlesat);
+    //    googlestrt.addTo(mymap);
+    //}
+</script>
+<!--New property section end-->

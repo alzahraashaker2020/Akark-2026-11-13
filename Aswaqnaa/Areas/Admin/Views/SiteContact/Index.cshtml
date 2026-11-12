@@ -1,0 +1,14 @@
+@using AswaqnaDAL.Resources
+@model AswaqnaDAL.Models.SiteContactSettings
+@{ViewData["Title"]=Labels.ContactSettings;}
+<div class="bf-packages"><section class="bf-panel"><header class="bf-panel-head"><div><h2>@Labels.ContactSettings</h2><p class="bf-note">@Labels.ContactSettingsHelp</p></div></header>
+@if(TempData["ContactMessage"]!=null){<div class="alert alert-success" role="status">@TempData["ContactMessage"]</div>}
+<form asp-action="Edit" method="post"><div asp-validation-summary="All" class="text-danger" role="alert"></div>
+<input type="hidden" name="RowVersion" value="@(Model.RowVersion==null?"":Convert.ToBase64String(Model.RowVersion))" />
+<div class="bf-reg-grid"><div class="bf-field"><label asp-for="Email"></label><input asp-for="Email" type="email" dir="ltr" class="form-control" /><span asp-validation-for="Email" class="text-danger"></span></div>
+<div class="bf-field"><label asp-for="WhatsAppNumber"></label><input asp-for="WhatsAppNumber" type="tel" dir="ltr" class="form-control" placeholder="+201012345678" /><small>@Labels.ContactPhoneHelp</small><span asp-validation-for="WhatsAppNumber" class="text-danger"></span></div>
+@foreach(var field in new[]{("FacebookUrl","Facebook"),("InstagramUrl","Instagram"),("TikTokUrl","TikTok"),("YouTubeUrl","YouTube"),("LinkedInUrl","LinkedIn"),("XUrl","X / Twitter")}){
+<div class="bf-field"><label for="@field.Item1">@field.Item2</label>@Html.TextBox(field.Item1,typeof(AswaqnaDAL.Models.SiteContactSettings).GetProperty(field.Item1).GetValue(Model),new{@class="form-control",type="url",dir="ltr",placeholder="https://"})@Html.ValidationMessage(field.Item1,null,new{@class="text-danger"})</div>}
+</div><div class="form-check mt-3"><input asp-for="State" class="form-check-input" /><label asp-for="State" class="form-check-label"></label></div>
+<footer class="bf-form-footer"><button type="submit" class="bf-button">@Labels.Save</button></footer></form></section></div>
+@section Scripts{<partial name="~/Views/Shared/_ValidationScriptsPartial.cshtml" />}

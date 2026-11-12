@@ -1,0 +1,47 @@
+@using AswaqnaDAL.Resources
+@using Aswaqnaa.Help
+@using System.Security.Claims
+@using System.Collections.Generic
+@using System.Linq
+@inject AswaqnaBLL.IRepository.IClientUserRepository TeamUsers
+@inject Aswaqnaa.Help.AdminAccess AdministrationAccess
+@{
+ var groups=new List<(string Title,string Icon,List<(string Url,string Text)> Links)>();
+ var admin=User.IsInRole("Admin");var supervisor=User.IsInRole("Supervisor");var owner=User.IsInRole("Client");var staff=User.IsInRole("ClientUser");
+ var actor=staff && int.TryParse(User.FindFirstValue(ClaimTypes.PrimarySid),out var actorId)?TeamUsers.Resolve(actorId):null;
+ if(admin || supervisor){
+  groups.Add((Labels.WorkspaceOverview,"th-large",new List<(string,string)>{("/Admin/Home/Cpanel",Labels.WorkspaceOverview)}));
+  var listings=new List<(string,string)>{("/Admin/Order/Index",Labels.WorkspaceAllListings)};
+  if(admin){listings.Add(("/UserRequest",Labels.InterestTitle));listings.Add(("/Admin/OrderHistory/Index",Labels.OrderHistory));}
+  groups.Add((Labels.WorkspaceListings,"building-o",listings));
+  var accounts=new List<(string,string)>{("/Admin/User/GetClients",Labels.WorkspaceMerchants),("/Admin/User/GetEndUser",Labels.WorkspaceUsers)};
+  if(admin){accounts.Add(("/Admin/ClientType/Index",Labels.ClientTypes));accounts.Add(("/Admin/ClientUserRole/Index",Labels.ClientUserRoles));accounts.Add(("/Admin/Administration/Index",Labels.AdminAccounts));}
+  groups.Add((Labels.WorkspaceAccounts,"users",accounts));
+  if(admin){
+   groups.Add((Labels.WorkspaceDocuments,"file-text-o",new List<(string,string)>{("/Admin/DocumentType/Index",Labels.DocumentTypes),("/Admin/ClientTypeDocument/Index",Labels.DocumentRequirements),("/Admin/ClientDocumentReview/Index",Labels.DocumentReview)}));
+   groups.Add((Labels.WorkspacePlans,"diamond",new List<(string,string)>{("/Admin/FetureSubscription/Index",Labels.PackagePlans),("/Admin/ClientPackageRequest/Index",Labels.PackageUpgradeRequests),("/Admin/ClientSubscription/Assign",Labels.AssignPackage),("/Admin/PromotionProduct/Index",Labels.PromotionProducts),("/Admin/OrderPromotion/Index",Labels.PromotionHistory)}));
+   groups.Add((Labels.WorkspaceLocations,"map-marker",new List<(string,string)>{("/Admin/Governorates/Index",Labels.BrandGovernorate),("/Admin/Cites/Index",Labels.BrandCity),("/Admin/Area/Index",Labels.BrandArea)}));
+   groups.Add((Labels.WorkspaceCatalog,"sliders",new List<(string,string)>{("/Admin/Category/Index",Labels.WorkspaceCategories),("/Admin/ProductOrService/Index",Labels.WorkspaceProducts),("/Admin/Field/Index",Labels.WorkspaceFields),("/Admin/ProductField/Index",Labels.WorkspaceProductFields)}));
+  }
+  if(admin)groups.Add((Labels.ContactSettings,"cog",new List<(string,string)>{("/Admin/SiteContact/Index",Labels.ContactSettings)}));
+  groups.Add((Labels.WorkspaceRequests,"inbox",new List<(string,string)>{("/Admin/Request/UserRequests",Labels.WorkspaceUserRequests),("/Admin/Request/ClientRequests",Labels.WorkspaceMerchantRequests)}));
+ }
+ if(owner || staff){
+  var links=new List<(string,string)>{("/Admin/Order/MyOrder",Labels.WorkspaceMyListings)};
+  if(owner || actor?.CanManageOrders==true)links.Add(("/Admin/Order/Create",Labels.WorkspaceNewListing));
+  if(owner || actor?.CanManageInterests==true)links.Add(("/UserRequest",Labels.InterestTitle));
+  groups.Add((Labels.WorkspaceListings,"building-o",links));
+  if(owner)groups.Add((Labels.WorkspacePlans,"diamond",new List<(string,string)>{("/Admin/ClientSubscription/Index",Labels.MySubscription),("/Admin/ClientPackageRequest/Index",Labels.PackageUpgradeRequests)}));
+  groups.Add((Labels.WorkspaceAccounts,"users",new List<(string,string)>{("/Admin/ClientUser/Index",staff?Labels.TeamWelcome:Labels.ClientUsers)}));
+  if(owner || actor?.CanManageDocuments==true)groups.Add((Labels.WorkspaceDocuments,"file-text-o",new List<(string,string)>{("/Admin/ClientDocument/Index",Labels.MerchantDocumentCenter)}));
+ }
+ if(User.IsInRole("User"))groups.Add((Labels.WorkspaceOverview,"home",new List<(string,string)>{("/UserRequest",Labels.InterestTitle),("/Admin/SavedOrders/MySavedOrders",Labels.WorkspaceSaved)}));
+ if(admin || supervisor)groups=groups.Select(g=>(g.Title,g.Icon,g.Links.Where(link=>AdministrationAccess.Link(User,link.Url)).ToList())).Where(g=>g.Item3.Any()).ToList();
+ var path=Context.Request.Path.Value.TrimEnd('/');
+ Func<string,bool> selected=url=>(url=="/Admin/User/GetEndUser" && path.StartsWith("/Admin/User/EndUser",StringComparison.OrdinalIgnoreCase)) || (url=="/Admin/User/GetClients" && path.StartsWith("/Admin/User/Client",StringComparison.OrdinalIgnoreCase)) || (url=="/Admin/Supervisors/SupervisorsList" && path.StartsWith("/Admin/Supervisors/",StringComparison.OrdinalIgnoreCase)) || string.Equals(path,url.TrimEnd('/'),StringComparison.OrdinalIgnoreCase) || (url.EndsWith("/Index") && (string.Equals(path,url.Substring(0,url.Length-6),StringComparison.OrdinalIgnoreCase) || path.StartsWith(url.Substring(0,url.Length-5),StringComparison.OrdinalIgnoreCase))) || (url=="/UserRequest" && path.StartsWith("/UserRequest/",StringComparison.OrdinalIgnoreCase));
+ var userId=User.FindFirstValue(ClaimTypes.PrimarySid);
+}
+<nav aria-label="@Labels.WorkspaceNavigation">
+@foreach(var group in groups){var current=group.Links.Any(link=>selected(link.Url));<details class="bf-nav-section" open="@(current || group.Title==Labels.WorkspacePlans || groups.Count<=3)"><summary><i class="fa fa-@group.Icon" aria-hidden="true"></i><span>@group.Title</span><span class="bf-nav-chevron" aria-hidden="true">⌄</span></summary><div>@foreach(var link in group.Links){<a href="@link.Url" class="@(selected(link.Url)?"is-current":"")" aria-current="@(selected(link.Url)?"page":null)">@link.Text</a>}</div></details>}
+</nav>
+<div class="bf-sidebar-account"><span>@User.Identity.Name</span>@if(User.Identity.IsAuthenticated && !staff){<a href="/Admin/User/UserProfile/@userId">@Labels.WorkspaceProfile</a>}<a href="/">@Labels.PortalBrowse</a></div>

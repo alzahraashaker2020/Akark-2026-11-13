@@ -1,0 +1,79 @@
+﻿@model AswaqnaDAL.Models.AppUsers
+@{
+    ViewData["Title"] = "تعديل مشرف";
+
+}
+
+<div class="container">
+
+    <!--  action="index.html"  -->
+    <form class="login-form" asp-action="Edit" method="put" asp-controller="Supervisors">
+        <div class="login-wrap">
+
+            @*<p style="margin-top: -25px;">
+            <span style="color:#000">انشاء حساب تاجر</span>
+            <a asp-action="CreatNewClient" asp-controller="Login" asp-area="Admin" style=" color: #d0a60f; font-size: 16px; font-weight: bold;" class=" btn-block">اضغط هنا</a>
+        </p>
+        <p>
+            <span style="color:#000">او ادخل بياناتك لانشاء حساب مستخدم</span>
+        </p>*@
+            <!--  username  -->
+            <input asp-for="Id" hidden value="@Model.Id" />
+            <div class="form-group">
+                <div class="input-group">
+                    <input asp-for="UserName" class="form-control" value="@Model.UserName" placeholder="اسم المستخدم" autofocus>
+                    <span class="input-group-addon"><i class="fa fa-user-o"></i></span>
+                </div>
+                <span asp-validation-for="UserName" class="text-danger"></span>
+            </div>
+            <!--  Address -->
+            @*<div class="form-group">
+            <div class="input-group">
+                <input asp-for="" class="form-control" placeholder="العنوان" autofocus>
+                <span class="input-group-addon"><i class="fa fa-address-book"></i> </span>
+            </div>
+            <span asp-validation-for="UserName" class="text-danger"></span>
+        </div>*@
+            <!--  gmail -->
+            <div class="form-group">
+                <div class="input-group">
+                    <input asp-for="Email" class="form-control" value="@Model.Email" placeholder="الايميل" autofocus>
+                    <span class="input-group-addon"><i class="fa fa-google-plus-circle"></i></span>
+                </div>
+                <span asp-validation-for="Email" class="text-danger"></span>
+            </div>
+            <!--  mobil -->
+            <div class="form-group">
+                <div class="input-group">
+                    <input asp-for="Phone" class="form-control" value="@Model.Phone" placeholder="موبايل" autofocus>
+                    <span class="input-group-addon"><i class="fa fa-phone" aria-hidden="true"></i></span>
+                </div>
+                <span asp-validation-for="Phone" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <div class="input-group">
+                    <input asp-for="Password" type="text" value="@Model.Password" class="form-control" placeholder="كلمة المرور">
+                    <span class="input-group-addon"><i class="fa fa-lock"></i></span>
+                </div>
+                <span asp-validation-for="Password" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <div class="input-group">
+                    <input asp-for="ConfirmPassword" class="form-control" placeholder="تأكيد كلمة المرور">
+                    <span class="input-group-addon"><i class="fa fa-lock"></i></span>
+                </div>
+                <span asp-validation-for="ConfirmPassword" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <div class="input-group">
+                    <input asp-for="State" type="checkbox" checked="@Model.State" class="form-control" >
+                 </div>
+             </div>
+
+            <div class="form-group w-100">
+                <input type="submit" value="انشاء حساب" class="btn btn-primary btn-lg btn-block" />
+                <a asp-action="SupervisorsList" asp-controller="Supervisors" asp-area="Admin" class="btn btn-danger btn-lg btn-block">الغاء</a>
+            </div>
+        </div>
+    </form>
+</div>

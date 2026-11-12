@@ -1,0 +1,67 @@
+﻿@using AswaqnaDAL.Resources
+@using Microsoft.AspNetCore.Mvc.Rendering
+@model AswaqnaDAL.ViewModels.AdminOrderIndexViewModel
+@{
+    ViewData["Title"] = Labels.AdminOrdersTitle;
+    var today = DateTime.UtcNow.Date;
+    string PageUrl(int page) => Url.Action("Index",new { Model.Search,Model.OwnerId,Model.ProductId,Model.TypeId,Model.GovernorateId,Model.Status,Model.Featured,Model.Sort,Page=page })+"#listing-results";
+    string OfferName(string name) => name=="بيع"?Labels.AdminOrdersSale:name=="ايجار" || name=="إيجار"?Labels.AdminOrdersRent:name;
+}
+<link rel="stylesheet" href="~/css/admin-orders.css" asp-append-version="true" />
+<div class="bf-order-admin">
+    <header class="bf-order-intro">
+        <div><span class="bf-eyebrow">@Labels.BrandName</span><h2>@Labels.AdminOrdersTitle</h2><p>@Labels.AdminOrdersIntro</p></div>
+        <a class="bf-button" asp-action="Create">@Labels.AddYourProperty</a>
+    </header>
+    <section class="bf-order-stats" aria-label="@Labels.AdminOrdersTotal">
+        <article><span>@Labels.AdminOrdersTotal</span><strong>@Model.TotalListings.ToString("N0")</strong><i class="fa fa-building-o" aria-hidden="true"></i></article>
+        <article><span>@Labels.AdminOrdersLive</span><strong>@Model.ActiveListings.ToString("N0")</strong><i class="fa fa-eye" aria-hidden="true"></i></article>
+        <article><span>@Labels.AdminOrdersFeatured</span><strong>@Model.FeaturedListings.ToString("N0")</strong><i class="fa fa-star-o" aria-hidden="true"></i></article>
+        <article><span>@Labels.AdminOrdersExpired</span><strong>@Model.ExpiredListings.ToString("N0")</strong><i class="fa fa-clock-o" aria-hidden="true"></i></article>
+    </section>
+    <p class="bf-order-stats-note">@Labels.AdminOrdersAllHelp</p>
+    <section class="bf-order-filter-panel" aria-labelledby="order-filter-title">
+        <div class="bf-order-section-title"><h3 id="order-filter-title"><i class="fa fa-sliders" aria-hidden="true"></i> @Labels.AdminOrdersFilters</h3></div>
+        <form asp-action="Index" method="get" class="bf-order-filters" role="search">
+            <div class="bf-order-search"><label asp-for="Search">@Labels.AdminOrdersSearch</label><input asp-for="Search" maxlength="160" placeholder="@Labels.AdminOrdersSearchHint" type="search" /></div>
+            <div><label asp-for="OwnerId">@Labels.AdminOrdersOwner</label><select asp-for="OwnerId" asp-items="@(new SelectList(Model.Owners,"Id","Name"))"><option value="">@Labels.AdminOrdersAll</option></select></div>
+            <div><label asp-for="ProductId">@Labels.AdminOrdersProduct</label><select asp-for="ProductId" asp-items="@(new SelectList(Model.Products,"Id","Name"))"><option value="">@Labels.AdminOrdersAll</option></select></div>
+            <div><label asp-for="TypeId">@Labels.AdminOrdersType</label><select asp-for="TypeId"><option value="">@Labels.AdminOrdersAll</option>@foreach(var option in Model.Types){<option value="@option.Id">@OfferName(option.Name)</option>}</select></div>
+            <div><label asp-for="GovernorateId">@Labels.AdminOrdersGovernorate</label><select asp-for="GovernorateId" asp-items="@(new SelectList(Model.Governorates,"Id","Name"))"><option value="">@Labels.AdminOrdersAll</option></select></div>
+            <div><label asp-for="Status">@Labels.AdminOrdersStatus</label><select asp-for="Status"><option value="">@Labels.AdminOrdersAll</option><option value="active">@Labels.AdminOrdersLive</option><option value="inactive">@Labels.AdminOrdersStopped</option><option value="expired">@Labels.AdminOrdersExpired</option><option value="scheduled">@Labels.AdminOrdersScheduled</option><option value="hidden">@Labels.AdminOrdersHidden</option></select></div>
+            <div><label asp-for="Featured">@Labels.AdminOrdersVisibility</label><select asp-for="Featured"><option value="">@Labels.AdminOrdersAll</option><option value="yes">@Labels.AdminOrdersFeatured</option><option value="no">@Labels.AdminOrdersOrdinary</option></select></div>
+            <div><label asp-for="Sort">@Labels.AdminOrdersSort</label><select asp-for="Sort"><option value="">@Labels.AdminOrdersNewest</option><option value="oldest">@Labels.AdminOrdersOldest</option><option value="priceAsc">@Labels.AdminOrdersPriceAsc</option><option value="priceDesc">@Labels.AdminOrdersPriceDesc</option></select></div>
+            <footer><button type="submit" class="bf-button"><i class="fa fa-search" aria-hidden="true"></i> @Labels.AdminOrdersApply</button><a class="bf-button bf-secondary" asp-action="Index">@Labels.AdminOrdersReset</a></footer>
+        </form>
+    </section>
+    <section id="listing-results" class="bf-order-results" aria-labelledby="order-results-title">
+        <header class="bf-order-results-head"><div><h3 id="order-results-title">@Labels.AdminOrdersResults <span>@Model.ResultsCount.ToString("N0")</span></h3><p>@string.Format(Labels.AdminOrdersResultCount,Model.ResultsCount.ToString("N0"))</p></div>@if(Model.ResultsCount>0){<span>@string.Format(Labels.AdminOrdersRange,(Model.Page-1)*Model.PageSize+1,Math.Min(Model.Page*Model.PageSize,Model.ResultsCount),Model.ResultsCount)</span>}</header>
+        @if(!Model.Items.Any())
+        {
+            <div class="bf-order-empty"><i class="fa fa-search" aria-hidden="true"></i><h3>@Labels.AdminOrdersEmpty</h3><p>@Labels.AdminOrdersEmptyHelp</p><a class="bf-button bf-secondary" asp-action="Index">@Labels.AdminOrdersReset</a></div>
+        }
+        else
+        {
+            <div class="bf-order-table-wrap" tabindex="0" role="region" aria-label="@Labels.AdminOrdersResults">
+                <table class="bf-order-table"><thead><tr><th>@Labels.AdminOrdersListing</th><th>@Labels.AdminOrdersOwner</th><th>@Labels.AdminOrdersType</th><th>@Labels.AdminOrdersPrice</th><th>@Labels.AdminOrdersStatus</th><th>@Labels.AdminOrdersDates</th><th>@Labels.Actions</th></tr></thead><tbody>
+                @foreach(var item in Model.Items)
+                {
+                    var live=Model.VisibleIds.Contains(item.Id);
+                    var state=!item.State?Labels.AdminOrdersStopped:item.DateOut==null || item.DateOut<today?Labels.AdminOrdersExpired:item.DateIn>today?Labels.AdminOrdersScheduled:live?Labels.AdminOrdersLive:Labels.AdminOrdersHidden;
+                    var tone=live?"is-live":!item.State?"is-paused":item.DateOut==null || item.DateOut<today?"is-expired":"is-muted";
+                    <tr data-order-id="@item.Id">
+                        <td class="bf-order-property"><div class="bf-order-property-inner"><img src="@Url.Content("~/images/"+System.IO.Path.GetFileName(item.UrlImag))" alt="@Labels.AdminOrdersImage" loading="lazy" /><div><span class="bf-order-id"><bdi>#@item.Id</bdi> · @item.Product_name</span><a class="bf-order-name" asp-action="Details" asp-route-id="@item.Id">@item.Title</a><span class="bf-order-place"><i class="fa fa-map-marker" aria-hidden="true"></i> @item.Gover_name · @item.city_name · @item.Area_name</span>@if(item.IsFeatured && live){<span class="bf-order-featured"><i class="fa fa-star" aria-hidden="true"></i> @Labels.AdminOrdersFeatured</span>}else{<span class="bf-order-ordinary">@Labels.AdminOrdersOrdinary</span>}</div></div></td>
+                        <td data-label="@Labels.AdminOrdersOwner"><span class="bf-order-owner">@item.User_Name</span><small><bdi>#@item.User_Id</bdi></small></td>
+                        <td data-label="@Labels.AdminOrdersType"><span class="bf-order-offer">@OfferName(item.Type_name)</span></td>
+                        <td data-label="@Labels.AdminOrdersPrice"><strong class="bf-order-price"><bdi>@item.Value.ToString("N0")</bdi></strong><small>@Labels.PropertyCurrency</small></td>
+                        <td data-label="@Labels.AdminOrdersStatus"><span class="bf-order-status @tone"><span aria-hidden="true"></span>@state</span></td>
+                        <td class="bf-order-dates" data-label="@Labels.AdminOrdersDates"><span>@Labels.AdminOrdersStart <bdi>@item.DateIn.ToString("yyyy-MM-dd")</bdi></span><span>@Labels.AdminOrdersEnd <bdi>@(item.DateOut?.ToString("yyyy-MM-dd")??"—")</bdi></span></td>
+                        <td class="bf-order-actions" data-label="@Labels.Actions"><div><a asp-action="Details" asp-route-id="@item.Id">@Labels.Details</a><a asp-action="Edit" asp-route-id="@item.Id">@Labels.Edit</a><a class="bf-order-delete" asp-action="Delete" asp-route-id="@item.Id">@Labels.AdminOrdersDelete</a></div></td>
+                    </tr>
+                }
+                </tbody></table>
+            </div>
+            <footer class="bf-order-pagination"><span>@string.Format(Labels.AdminOrdersPage,Model.Page,Model.TotalPages)</span><nav aria-label="@Labels.AdminOrdersResults">@if(Model.Page>1){<a href="@PageUrl(Model.Page-1)" rel="prev">@Labels.PreviousPage</a>}@for(var number=Math.Max(1,Model.Page-2);number<=Math.Min(Model.TotalPages,Model.Page+2);number++){<a href="@PageUrl(number)" aria-current="@(number==Model.Page?"page":null)" class="@(number==Model.Page?"is-current":"")">@number</a>}@if(Model.Page<Model.TotalPages){<a href="@PageUrl(Model.Page+1)" rel="next">@Labels.NextPage</a>}</nav></footer>
+        }
+    </section>
+</div>

@@ -1,0 +1,52 @@
+﻿@model AswaqnaDAL.ViewModels.OrderViewModel
+@using AswaqnaDAL.Resources
+@using System.Globalization
+@{
+    var direction = CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft ? "rtl" : "ltr";
+    var location = string.Join(" · ", new[] { Model.Gover_name, Model.city_name, Model.Area_name }.Where(s => !string.IsNullOrWhiteSpace(s)));
+}
+<article class="bf-property-card @(Model.IsFeatured ? "bf-featured-card" : "")" dir="@direction">
+    <a class="bf-property-photo" asp-controller="Home" asp-action="SingleDetails" asp-route-id="@Model.Id" aria-label="@Model.Title">
+        <img data-property-image src="@Url.Action("Thumbnail","PropertyImage",new{name=Model.UrlImag})" alt="@Model.Title" loading="lazy" width="640" height="420" />
+        <span class="bf-property-tags">
+            @if (Model.IsFeatured)
+            {
+                <span class="bf-featured-badge" data-featured-until="@Model.FeaturedUntil?.ToString("O", CultureInfo.InvariantCulture)"><i class="fa fa-star" aria-hidden="true"></i> @Labels.PromotionBadge</span>
+            }
+            @if (!string.IsNullOrWhiteSpace(Model.Type_name)) { <span class="bf-property-type">@Model.Type_name</span> }
+        </span>
+        @if(Model.PhotoCount>0){<span class="bf-property-photo-count" title="@Labels.PropertyPhotoCount"><i class="fa fa-camera" aria-hidden="true"></i> @Model.PhotoCount</span>}
+    </a>
+    <div class="bf-card-save">
+    @if(User.Identity?.IsAuthenticated==true && (User.IsInRole("User") || User.IsInRole("Client") || User.IsInRole("Admin") || User.IsInRole("Supervisor")))
+    {
+        <form asp-area="Admin" asp-controller="SavedOrders" asp-action="@(Model.SavedOrderId.HasValue?"unSaveOrder":"SaveOrder")" method="post">
+            @if(Model.SavedOrderId.HasValue){<input type="hidden" name="ID" value="@Model.Id" />}else{<input type="hidden" name="OrderID" value="@Model.Id" />}
+            <input type="hidden" name="returnUrl" value="@(Context.Request.Path+Context.Request.QueryString)" />
+            <button type="submit" aria-label="@(Model.SavedOrderId.HasValue?Labels.PropertyUnsave:Labels.PropertySave)" title="@(Model.SavedOrderId.HasValue?Labels.PropertyUnsave:Labels.PropertySave)"><i class="fa @(Model.SavedOrderId.HasValue?"fa-heart":"fa-heart-o")" aria-hidden="true"></i></button>
+        </form>
+    }
+    else
+    {<a href="@("/Login/Login?portal=user&returnUrl="+Uri.EscapeDataString("/Home/SingleDetails/"+Model.Id))" aria-label="@Labels.PropertySave"><i class="fa fa-heart-o" aria-hidden="true"></i></a>}
+    </div>
+    <div class="bf-property-body">
+        <h3><a asp-controller="Home" asp-action="SingleDetails" asp-route-id="@Model.Id">@Model.Title</a></h3>
+        <p class="bf-property-location"><i class="fa fa-map-marker" aria-hidden="true"></i> @location</p>
+        <p class="bf-property-price">@if(Model.Value>0){<strong>@Model.Value.ToString("N0", CultureInfo.CurrentCulture)</strong> <span>@Labels.PropertyCurrency</span>}else{<strong>@Labels.PropertyPriceOnRequest</strong>}</p>
+        @if (!string.IsNullOrWhiteSpace(Model.Product_name)) { <p class="bf-property-category"><i class="fa fa-building-o" aria-hidden="true"></i> @Model.Product_name</p> }
+        <div class="bf-card-facts">
+        @if(!string.IsNullOrWhiteSpace(Model.PropertyArea)){<span title="@Labels.PropertyArea"><i class="fa fa-arrows-alt" aria-hidden="true"></i> @Model.PropertyArea @Labels.PropertyAreaUnit</span>}
+        @if(!string.IsNullOrWhiteSpace(Model.Bedrooms)){<span title="@Labels.PropertyBedrooms"><i class="fa fa-bed" aria-hidden="true"></i> @Model.Bedrooms</span>}
+        @if(!string.IsNullOrWhiteSpace(Model.Bathrooms)){<span title="@Labels.PropertyBathrooms"><i class="fa fa-bath" aria-hidden="true"></i> @Model.Bathrooms</span>}
+        </div>
+    </div>
+    @if(!string.IsNullOrWhiteSpace(Model.AdvertiserPhone))
+    {
+        var message=Labels.PropertyWhatsAppMessage+" "+Model.Title+" "+Url.Action("SingleDetails","Home",new{id=Model.Id},Context.Request.Scheme);
+        <div class="bf-card-contact"><a href="tel:+@Model.AdvertiserPhone"><i class="fa fa-phone" aria-hidden="true"></i> @Labels.PropertyCall</a><a href="@("https://wa.me/"+Model.AdvertiserPhone+"?text="+Uri.EscapeDataString(message))" target="_blank" rel="noopener noreferrer"><i class="fa fa-whatsapp" aria-hidden="true"></i> @Labels.PropertyWhatsApp</a></div>
+    }
+    <footer class="bf-property-footer">
+        <div class="bf-property-advertiser"><i class="fa fa-user-o" aria-hidden="true"></i><div><small>@Labels.PropertyAdvertiser</small><span>@Model.User_Name</span></div></div>
+        <a class="bf-property-details" asp-controller="Home" asp-action="SingleDetails" asp-route-id="@Model.Id">@Labels.PropertyViewDetails <span aria-hidden="true">‹</span></a>
+    </footer>
+</article>

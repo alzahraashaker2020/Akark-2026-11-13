@@ -1,0 +1,16 @@
+﻿@model AswaqnaDAL.ViewModels.UserViewModel
+@using AswaqnaDAL.Resources
+@{ViewData["Title"]=Labels.PortalRegisterUser;}
+<section class="bf-interests"><div class="bf-interest-shell bf-interest-narrow"><header><span class="bf-interest-eyebrow">@Labels.PortalUser</span><h1>@Labels.PortalRegisterUser</h1><p>@Labels.PortalRegistrationHelp</p></header>
+@if(ViewData["GuestInterestId"]!=null){<p class="bf-interest-notice">@Labels.GuestRegistrationHint</p>}
+<div class="bf-interest-panel"><form asp-action="CreatNewUser" method="post">
+<div asp-validation-summary="All" class="text-danger" role="alert"></div>
+@if(ViewData["GuestInterestId"]!=null){<input type="hidden" name="interestId" value="@ViewData["GuestInterestId"]"/>}
+<label asp-for="UserName"></label><input asp-for="UserName" autocomplete="username" maxlength="50" class="form-control"/><span asp-validation-for="UserName" class="text-danger"></span>
+<label asp-for="Email"></label><input asp-for="Email" autocomplete="email" type="email" class="form-control"/><span asp-validation-for="Email" class="text-danger"></span>
+<label asp-for="Phone"></label><input asp-for="Phone" autocomplete="tel" type="tel" class="form-control" dir="ltr"/><span asp-validation-for="Phone" class="text-danger"></span>
+<label asp-for="Address"></label><input asp-for="Address" autocomplete="street-address" class="form-control"/>
+<label asp-for="Password"></label><input asp-for="Password" autocomplete="new-password" type="password" value="" class="form-control"/><span asp-validation-for="Password" class="text-danger"></span>
+<label asp-for="ConfirmPassword"></label><input asp-for="ConfirmPassword" autocomplete="new-password" type="password" value="" class="form-control"/><span asp-validation-for="ConfirmPassword" class="text-danger"></span>
+<div class="bf-portal-actions"><button type="submit" class="bf-interest-primary">@Labels.PortalRegisterUser</button><a asp-action="Login" asp-route-portal="user" class="bf-interest-secondary">@Labels.PortalSignIn</a></div>
+</form></div></div></section>

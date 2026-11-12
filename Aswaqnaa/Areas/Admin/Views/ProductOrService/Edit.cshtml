@@ -1,0 +1,84 @@
+﻿@model AswaqnaDAL.ViewModels.ProductorServiceEditViewModel
+
+@{
+    ViewData["Title"] = "تعديل";
+
+}
+
+<h1>تعديل </h1>
+
+<h4>منتج او خدمة</h4>
+<hr />
+<div class="row">
+    <div class="col-md-6">
+        <form asp-action="Edit" enctype="multipart/form-data">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            @Html.Hidden("ExistingImagePath")
+            <div class="form-group">
+                <label asp-for="Id" class="control-label"></label>
+                <input asp-for="Id" readonly class="form-control" />
+            </div>
+            <div class="form-group">
+                <label asp-for="Name" class="control-label"></label>
+                <input asp-for="Name" class="form-control" />
+                <span asp-validation-for="Name" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Code" class="control-label"></label>
+                <input asp-for="Code" class="form-control" />
+                <span asp-validation-for="Code" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="CategoryId" class="control-label">الفئة</label>
+                <select asp-for="CategoryId" asp-items="@(new SelectList(@ViewBag.Categories,"Id", "Name"))" class="form-control">
+                </select>
+                <span asp-validation-for="CategoryId" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Image" class="control-label">صورة المنتج او الخدمه</label>
+                <div>
+                    <img asp-for="Image" src="~/images/@Model.ExistingImagePath" asp-append-version="true" width="100px" height="80px" />
+                </div>
+                <br />
+                <div class="custom-file">
+                    <input asp-for="Image" class="form-control  custom-file-input" />
+                    <label class="custom-file-label">تغيير صورة...</label>
+                </div>
+                <span asp-validation-for="Image" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="State" class="control-label">الحالة</label>
+                <select asp-for="State" class="form-control">
+                    <option>--- اختار حالة الفئه ---</option>
+                    <option value="true">متوفر</option>
+                    <option value="false">غير متوفر</option>
+                </select>
+                <span asp-validation-for="State" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Desc" class="control-label"></label>
+                <input asp-for="Desc" class="form-control" />
+                <span asp-validation-for="Desc" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="حفظ" class="btn btn-info " />
+                <a asp-action="Index" class="btn btn-outline-info  ">العودة للقائمة</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    <script>
+        //for appear name of selected image from input field
+        $(document).ready(function () {
+            $('.custom-file-input').on("change", function () {
+                var fileName = $(this).val().split("\\").pop();
+                $(this).next('.custom-file-label').text(fileName);
+            })
+        });
+    </script>
+}

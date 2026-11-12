@@ -1,0 +1,16 @@
+@using AswaqnaDAL.Resources
+@model AswaqnaDAL.ViewModels.ClientDocumentRequirementsViewModel
+@{ var ar = System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "ar"; }
+<section><h2>@Labels.DocumentRequirements</h2><p class="alert alert-info">@Labels.DocumentDefinitionNotice</p>
+@if (!Model.HasClientType) { <p>@Labels.ClientTypeNotAssigned</p> }
+else {
+<p>@Labels.ClientTypeName: @Model.ClientTypeName</p>
+@if (!Model.Requirements.Any()) { <p>@Labels.NoRequirements</p> }
+else {
+<div class="table-responsive"><table class="table table-bordered"><thead><tr><th>@Labels.DocumentTypeName</th><th>@Labels.IsRequired</th><th>@Labels.MinFiles</th><th>@Labels.MaxFiles</th><th>@Labels.MaxFileSizeMB</th><th>@Labels.AllowedFormats</th><th>@Labels.RequireExpiryDate</th></tr></thead><tbody>
+@foreach(var item in Model.Requirements) {
+<tr><td>@(ar ? item.DocumentType.Name : item.DocumentType.NameEn)</td><td>@(item.IsRequired ? Labels.Yes : Labels.No)</td><td>@item.MinFiles</td><td>@item.MaxFiles</td><td>@item.MaxFileSizeMB</td><td>@if(item.AllowImages){<span>@Labels.AllowImages </span>} @if(item.AllowPdf){<span>@Labels.AllowPdf</span>}</td><td>@(item.RequireExpiryDate ? Labels.Yes : Labels.No)</td></tr>
+}
+</tbody></table></div>
+}}
+</section>

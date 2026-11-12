@@ -1,0 +1,7 @@
+@model AswaqnaDAL.Models.Requests
+@using AswaqnaDAL.Resources
+@{ViewData["Title"]=Labels.LegacyRequestDetails;}
+<h2>@Labels.LegacyRequestDetails #@Model.Id</h2>
+<dl><dt>@Labels.InterestCustomer</dt><dd>@Model.User?.UserName</dd><dt>@Labels.InterestCreatedOn</dt><dd>@Model.Date?.ToString("yyyy-MM-dd")</dd><dt>@Labels.InterestStatus</dt><dd>@Model.State</dd><dt>@Labels.LegacyRequestDescription</dt><dd>@Model.Desc</dd></dl>
+<div class="table-responsive"><table class="table"><thead><tr><th>@Labels.NameAr</th><th>@Labels.InterestStatus</th><th>@Labels.LegacyRequestDescription</th></tr></thead><tbody>@foreach(var d in Model.RequestDetails){<tr><td>@d.ProdOrServ?.Name</td><td>@d.State</td><td>@d.Desc</td></tr>}</tbody></table></div>
+<a class="btn btn-outline-primary" asp-action="UserRequests">@Labels.BackToList</a>

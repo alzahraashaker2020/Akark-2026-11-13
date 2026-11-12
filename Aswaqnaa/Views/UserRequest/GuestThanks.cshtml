@@ -1,0 +1,11 @@
+﻿@model AswaqnaDAL.Models.UserRequest
+@using AswaqnaDAL.Resources
+@{ViewData["Title"]=Labels.GuestThanks;}
+<section class="bf-interests"><div class="bf-interest-shell bf-interest-narrow">
+<header><span class="bf-interest-eyebrow">@Labels.GuestInterest</span><h1>✓ @Labels.GuestThanks</h1><p>@Labels.GuestThanksIntro</p></header>
+<div class="bf-interest-panel"><div class="bf-interest-tags"><span class="bf-interest-state state-@Model.State">@Aswaqnaa.Help.UserRequestPresentation.Status(Model)</span></div><h2>@Model.OrderTitle</h2><hr/>
+<h2>@Labels.GuestOptionalAccount</h2><p>@Labels.GuestOptionalAccountHelp</p><div class="bf-portal-actions">
+<a asp-controller="Login" asp-action="CreatNewUser" asp-route-interestId="@Model.RequestId" class="bf-interest-primary">@Labels.GuestCreateAccount</a>
+<a asp-controller="Login" asp-action="Login" asp-route-portal="user" asp-route-returnUrl="@Url.Action("LinkGuest","UserRequest",new{id=Model.RequestId})" class="bf-interest-secondary">@Labels.GuestHaveAccount</a></div>
+<a asp-controller="Home" asp-action="Index" class="bf-interest-back" style="margin-top:20px">@Labels.GuestContinueBrowsing</a></div>
+</div></section>

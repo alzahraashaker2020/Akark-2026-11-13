@@ -1,0 +1,100 @@
+﻿@model AswaqnaDAL.ViewModels.OfferEditViewModel
+@{
+    ViewData["Title"] = "تعديل";
+
+}
+
+<h1>تعديل</h1>
+
+<h4>عرض</h4>
+
+<hr />
+<div class="row">
+    <div class="col-md-6">
+        <form asp-action="Edit" enctype="multipart/form-data">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="ClientId"/>
+            <div class="form-group">
+                <label class="control-label">الفئة</label>
+                <select id="CategoryId" asp-items="@(new SelectList(@ViewBag.Categories,"Id", "Name"))" class="form-control">
+                    <option value="">--- اختار الفئة ---</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label asp-for="ProdOrServId" class="control-label">المنتج او الخدمه</label>
+                <select asp-for="ProdOrServId" asp-items="@(new SelectList(@ViewBag.ProdsOrServs,"Id", "Name"))" class="form-control">
+                    <option value="">---  اختار المنتج او الخدمه ---</option>
+                </select>
+                <span asp-validation-for="ProdOrServId" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Photo" class="control-label">صورة العرض</label>
+                <div>
+                    <img asp-for="Photo" src="~/images/@Model.ExistingImagePath" asp-append-version="true" width="100px" height="80px" />
+                </div>
+                <br />
+                <div class="custom-file">
+                    <input asp-for="Photo" class="form-control  custom-file-input" />
+                    <label class="custom-file-label">تغيير صورة...</label>
+                </div>
+                <span asp-validation-for="Photo" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="DisplayDate" class="control-label">تاريخ العرض</label>
+                <div class="input-group date" data-provide="datepicker">
+                    <input asp-for="DisplayDate" autocomplete="off" type="text" class="form-control" asp-format="{0:yyyy-MM-dd}">
+                    <div class="input-group-addon">
+                        <span class="glyphicon glyphicon-th"></span>
+                    </div>
+                </div>
+                <span asp-validation-for="DisplayDate" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Desc" class="control-label">الوصف</label>
+                <textarea asp-for="Desc" class="form-control"></textarea>
+                <span asp-validation-for="Desc" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <input type="submit" value="حفظ" class="btn btn-info " />
+                <a asp-action="Index" class="btn btn-info ">العودة للقائمة</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+<script>
+        //for appear name of selected image from input field
+        $(document).ready(function () {
+            $('.custom-file-input').on("change", function () {
+                var fileName = $(this).val().split("\\").pop();
+                $(this).next('.custom-file-label').text(fileName);
+            });
+
+            $('.datepicker').datepicker({
+                format: 'dd/mm/yyyy'
+            });
+            //for get Products or services when select category
+            $('#CategoryId').change(function () {
+
+                var url ='@Url.Content("~/")'+"admin/Offer/GetProdOrServ";
+                var ddl_source = $('#CategoryId');
+                $.getJSON(url, { CategoryId: ddl_source.val() }, function (data) {
+                    var items = '';
+                    $('#ProdOrServId').empty();
+                    items = "<option value=''>--- اختار المنتج او الخدمة ---</option>";
+                    $.each(data, function (i, ProdOrServ) {
+                        items += "<option value='" + ProdOrServ.value + "'>" + ProdOrServ.text + "</option>";
+                    });
+                    $('#ProdOrServId').html(items);
+
+                });
+            });
+
+        });
+</script>
+}

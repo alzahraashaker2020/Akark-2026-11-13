@@ -1,0 +1,22 @@
+@using AswaqnaDAL.Resources
+@model string[]
+<div class="bf-total" id="packageQuoteBox" hidden><span>@Labels.TotalAmount</span><strong class="bf-amount" id="packageQuoteTotal" role="status"></strong></div>
+<script>
+(function(){
+    var plan=document.getElementById(@Json.Serialize(Model[0]));
+    var months=document.getElementById(@Json.Serialize(Model[1]));
+    var output=document.getElementById('packageQuoteTotal');
+    var request=0;
+    async function update(){
+        var current=++request;output.textContent='';document.getElementById('packageQuoteBox').hidden=true;
+        if(!plan || !months || !plan.value)return;
+        try{
+            var response=await fetch('/Login/PackageQuote?id='+encodeURIComponent(plan.value)+'&months='+encodeURIComponent(months.value));
+            if(!response.ok || current!==request)return;
+            var quote=await response.json();
+            if(current===request){output.textContent=Number(quote.totalAmount).toFixed(2)+' '+quote.currency;document.getElementById('packageQuoteBox').hidden=false;}
+        }catch{if(current===request)output.textContent='';}
+    }
+    if(plan && months){plan.addEventListener('change',update);months.addEventListener('change',update);update();}
+})();
+</script>

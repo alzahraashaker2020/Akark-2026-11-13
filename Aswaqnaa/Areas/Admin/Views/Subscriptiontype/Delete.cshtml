@@ -1,0 +1,37 @@
+﻿@model AswaqnaDAL.ViewModels.SubscriptiontypeViewModel
+
+@{
+    ViewData["Title"] = "حذف";
+}
+
+<h4 class="text-warning">  تاكيد الحذف؟</h4>
+
+    <div class="card " style="width:600px">
+        <div class="card-header"> حالة الاشتراك</div>
+        <div class="card-body">
+
+            <div class="form-row">
+                <label asp-for="Id" class="control-label col-sm-2"> الرقم التعريفى</label>
+                <input asp-for="Id" class="form-control col-sm-8" readonly />
+
+            </div>
+            <div class="form-row">
+                <label asp-for="Name" class="control-label col-sm-2"></label>
+                <input asp-for="Name" class="form-control col-sm-8" readonly />
+
+            </div>
+
+            <div class="form-row">
+                <label asp-for="Subscriptionname" class="control-label col-sm-2"> نوع الحساب</label>
+                <input asp-for="Subscriptionname" class="form-control col-sm-8" readonly />
+
+            </div>
+
+        </div>
+
+
+        <form asp-action="Delete">
+            <input type="submit" value="حذف" class="btn btn-danger" /> |
+            <a asp-action="Index" class="btn btn-outline-secondary ">العوده للقائمة</a>
+        </form>
+</div>

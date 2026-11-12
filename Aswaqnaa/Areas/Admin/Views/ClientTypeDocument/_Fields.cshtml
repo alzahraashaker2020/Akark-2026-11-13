@@ -1,0 +1,14 @@
+@using AswaqnaDAL.Resources
+@model AswaqnaDAL.Models.ClientTypeDocument
+<div asp-validation-summary="All" class="text-danger" role="alert"></div>
+<div class="form-group"><label asp-for="ClientTypeId"></label><select asp-for="ClientTypeId" asp-items="ViewBag.ClientTypes" class="form-control"><option value="">@Labels.SelectClientType</option></select><span asp-validation-for="ClientTypeId" class="text-danger"></span></div>
+<div class="form-group"><label asp-for="DocumentTypeId"></label><select asp-for="DocumentTypeId" asp-items="ViewBag.DocumentTypes" class="form-control"><option value="">@Labels.SelectDocumentType</option></select><span asp-validation-for="DocumentTypeId" class="text-danger"></span></div>
+<div class="form-group"><label asp-for="MinFiles"></label><input asp-for="MinFiles" class="form-control" /><span asp-validation-for="MinFiles" class="text-danger"></span></div>
+<div class="form-group"><label asp-for="MaxFiles"></label><input asp-for="MaxFiles" class="form-control" /><span asp-validation-for="MaxFiles" class="text-danger"></span></div>
+<div class="form-group"><label asp-for="MaxFileSizeMB"></label><input asp-for="MaxFileSizeMB" class="form-control" /><span asp-validation-for="MaxFileSizeMB" class="text-danger"></span></div>
+<p class="text-muted">@Labels.FilesHelp</p>
+<div class="form-group"><input asp-for="IsRequired" /> <label asp-for="IsRequired"></label><span asp-validation-for="IsRequired" class="text-danger"></span></div>
+<div class="form-group"><input asp-for="AllowImages" /> <label asp-for="AllowImages"></label><span asp-validation-for="AllowImages" class="text-danger"></span></div>
+<div class="form-group"><input asp-for="AllowPdf" /> <label asp-for="AllowPdf"></label><span asp-validation-for="AllowPdf" class="text-danger"></span></div>
+<div class="form-group"><input asp-for="RequireExpiryDate" /> <label asp-for="RequireExpiryDate"></label><span asp-validation-for="RequireExpiryDate" class="text-danger"></span></div>
+<div class="form-group"><input asp-for="State" /> <label asp-for="State"></label><span asp-validation-for="State" class="text-danger"></span></div>

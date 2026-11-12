@@ -1,0 +1,4 @@
+﻿@model AswaqnaDAL.Models.AppUsers
+@using AswaqnaDAL.Resources
+@{ViewData["Title"]=Labels.AccountDetails+" — "+ViewData["AccountGroup"];Layout="~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";}
+<h1>@ViewData["Title"]</h1>@if(TempData["AccountMessage"]!=null){<div class="alert alert-success" role="status">@TempData["AccountMessage"]</div>}<partial name="~/Areas/Admin/Views/Shared/_AccountDetailsFields.cshtml" model="Model" /><div class="bf-actions"><a class="btn btn-primary" asp-action="@ViewData["AccountEditAction"]" asp-route-id="@Model.Id">@Labels.Edit</a><a class="btn btn-outline-secondary" asp-action="@ViewData["AccountListAction"]">@Labels.BackToList</a></div>

@@ -1,0 +1,49 @@
+﻿@model IEnumerable<AswaqnaDAL.Models.Industries>
+
+@{
+    ViewData["Title"] = "الصناعات";
+
+}
+<div>
+    <h1>الصناعات</h1>
+    <p>
+        <a asp-action="Create" class="btn btn-info ">اضافة صناعة</a>
+    </p>
+</div>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Id)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Name)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Desc)
+            </th>
+            <th>الادوات</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Id)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Name)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Desc)
+                </td>
+                <td>
+                    @Html.ActionLink("تعديل", "Edit", new { item.Id }, new { @class = "text-info" }) |
+                    @Html.ActionLink("تفاصيل", "Details", new { item.Id }, new { @class = "text-success" }) |
+                    @Html.ActionLink("حذف", "Delete", new { item.Id }, new { @class = "text-danger" })
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

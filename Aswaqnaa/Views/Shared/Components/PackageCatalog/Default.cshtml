@@ -1,0 +1,6 @@
+﻿@model AswaqnaDAL.ViewModels.PackageCardsViewModel
+@using AswaqnaDAL.Resources
+@using System.Linq
+<section class="container bf-home-section bf-public-plans" id="packages"><div class="bf-packages"><header class="bf-section-heading"><span class="bf-eyebrow">@Labels.BrandName</span><h2>@Labels.PackagePlans</h2><p>@Labels.PublicPlansIntro</p></header>
+@if(Model.Plans.Any()){<partial name="~/Views/Shared/_PackageCards.cshtml" model="Model" /><p class="bf-note bf-public-plans-help">@Labels.PublicPlansHelp</p><a class="bf-button" href="@Aswaqnaa.Help.PortalLogin.AddPropertyUrl(User)">@Labels.AddYourProperty</a>}else{<div class="bf-empty"><p>@Labels.PackageNoPlans</p></div>}
+</div></section>

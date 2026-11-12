@@ -1,0 +1,9 @@
+﻿@model IEnumerable<AswaqnaDAL.Models.AppUsers>
+@using AswaqnaDAL.Resources
+@using AswaqnaDAL.ViewModels
+@using System.Linq
+@{ViewData["Title"]=Labels.WorkspaceSupervisors;Layout="~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";}
+<div class="bf-account-list-heading"><h1>@Labels.WorkspaceSupervisors</h1><a class="btn btn-primary" asp-action="Create">@Labels.AccountAddSupervisor</a></div>
+@if(TempData["AccountMessage"]!=null){<div class="alert alert-success" role="status">@TempData["AccountMessage"]</div>}
+<div class="bf-account-grid">@foreach(var item in Model){<partial name="~/Areas/Admin/Views/Shared/_AccountCard.cshtml" model='new AccountCardViewModel{Account=item,RecordId=item.Id,Controller="Supervisors",EditAction="Edit",DetailsAction="Details",DeleteAction="Delete"}' />}</div>
+@if(!Model.Any()){<p class="bf-empty">@Labels.NoData</p>}

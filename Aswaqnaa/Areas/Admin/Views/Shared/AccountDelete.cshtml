@@ -1,0 +1,4 @@
+﻿@model AswaqnaDAL.Models.AppUsers
+@using AswaqnaDAL.Resources
+@{ViewData["Title"]=Labels.AccountDelete+" — "+ViewData["AccountGroup"];Layout="~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";}
+<h1>@ViewData["Title"]</h1><p class="alert alert-warning">@Labels.AccountDeleteConfirm</p><div asp-validation-summary="All" class="text-danger" role="alert"></div><partial name="~/Areas/Admin/Views/Shared/_AccountDetailsFields.cshtml" model="Model" /><form asp-action="@ViewData["AccountDeleteAction"]" asp-route-id="@Model.Id" method="post"><button class="btn btn-danger" type="submit">@Labels.AccountDelete</button><a class="btn btn-outline-secondary" asp-action="@ViewData["AccountListAction"]">@Labels.BackToList</a></form>

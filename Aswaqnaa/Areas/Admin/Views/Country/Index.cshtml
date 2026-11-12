@@ -1,0 +1,40 @@
+﻿@model IEnumerable<AswaqnaDAL.Models.Countres>
+
+@{
+    ViewData["Title"] = "الدول";
+
+}
+
+<h1>الدول</h1>
+
+<p>
+    <a class="btn btn-info"  asp-action="Create">اضافة دولة</a>
+</p>
+<div class="modal-content" style="background-color:#f8f9f9d9">
+    <table class="table table-bordered table-hover table-condensed ">
+        <thead>
+            <tr>
+                <th class="text-primary">
+                    @Html.DisplayNameFor(model => model.Name)
+                </th>
+                <th style="text-align:center" class="text-danger">عمليات</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Name)
+                    </td>
+                    <td style="text-align:center">
+
+                        @Html.ActionLink("تعديل", "Edit", new { item.Id }, new { @class = " btn btn-outline-info" }) |
+                        @Html.ActionLink("تفاصيل", "Details", new { item.Id }, new { @class = "btn btn-outline-success" }) |
+                        @Html.ActionLink("حذف", "Delete", new { item.Id }, new { @class = " btn btn-outline-warning " })
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

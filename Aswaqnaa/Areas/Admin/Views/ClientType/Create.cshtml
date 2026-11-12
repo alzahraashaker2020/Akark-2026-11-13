@@ -1,0 +1,11 @@
+@using AswaqnaDAL.Resources
+@model AswaqnaDAL.Models.ClientType
+@{ ViewData["Title"] = Labels.Create + " - " + Labels.ClientTypes; }
+<h1>@ViewData["Title"]</h1>
+<form asp-action="Create" method="post">
+    
+    <partial name="_Fields" model="Model" />
+    <button type="submit" class="btn btn-primary">@Labels.Save</button>
+    <a asp-action="Index" class="btn btn-secondary">@Labels.BackToList</a>
+</form>
+@section Scripts { <partial name="~/Views/Shared/_ValidationScriptsPartial.cshtml" /> }

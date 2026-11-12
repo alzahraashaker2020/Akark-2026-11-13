@@ -1,0 +1,18 @@
+﻿@using AswaqnaDAL.Resources
+@model AswaqnaDAL.ViewModels.ClientDocumentRequirementsViewModel
+@{ ViewData["Title"] = Labels.MerchantDocumentCenter; var ar = System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "ar"; }
+@if(TempData["DocumentMessage"] != null){<div class="alert alert-success" role="status">@TempData["DocumentMessage"]</div>}
+<h1>@Labels.MerchantDocumentCenter</h1><p>@Labels.MerchantDocumentIntro</p>
+@if(!Model.Requirements.Any()){<p class="alert alert-warning">@Labels.MerchantNoUploadRules</p>}
+<div id="document-upload-options" class="bf-document-upload-actions">
+@foreach(var rule in Model.Requirements){<p><a class="btn btn-primary" asp-action="Upload" asp-route-id="@rule.Id">@Labels.UploadDocument — @(ar ? rule.DocumentType.Name : rule.DocumentType.NameEn)</a></p>}
+</div><details class="bf-document-rule-summary"><summary>@Labels.DocumentRequirements</summary><partial name="~/Views/Shared/_ClientDocumentRequirements.cshtml" model="Model" /></details><h2>@Labels.UploadHistory</h2><p>@Labels.DocumentAccessNote</p>
+<div class="table-responsive"><table class="table table-bordered"><thead><tr><th>@Labels.DocumentTypeName</th><th>@Labels.Version</th><th>@Labels.SubmittedOn</th><th>@Labels.State</th><th>@Labels.ExpiryDate</th><th>@Labels.ReviewNote</th><th>@Labels.DocumentFiles</th></tr></thead><tbody>
+@foreach(var item in Model.Submissions.Documents){
+<tr><td>@(ar ? item.ClientTypeDocument.DocumentType.Name : item.ClientTypeDocument.DocumentType.NameEn)</td><td>@item.Version @if(!Model.Submissions.LatestIds.Contains(item.Id)){<span>(@Labels.Superseded)</span>}</td><td>@item.SubmittedOn.ToString("yyyy-MM-dd HH:mm")</td>
+<td>@(item.Status == 1 ? Labels.Approved : item.Status == 2 ? Labels.Rejected : Labels.PendingReview) @if(item.ExpiryDate?.Date < DateTime.UtcNow.Date){<span> (@Labels.ExpiredDocument)</span>}</td><td>@item.ExpiryDate?.ToString("yyyy-MM-dd")</td><td>@item.ReviewNote</td><td>@foreach(var file in item.Files){<div><a asp-action="Download" asp-route-id="@file.Id">@Labels.Download — @file.OriginalName</a></div>}</td></tr>
+}
+@if(!Model.Submissions.Documents.Any()){<tr><td colspan="7">@Labels.NoSubmissions</td></tr>}
+</tbody></table></div>
+@if(Model.Submissions.Page > 1){<a asp-action="Index" asp-route-page="@(Model.Submissions.Page - 1)">@Labels.PreviousPage</a>}
+@if(Model.Submissions.HasNext){<a asp-action="Index" asp-route-page="@(Model.Submissions.Page + 1)">@Labels.NextPage</a>}

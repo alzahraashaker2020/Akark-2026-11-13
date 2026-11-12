@@ -1,0 +1,113 @@
+﻿@model IEnumerable<AswaqnaDAL.ViewModels.UserRequestInTotalViewModel>
+@{
+    ViewData["Title"] = "Requests";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<!-- Modal -->
+<div class="modal fade" id="myModal" role="dialog">
+    <div class="modal-dialog">
+
+        <!-- Modal content-->
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+                <h4 class="modal-title text-center">من فضلك قيم المنتج</h4>
+            </div>
+            <div class="modal-body"  >
+                    <!-- سئ checked -->
+                <div class="row" id="RatingOptionDiv" style="width: 90%;margin-left: 10%;">
+                    <div class="custom-control custom-radio" style="display:inline-block;width:17%">
+                        <label class="custom-control-label" for="badchecked"  style="display:block">سئ</label>
+                        <input type="radio" class="custom-control-input" value="bad" id="badchecked" name="ratingRadio">
+
+                    </div>
+                    <!-- مقبول checked -->
+
+                    <div class="custom-control custom-radio" style="display:inline-block;width:17%">
+                        <label class="custom-control-label" for="passChecked"  style="display:block">مقبول</label>
+
+                        <input type="radio" class="custom-control-input" value="pass" id="passChecked" name="ratingRadio">
+                    </div>
+                    <!-- جيد checked -->
+                    <div class="custom-control custom-radio" style="display:inline-block;width:17%">
+                        <label class="custom-control-label" for="goodChecked" style="display:block">جيد</label>
+
+                        <input type="radio" class="custom-control-input" value="good" id="goodChecked" name="ratingRadio">
+                    </div>
+
+                    <!-- جيد جدا checked -->
+                    <div class="custom-control custom-radio" style="display:inline-block;width:17%">
+                        <label class="custom-control-label" for="vGoodChecked" style="display:block">جيد جدا</label>
+
+                        <input type="radio" class="custom-control-input" value="vgood" id="vGoodChecked" name="ratingRadio">
+                    </div>
+
+                    <!-- ممتاز checked -->
+                    <div class="custom-control custom-radio" style="display:inline-block;width:17%">
+                        <label class="custom-control-label" for="excellentChecked" style="display:block">ممتاز</label>
+
+                        <input type="radio" class="custom-control-input" value="excellent" id="excellentChecked" name="ratingRadio">
+                    </div>
+                </div>
+                <div class="row" style="visibility:hidden">
+                    <input type="text" id="RatproductID" />
+                    <input type="text" id="RatClientID" />
+                </div>
+
+                </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" data-dismiss="modal">الغاء</button>
+                <button type="button" id="DoneRatingBtn" onclick="RateProduct()" class="btn btn-default btn-success" disabled data-dismiss="modal">تم</button>
+
+            </div>
+        </div>
+
+    </div>
+</div>
+
+
+<table class="table" style="direction:rtl">
+    <thead>
+        <tr>
+            <th class="tableHead">
+                رقم الطلب
+            </th>
+            <th class="tableHead">
+                تاريخ الطلب
+            </th>
+            <th class="tableHead">
+                حالة الطلب
+            </th>
+            <th class="tableHead">
+                الاجمالى
+            </th>
+            <th class="tableHead">
+                الادوات
+            </th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+            {
+        <tr id="row_@item.Id">
+            <td class="tableHead">
+                @Html.DisplayFor(modelItem => item.Id)
+            </td>
+            <td class="tableHead">
+                @Html.DisplayFor(modelItem => item.Date)
+            </td>
+            <td class="tableHead text-info">
+                @Html.DisplayFor(modelItem => item.State)
+            </td>
+            <td class="tableHead">
+                @Html.DisplayFor(modelItem => item.Total)
+            </td>
+            <th class="tableHead">
+                @Html.ActionLink("تفاصيل الطلب", "UserRequestDetails", new { item.Id }, new { @class = "text-success" })
+            </th>
+        </tr>
+            }
+    </tbody>
+</table>
+

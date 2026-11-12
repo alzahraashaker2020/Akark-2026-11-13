@@ -1,0 +1,15 @@
+﻿
+@if (String.IsNullOrEmpty(User.Identity.Name))
+{
+    <a asp-action="CreatNewUser" asp-controller="Login" class="text-uppercase">عضو جديد</a>
+    <p style="display:inline-block"> | </p> 
+    <a href="/Login/Index" class="text-uppercase">دخول</a>
+
+}
+else
+{
+    <form asp-area="" asp-controller="Login" asp-action="Logout" method="post"><button type="submit">@AswaqnaDAL.Resources.Labels.PortalSignOut</button></form>
+    <p style="display:inline-block"> | </p>
+    <a asp-action="Requests" asp-controller="Reqests" class="text-uppercase text-success"> طلباتى</a>
+
+}

@@ -1,0 +1,456 @@
+﻿@model AswaqnaDAL.ViewModels.OrderViewModel
+@using System.Security.Claims;
+
+@{
+    ViewData["Title"] = "اضافة";
+    var LCur_ClientId = int.Parse(User.Claims.Where(c => c.Type == ClaimTypes.PrimarySid)
+                                                         .Select(c => c.Value).SingleOrDefault());
+}
+
+
+<h1 class="alert alert-info text-center">اضافة عرض جديد</h1>
+
+<hr />
+<style>
+    body {
+        background-color: #f5f5f5;
+    }
+
+    .imagePreview {
+        width: 100%;
+        height: 180px;
+        background-position: center center;
+        background: url(http://cliquecities.com/assets/no-image-e3699ae23f866f6cbdf8ba2443ee5c4e.jpg);
+        background-color: #fff;
+        background-size: cover;
+        background-repeat: no-repeat;
+        display: inline-block;
+        box-shadow: 0px -3px 6px 2px rgba(0,0,0,0.2);
+    }
+
+    .btn-primary {
+        display: block;
+        border-radius: 0px;
+        box-shadow: 0px 4px 6px 2px rgba(0,0,0,0.2);
+        margin-top: -5px;
+    }
+
+    .imgUp {
+        margin-bottom: 15px;
+    }
+
+    .del {
+        position: absolute;
+        top: 0px;
+        right: 15px;
+        width: 30px;
+        height: 30px;
+        text-align: center;
+        line-height: 30px;
+        background-color: rgba(255,255,255,0.6);
+        cursor: pointer;
+    }
+
+    .imgAdd {
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        background-color: #4bd7ef;
+        color: #fff;
+        box-shadow: 0px 0px 2px 1px rgba(0,0,0,0.2);
+        text-align: center;
+        line-height: 30px;
+        margin-top: 0px;
+        cursor: pointer;
+        font-size: 15px;
+    }
+</style>
+
+<link rel="shortcut icon" type="image/x-icon" href="docs/images/favicon.ico" />
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css" integrity="sha512-xodZBNTC5n17Xt2atTPuE1HxjVMSvLVW9ocqUKLsCC5CXdbqCmblAshOMAS6/keqq/sMZMZ19scR4PsZChSR7A==" crossorigin="" />
+<script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js" integrity="sha512-XQoYMqMTK8LvdxXYG3nZ448hOEQiglfqkJs1NOQV44cWnUrBc8PkAOcXy20w0vlaXaVUearIOBhiXZ5V3ynxwA==" crossorigin=""></script>
+
+<form asp-action="Create" enctype="multipart/form-data">
+
+    <p>@AswaqnaDAL.Resources.Labels.ListingDatePolicy</p><div asp-validation-summary="All" class="text-danger"></div>
+
+
+    <div class="form-row">
+        <label asp-for="Title" class="control-label col-sm-2 text-secondary"></label>
+        <div class="col-sm-10">
+            <input asp-for="Title" class="form-control" />
+            <span asp-validation-for="Title" class="text-danger"></span>
+        </div>
+    </div>
+
+
+    <div class="form-row">
+        <label asp-for="DateIn" class="control-label col-sm-2 text-secondary"></label>
+        <div class="col-sm-10">
+            <input asp-for="DateIn" class="form-control"  dir="rtl" style="text-align:right"/>
+            <span asp-validation-for="DateIn" class="text-danger"></span>
+        </div>
+    </div>
+
+    <div class="form-row">
+        <label asp-for="Type_Id" class="control-label col-sm-2 text-secondary"></label>
+        <div class="col-sm-10">
+            <select asp-for="Type_Id" asp-items="@(new SelectList(@ViewBag.Type,"Id", "Name"))" class="custom-select">
+                <option value="">--- اختار النوع ---</option>
+            </select>
+            <span asp-validation-for="Type_Id" class="text-danger"></span>
+        </div>
+    </div>
+    @*<div class="form-group col-md-4 offset-md-2">
+            <label asp-for="Country_Id" class="control-label col-sm-2"></label>
+            <select asp-for="Country_Id" asp-items="@(new SelectList(@ViewBag.Country,"Id", "Name"))" class="form-control " id="IdSubscriptionID">
+                <option value="">--- اختار الدولة ---</option>
+            </select>
+
+            <span asp-validation-for="Country_Id" class="text-danger"></span>
+        </div>*@
+
+    <input  asp-for="Country_Id" value="1" hidden />
+
+    <div class="form-row">
+        <label asp-for="Gover_Id" class="control-label col-sm-2 text-secondary" ></label>
+        <div class="col-sm-10"> @Html.DropDownListFor(m => m.Gover_Id, new SelectList(""), "-- المحافظات --", new { @class = "custom-select", id = "IdGover" })</div>
+    </div>
+
+    <div class="form-row">
+        <label asp-for="city_Id" class="control-label col-sm-2 text-secondary"></label>
+        <div class="col-sm-10">
+            @Html.DropDownListFor(m => m.city_Id, new SelectList(""), "-- المدن --", new { @class = "custom-select", id = "IdCity" })
+        </div>
+    </div>
+
+    <div class="form-row">
+        <label asp-for="Area_Id" class="control-label col-sm-2 text-secondary"></label>
+        <div class="col-sm-10">
+            @Html.DropDownListFor(m => m.Area_Id, new SelectList(""), "-- المناطق --", new { @class = "custom-select", id = "IdArea" })
+        </div>
+    </div>
+
+
+    <div class="form-row">
+        <label asp-for="Category_Id" class="control-label col-sm-2 text-secondary"></label>
+
+        <div class="col-sm-10">
+            <select asp-for="Category_Id" asp-items="@(new SelectList(@ViewBag.Category,"Id", "Name"))" class="custom-select" id="IdCategory">
+                <option value="">--- اختار النوع ---</option>
+            </select>
+            <span asp-validation-for="Category_Id" class="text-danger"></span>
+        </div>
+    </div>
+
+    <div class="form-row">
+        <label asp-for="Product_Id" class="control-label col-sm-2 text-secondary"></label>
+
+        <div class="col-sm-10">
+            @Html.DropDownListFor(m => m.Product_Id, new SelectList(""), "-- انواع المعروض --", new { @class = "form-control custom-select ", id = "IdProudct" })
+        </div>
+    </div>
+
+
+    <div class="form-row ">
+        <label asp-for="Value" class="control-label col-sm-2 text-secondary"></label>
+        <div class="col-sm-10">
+            <input asp-for="Value" min="0" type='number' class="form-control" />
+            <span asp-validation-for="Value" class="text-danger"></span>
+        </div>
+    </div>
+
+
+    <div class="form-row">
+        <label asp-for="Description" class="control-label col-sm-2 text-secondary"></label>
+        <div class="col-sm-10">
+            <textarea asp-for="Description" class="form-control" rows="5"></textarea>
+            <span asp-validation-for="Description" class="text-danger"></span>
+        </div>
+    </div>
+
+
+
+
+
+
+
+
+
+    <div id="productDataDiv" style="border:2px solid #ddd;display:none;" class="form-group w-100 p-2">
+
+        <div id="ProductOrserviceDiv" class="form-group w-100">
+            <b>بيانات الفئة  </b>
+
+        </div>
+        <div id="FieldsDiv" class="row"></div>
+        <div id="ProductFieldId"></div>
+    </div>
+
+    <div class="form-group"><label>@AswaqnaDAL.Resources.Labels.ListingImages</label><p>@AswaqnaDAL.Resources.Labels.ListingImageHelp</p>
+<input type="file" name="Images" multiple accept=".jpg,.jpeg,.png,.webp" class="form-control" /></div>
+    <div class="form-group col-md-4 offset-md-2">
+        <label asp-for="lat" class="control-label" hidden></label>
+        <input asp-for="lat" class="form-control" type="number" readonly hidden min="0" value="0" />
+        <span asp-validation-for="lat" class="text-danger"></span>
+    </div>
+
+    <div class="form-group col-md-4 offset-md-2">
+        <label asp-for="longu" class="control-label" hidden></label>
+        <input asp-for="longu" class="form-control" type="number" readonly min="0" value="0" hidden />
+        <span asp-validation-for="longu" class="text-danger"></span>
+    </div>
+
+    <input asp-for="User_Id" value="@LCur_ClientId" hidden />
+
+
+
+    <div class="mt-1">
+        <h5 class="alert alert-warning text-center"> حدد مكان العرض لتغير المكان الحالى </h5>
+        <div class="form-group col-md-12 offset-md-2">
+            <div id="mapid" style="width: 100%; height: 400px;"></div>
+            <button id="street" onclick="getstreet()">view street </button>
+            <button id="stalite" onclick="getstalite()">view stalite </button>
+
+
+        </div>
+    </div>
+
+
+
+    <div class="form-group">
+        <input type="submit" value="اضافة" class="btn btn-outline-primary" />
+        <a asp-action="MyOrder" class="btn btn-outline-secondary">العودة للقائمة</a>
+    </div>
+</form>
+
+
+
+
+<script>
+    var mymap = L.map('mapid')//.setView([39, 31], 8);
+    var lat = 0;
+    var long = 0;
+    var marker;
+
+    onload = function getLocation() {
+        (navigator.geolocation)
+        navigator.geolocation.getCurrentPosition(showPosition);
+    }
+
+    function showPosition(position) {
+        lat = position.coords.latitude;
+        long = position.coords.longitude;
+
+        mymap.setView([lat, long], 10);
+        var circle = L.circle([lat, long], {
+            color: 'red',
+            fillColor: '#f03',
+            fillOpacity: 0.2,
+            radius: 500
+        }).addTo(mymap);
+        marker = L.marker([lat, long]).addTo(mymap);
+        //marker.bindPopup("<b>Your Are Here !</b>").openPopup();
+    }
+
+
+
+
+    //set the view (location on map with zoom)
+    // view map as (satlite)
+    var googlesat = L.tileLayer('http://{s}.google.com/vt/lyrs=s&x={x}&y={y}&z={z}', {
+        maxZoom: 28,
+        subdomains: ['mt0', 'mt1', 'mt2', 'mt3'],
+        id: 'mapbox/streets-v11',
+        tileSize: 512,
+        zoomOffset: -1
+    })
+    // view map as (street)
+    var googlestrt = L.tileLayer('http://{s}.google.com/vt/lyrs=m&x={x}&y={y}&z={z}', {
+        maxZoom: 20,
+        subdomains: ['mt0', 'mt1', 'mt2', 'mt3'],
+        id: 'mapbox/streets-v11',
+
+        tileSize: 512,
+        zoomOffset: -1
+    }).addTo(mymap)
+
+    //[Markers]
+    //BlueMarker On Location
+    mymap.on('click', onMapClick);
+
+    function onMapClick(e) {
+        mymap.removeLayer(marker)
+        marker = L.marker(e.latlng).addTo(mymap);
+        marker.bindPopup(`<b> الموقع المحدد!</b>`).openPopup();
+
+        document.getElementById('lat').value = e.latlng.lat;
+        document.getElementById('longu').value = e.latlng.lng;
+
+    }
+
+
+    //to Navigate Between Street  S&atalitte
+    //toSatalitte
+    var getstalite = function () {
+        googlesat.addTo(mymap);
+    }
+    //toStreet
+    var getstreet = function () {
+        mymap.removeLayer(googlesat);
+        googlestrt.addTo(mymap);
+    }
+</script>
+
+<script src="~/js/jquery-1.7.1.min.js"></script>
+
+<script>
+    $(function () {
+
+        $("#IdSubscriptionID").ready(function () {
+            //$("#IdSubscriptionID").val()
+            $.get("/Login/GetGovernmet/", { id: 1 }, function (data) {
+                console.log(data);
+                $("#IdGover").empty();
+                $("#IdGover").append("<option value=" + "" + ">-- المحافظات --</option>")
+                $.each(data, function (index, row) {
+                    $("#IdGover").append("<option value='" + row.id + "'>" + row.name + "</option>")
+
+
+                });
+                $(function () {
+
+                    $("#IdGover").change(function () {
+                        $.get("/Login/GetCity/", { id: $("#IdGover").val() }, function (data) {
+                            $("#IdCity").empty();
+                            $("#IdCity").append("<option value=" + "" + ">-- المدن --</option>")
+                            $.each(data, function (index, row) {
+                                $("#IdCity").append("<option value='" + row.id + "'>" + row.name + "</option>")
+
+                            });
+
+
+                            $(function () {
+
+                                $("#IdCity").change(function () {
+                                    $.get("/Login/GetArea/", { id: $("#IdCity").val() }, function (data) {
+
+                                        $("#IdArea").empty();
+                                        $("#IdArea").append("<option value=" + "" + ">-- المناطق --</option>")
+                                        $.each(data, function (index, row) {
+                                            $("#IdArea").append("<option value='" + row.id + "'>" + row.name + "</option>")
+
+                                        });
+                                    });
+                                })
+
+                            });
+                        });
+                    })
+                });
+            });
+
+
+        })
+
+
+    });
+
+
+</script>
+
+<script>
+    $(function () {
+
+        $("#IdCategory").change(function () {
+            $.get("/Login/GetProudct/", { id: $("#IdCategory").val() }, function (data) {
+
+                $("#IdProudct").empty();
+                $("#IdProudct").append("<option value=" + "" + ">-- انواع المعروض --</option>")
+                $.each(data, function (index, row) {
+                    $("#IdProudct").append("<option value='" + row.id + "'>" + row.name + "</option>")
+                    console.log(data);
+                });
+
+                $(function () {
+                    $("#IdProudct").change(function () {
+                        $('#productDataDiv').css('display', 'block');
+
+                        $.get("/Login/GetProductData/", { id: $("#IdProudct").val() }, function (data) {
+                            var items = '';
+                            console.log(data);
+                        
+                            var fielditems = '';
+                            var productFieldId = '';
+
+                            $.each(data.productFields, function (i, productField) {
+                                productFieldId += "<input id='productFieldIds' name='productFieldIds' value=" + productField.id + " type='hidden'/>";
+                                fielditems += "<div class='form-group col-md-4 offset-md-2>";
+                                fielditems += "<label  class='control-label'>" + productField.field.name + "</label>";
+                                if (productField.fieldId == 1004) {
+                                    fielditems += "<" + productField.field.toolAdd + " id='Qty' name='FieldValues' class='form-control' required ></" + productField.field.toolAdd + ">";
+                                  
+                                } else {
+                                    fielditems += "<" + productField.field.toolAdd + "  name='FieldValues' class='form-control' required ></" + productField.field.toolAdd + ">";
+                                }
+                                //fielditems += "<span class='text-danger'></span>";
+                                fielditems += "</div >";
+                                $('#FieldsDiv').html(fielditems);
+                                $('#ProductFieldId').html(productFieldId);
+                                
+
+                            });
+                        });
+                    })
+
+                });
+            });
+        })
+
+    });
+
+</script>
+<script>
+    $(".imgAdd").click(function () {
+        $(this).closest(".row").find('.imgAdd').before('<div class="col-sm-2 imgUp"><div class="imagePreview"></div><label class="btn btn-primary">Upload<input type="file" class="uploadFile img" value="Upload Photo" style="width:0px;height:0px;overflow:hidden;"></label><i class="fa fa-times del"></i></div>');
+    });
+    $(document).on("click", "i.del", function () {
+        $(this).parent().remove();
+    });
+    $(function () {
+        $(document).on("change", ".uploadFile", function () {
+            var uploadFile = $(this);
+            var files = !!this.files ? this.files : [];
+            if (!files.length || !window.FileReader) return; // no file selected, or no FileReader support
+
+            if (/^image/.test(files[0].type)) { // only image file
+                var reader = new FileReader(); // instance of the FileReader
+                reader.readAsDataURL(files[0]); // read the local file
+
+                reader.onloadend = function () { // set image data as background of div
+                    //alert(uploadFile.closest(".upimage").find('.imagePreview').length);
+                    uploadFile.closest(".imgUp").find('.imagePreview').css("background-image", "url(" + this.result + ")");
+                }
+            }
+
+        });
+    });
+</script>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    <script>
+        //for appear name of selected image from input field
+        $(document).ready(function () {
+            $('.custom-file-input').on("change", function () {
+                var fileName = $(this).val().split("\\").pop();
+                $(this).next('.custom-file-label').text(fileName);
+            })
+        });
+
+
+
+    </script>
+
+}

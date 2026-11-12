@@ -1,0 +1,8 @@
+﻿@model List<AswaqnaDAL.Models.AppUsers>
+@using AswaqnaDAL.Resources
+<h1>@Labels.AdminAccounts</h1>
+@if(TempData["AccountMessage"]!=null){<p class="alert alert-success">@TempData["AccountMessage"]</p>}
+<p><a class="btn btn-primary" asp-action="Create">+ @Labels.AdminAccessCreate</a> <a class="btn btn-outline-info" asp-action="PhoneConflicts">@Labels.AdminPhoneConflicts</a></p>
+<div class="table-responsive"><table class="table"><thead><tr><th>@Labels.PortalUserName</th><th>@Labels.AdminRole</th><th>@Labels.State</th><th>@Labels.Edit</th></tr></thead><tbody>
+@foreach(var u in Model){<tr><td>@u.UserName</td><td>@(u.IsPrimaryAdmin?Labels.AdminPrimary:u.RoleId==1?Labels.AdminRoleAdmin:Labels.AdminRoleSupervisor)</td><td>@(u.State==true?Labels.Active:Labels.Inactive)</td><td>@if(!u.IsPrimaryAdmin){<a class="btn btn-outline-info" asp-action="Edit" asp-route-id="@u.Id">@Labels.Edit</a>}</td></tr>}
+</tbody></table></div>

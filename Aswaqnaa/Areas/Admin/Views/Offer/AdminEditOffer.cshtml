@@ -1,0 +1,64 @@
+﻿@model AswaqnaDAL.Models.Offers
+@{
+    ViewData["Title"] = "تعديل عرض";
+}
+
+<h1>تعديل</h1>
+
+<h4>عرض</h4>
+
+<hr />
+<div class="row">
+    <div class="col-md-6">
+        <form asp-action="AdminEditOffer">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="ProdOrServId" />
+            <input type="hidden" asp-for="ClientId" />
+            <div class="form-group">
+                <label  class="control-label">المنتج او الخدمه</label>
+                <input value="@Model.ProdOrServ.Name" readonly class="form-control" />
+            </div>
+            <div class="form-group">
+                <label  class="control-label">التاجر</label>
+                <input value="@Model.Client.User.UserName" readonly class="form-control" />
+            </div>
+            <div class="form-group">
+                <label asp-for="Image" class="control-label">صورة العرض</label>
+                <input asp-for="Image" readonly class="form-control" hidden />
+                <div>
+                    <img asp-for="Photo" src="~/images/@Model.Image" asp-append-version="true" width="100px" height="80px" />
+                </div>
+
+            </div>
+            <div class="form-group">
+                <label asp-for="DisplayDate" class="control-label">تاريخ العرض</label>
+                <div class="input-group date" data-provide="">
+                    <input asp-for="DisplayDate" autocomplete="off" readonly type="text" class="form-control" asp-format="{0:yyyy-MM-dd}">
+                    <div class="input-group-addon">
+                        <span class="glyphicon glyphicon-th"></span>
+                    </div>
+                </div>
+            </div>
+            <div class="form-group">
+                <label asp-for="Desc" class="control-label">الوصف</label>
+                <textarea asp-for="Desc" class="form-control" readonly></textarea>
+            </div>
+            <div class="form-group">
+                <label asp-for="NumDays" class="control-label"> عدد ايام العرض</label>
+                <input asp-for="NumDays"  class="form-control" min="1" />
+                <span asp-validation-for="NumDays" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <input type="submit" value="حفظ" class="btn btn-info " />
+                <a asp-action="ClientsOffers" class="btn btn-info ">العودة للقائمة</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+
+
+
+
+

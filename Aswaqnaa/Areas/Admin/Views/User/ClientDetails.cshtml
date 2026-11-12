@@ -1,0 +1,62 @@
+@model AswaqnaDAL.Models.Clients
+
+@{ ViewData["Title"] = "التفاصيل";
+    var dumyimge = "noimgs.png"; }
+
+@{dumyimge = Model.User.Image ?? dumyimge; }
+
+
+<div class="card mb-4  col-sm-8 " style="border:1px solid #777">
+    <div class="row no-gutters">
+        <div class="col-md-8">
+            <div class="card-body">
+                <h5 class="card-header bg-info">@Model.User.UserName</h5>
+                <div><strong>@AswaqnaDAL.Resources.Labels.ClientTypeName:</strong>
+                    @(Model.ClientType == null ? AswaqnaDAL.Resources.Labels.NotSpecified :
+                        System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "ar" ? Model.ClientType.Name : Model.ClientType.NameEn)
+                </div>
+
+                <div><i class="fa fa-info-circle text-info"></i> <span>@Model.Id</span></div>
+                <div><i title="البريد الابكترونى" class="fa fa-envelope-o text-dark"></i> <span class="text-primary">@Model.User.Email</span></div>
+
+                <div><i title="التليفون" class="fa fa-phone-square text-danger"></i> <span class="text-primary">@Model.User.Phone</span></div>
+                <div><i title="تاريخ الاشتراك" class="fa fa-calendar-check-o text-success"></i> <span class="text-primary">@ViewBag.subscrDate</span></div>
+                <div><i title="تاريخ الانتهاء " class="fa fa-calendar-times-o text-secondary"></i> <span class="text-primary">@Model.RenewDate</span></div>
+                <div><i title="العنوان" class="fa fa-map-marker text-danger"></i> <span class="text-primary">@Model.User.Address</span></div>
+                <div>  <i class="fa fa-question-circle-o text-warning"></i> <span class="text-secondary">@((bool)Model.User.State ? "مفعل":"غير مفعل")</span></div>
+
+
+
+
+
+
+            </div>
+
+
+        </div>
+
+        <div class="col-md-4">
+            <img src="/images/@dumyimge" class="card-img img-thumbnail btn-secondary" alt="التاجر">
+        </div>
+
+
+    </div>
+    <div class="card-footer mr-1 " style="text-align:center;background-color:#93adc359">
+        @Html.ActionLink("تعديل", "ClientEdit", new { Model.Id }, new { @class = "btn btn-outline-info" })
+
+
+    </div>
+
+
+</div>
+@Html.ActionLink("العوده للقائمة", "GetClients", "User", null, new { @class = "btn btn-outline-secondary" })
+
+
+
+
+
+<partial name="~/Views/Shared/_ClientDocumentRequirements.cshtml" model="(AswaqnaDAL.ViewModels.ClientDocumentRequirementsViewModel)ViewBag.DocumentRequirements" />
+
+@if(User.IsInRole("Admin")){<a class="btn btn-info" asp-controller="ClientUser" asp-action="Index" asp-route-clientId="@Model.Id">@AswaqnaDAL.Resources.Labels.ClientUsers</a>}
+
+@if(User.IsInRole("Admin")){<a class="btn btn-info" asp-controller="ClientSubscription" asp-action="Index" asp-route-clientId="@Model.Id">@AswaqnaDAL.Resources.Labels.ClientSubscription</a>}

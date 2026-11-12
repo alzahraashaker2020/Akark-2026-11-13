@@ -1,0 +1,14 @@
+@model IEnumerable<AswaqnaDAL.Models.Requests>
+@using AswaqnaDAL.Resources
+@{ViewData["Title"]=Labels.LegacyRequestsTitle;}
+<h2>@Labels.LegacyRequestsTitle</h2>
+<div class="bf-legacy-help"><p>@Labels.LegacyRequestsIntro</p>@if(User.IsInRole("Admin")){<a class="btn btn-primary" asp-area="" asp-controller="UserRequest" asp-action="Index">@Labels.InterestTitle</a>}</div>
+<form method="get" class="bf-legacy-filters">
+<label>@Labels.InterestCustomer<select name="userId" class="form-control" asp-items="@(new SelectList(ViewBag.Users,"Id","UserName",ViewBag.UserId))"><option value="">@Labels.BrandAll</option></select></label>
+<label>@Labels.InterestStatus<select name="status" class="form-control"><option value="">@Labels.InterestAnyStatus</option><option value="0" selected="@(ViewBag.Status==0)">@Labels.LegacyPending</option><option value="1" selected="@(ViewBag.Status==1)">@Labels.LegacyDone</option><option value="2" selected="@(ViewBag.Status==2)">@Labels.LegacyCancelled</option></select></label>
+<button class="btn btn-primary" type="submit">@Labels.InterestFilter</button></form>
+<div class="table-responsive"><table class="table"><thead><tr><th>@Labels.LegacyRequestNumber</th><th>@Labels.InterestCustomer</th><th>@Labels.InterestCreatedOn</th><th>@Labels.InterestStatus</th><th>@Labels.Actions</th></tr></thead><tbody>
+@foreach(var r in Model){<tr><td>@r.Id</td><td>@(r.User?.UserName??"—")</td><td>@(r.Date?.ToString("yyyy-MM-dd")??"—")</td><td>@r.State</td><td><a asp-action="UserRequestDetails" asp-route-id="@r.Id">@Labels.Details</a></td></tr>}
+@if(!Model.Any()){<tr><td colspan="5">@Labels.LegacyRequestsEmpty</td></tr>}
+</tbody></table></div>
+<nav class="bf-legacy-pagination">@if(ViewBag.Page>1){<a asp-action="UserRequests" asp-route-page="@(ViewBag.Page-1)" asp-route-userId="@ViewBag.UserId" asp-route-status="@ViewBag.Status">‹</a>}<span>@ViewBag.Page / @ViewBag.PageCount</span>@if(ViewBag.Page<ViewBag.PageCount){<a asp-action="UserRequests" asp-route-page="@(ViewBag.Page+1)" asp-route-userId="@ViewBag.UserId" asp-route-status="@ViewBag.Status">›</a>}</nav>

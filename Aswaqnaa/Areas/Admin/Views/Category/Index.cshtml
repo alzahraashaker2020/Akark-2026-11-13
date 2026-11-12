@@ -1,0 +1,68 @@
+﻿@model IEnumerable<AswaqnaDAL.Models.Categories>
+
+@{
+    ViewData["Title"] = "الفئات";
+
+}
+
+<h1>الفئات</h1>
+
+<p>
+    <a class="btn btn-info" asp-action="Create">اضافة فئه</a> 
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Id)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Name)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.IndustryId)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.State)
+            </th>
+            @*<th>
+            @Html.DisplayNameFor(model => model.Desc)
+        </th>*@
+            <th>
+                @Html.DisplayNameFor(model => model.Image)
+            </th>
+            <th>الادوات</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.Id)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Name)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Industry.Name)
+            </td>
+            <td class="text-info">
+                @((bool)item.State ? "متوفر":"غير متوفر")
+            </td>
+            @*<td>
+            @Html.DisplayFor(modelItem => item.Desc)
+        </td>*@
+            <td>
+                <img src="~/images/@item.Image" asp-append-version="true" width="80px" height="50px">
+            </td>
+            <td>
+
+                @Html.ActionLink("تعديل", "Edit", new { item.Id }, new { @class = "text-info" }) |
+                @Html.ActionLink("تفاصيل", "Details", new { item.Id }, new { @class = "text-success" }) |
+                @Html.ActionLink("حذف", "Delete", new { item.Id }, new { @class = "text-danger" })
+            </td>
+        </tr>
+        }
+    </tbody>
+</table>

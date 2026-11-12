@@ -1,0 +1,11 @@
+﻿@using AswaqnaDAL.Resources
+@{ViewData["Title"]=Labels.PortalChoose;}
+<section class="bf-interests"><div class="bf-interest-shell"><header><span class="bf-interest-eyebrow">@Labels.PortalSignIn</span><h1>@Labels.PortalChoose</h1><p>@Labels.PortalChooseHelp</p></header>
+<div class="bf-portal-cards">
+@foreach(var portal in new[]{"user","merchant","admin"})
+{
+<article class="bf-interest-panel bf-portal-card portal-@portal"><span class="bf-portal-icon" aria-hidden="true">@(portal=="admin"?"⚙":portal=="merchant"?"▥":"⌂")</span><h2>@Aswaqnaa.Help.PortalLogin.Name(portal)</h2><p>@(portal=="admin"?Labels.PortalAdminHelp:portal=="merchant"?Labels.PortalMerchantHelp:Labels.PortalUserHelp)</p><a asp-area="@(portal=="admin"?"Admin":"")" asp-controller="Login" asp-action="Login" asp-route-portal="@(portal=="admin"?null:portal)" asp-route-returnUrl="@ViewData["ReturnUrl"]" class="bf-interest-primary">@(portal=="merchant"?Labels.AddYourProperty:Labels.PortalSignIn)</a>
+@if(portal=="user"){<a asp-action="CreatNewUser" class="bf-interest-back">@Labels.PortalRegisterUser</a>}@if(portal=="merchant"){<a asp-action="CreatNewClient" class="bf-interest-back">@Labels.AddYourProperty</a>}
+</article>
+}
+</div><a asp-controller="Home" asp-action="Index" class="bf-interest-back">@Labels.PortalBrowse</a></div></section>

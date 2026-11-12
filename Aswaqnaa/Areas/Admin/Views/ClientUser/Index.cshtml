@@ -1,0 +1,16 @@
+@using AswaqnaDAL.Resources
+@model AswaqnaDAL.ViewModels.ClientUserListViewModel
+@{ ViewData["Title"] = Labels.ClientUsers; var ar=System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName=="ar"; }
+<h1>@Labels.TeamWelcome</h1><p>@Labels.MerchantName: @Model.Context.Client.User.UserName</p><p>@Labels.TeamAccessNote</p>
+@if(TempData["TeamMessage"]!=null){<div class="alert alert-success" role="status">@TempData["TeamMessage"]</div>}
+<p>@Labels.Owner: @Model.Context.Client.User.UserName</p>
+@if(!Model.Context.IsAdmin){<p><a asp-controller="Order" asp-action="MyOrder" class="btn btn-info">@Labels.TeamOrders</a></p>}
+@if(Model.Context.CanManageDocuments && !Model.Context.IsAdmin){<p><a asp-controller="ClientDocument" asp-action="Index">@Labels.DocumentUploads</a></p>}
+@if(Model.Context.CanManageOrders && !Model.Context.IsAdmin){<p><a asp-controller="Order" asp-action="Create" class="btn btn-primary">@Labels.Create — @Labels.TeamOrders</a></p>}
+@if(Model.Context.CanManageUsers){<p><a asp-action="Create" asp-route-clientId="@Model.Context.Client.Id" class="btn btn-primary">@Labels.Create</a></p>}
+<div class="table-responsive"><table class="table table-bordered"><thead><tr><th>@Labels.TeamUserName</th><th>@Labels.TeamRealName</th><th>@Labels.ClientUserRole</th><th>@Labels.State</th><th>@Labels.Actions</th></tr></thead><tbody>
+@foreach(var member in Model.Members){<tr><td>@member.User.UserName</td><td>@member.User.RealName</td><td>@(ar?member.ClientUserRole.Name:member.ClientUserRole.NameEn)</td><td>@(member.State?(Model.AllowedMemberIds.Contains(member.Id)?Labels.Active:Labels.PausedByPackage):Labels.Inactive)</td><td>
+@if(Model.Context.CanManageUsers && member.UserId!=Model.Context.UserId){<a asp-action="Edit" asp-route-id="@member.Id">@Labels.Edit</a> @if(member.State){<span> | </span><a asp-action="Delete" asp-route-id="@member.Id">@Labels.Deactivate</a>}}
+</td></tr>}
+@if(!Model.Members.Any()){<tr><td colspan="5">@Labels.NoTeamUsers</td></tr>}
+</tbody></table></div>

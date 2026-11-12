@@ -1,0 +1,3 @@
+﻿@model int
+@using AswaqnaDAL.Resources
+<a class="bf-interest-nav" asp-area="" asp-controller="UserRequest" asp-action="Index" data-interest-unread-url="@(ViewBag.Poll?Url.Action("Unread","UserRequest",new{area=""}):null)">@Labels.InterestTitle <span class="bf-interest-count" hidden="@(Model==0)" aria-label="@Labels.InterestUnread">@Model</span></a>

@@ -1,0 +1,44 @@
+﻿@model AswaqnaDAL.Models.ProductFields
+
+@{
+    ViewData["Title"] = "اضافة حقل لمنتج او خدمة";
+
+}
+
+<h1>اضافة</h1>
+
+<h4>حقل لمنتج او خدمة</h4>
+
+<hr />
+<div class="row">
+    <div class="col-md-6">
+        <form asp-action="Create">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div class="form-group">
+                <label asp-for="ProdOrServId" class="control-label"> المنتج او الخدمة</label>
+                <select asp-for="ProdOrServId" asp-items="@(new SelectList(@ViewBag.ProductsOrServices,"Id", "Name"))" class="form-control">
+                    <option value="">--- اختار المنتج او الخدمة ---</option>
+                </select>
+                <span asp-validation-for="ProdOrServId" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="FieldId" class="control-label"> اختار الحقل</label>
+                <select asp-for="FieldId" asp-items="@(new SelectList(@ViewBag.Fields,"Id", "Name"))" class="form-control">
+                    <option value="">--- اختار الحقل ---</option>
+                </select>
+                <span asp-validation-for="FieldId" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="اضافة" class="btn btn-info " />
+                <a asp-action="Index" class="btn btn-info ">العودة للقائمة</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

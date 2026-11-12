@@ -1,0 +1,13 @@
+@using AswaqnaDAL.Resources
+@model AswaqnaDAL.Models.ClientType
+@{ ViewData["Title"] = Labels.Deactivate + " - " + Labels.ClientTypes; }
+<h1>@ViewData["Title"]</h1>
+<p>@Labels.DeactivateConfirmation</p>
+<dl><dt>@Labels.NameAr</dt><dd lang="ar" dir="rtl">@Model.Name</dd>
+<dt>@Labels.NameEn</dt><dd lang="en" dir="ltr">@Model.NameEn</dd>
+<dt>@Labels.State</dt><dd>@(Model.State ? Labels.Active : Labels.Inactive)</dd></dl>
+<form asp-action="Delete" asp-route-id="@Model.Id" method="post">
+    <div asp-validation-summary="All" class="text-danger" role="alert"></div>
+    <button type="submit" class="btn btn-warning">@Labels.Deactivate</button>
+    <a asp-action="Index" class="btn btn-secondary">@Labels.BackToList</a>
+</form>

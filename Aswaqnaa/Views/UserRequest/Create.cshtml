@@ -1,0 +1,17 @@
+﻿@model AswaqnaDAL.ViewModels.UserRequestCreateViewModel
+@using AswaqnaDAL.Resources
+@{ViewData["Title"]=Model.InterestType==2?Labels.InterestBuy:Labels.InterestRent;}
+<section class="bf-interests"><div class="bf-interest-shell bf-interest-narrow">
+    <a asp-controller="Home" asp-action="SingleDetails" asp-route-id="@Model.OrderId" class="bf-interest-back">@Labels.PropertyViewDetails</a>
+    <header><span class="bf-interest-eyebrow">@Labels.InterestTitle</span><h1>@ViewData["Title"]</h1><p>@Labels.InterestCreateHelp</p></header>
+    <div class="bf-interest-panel">
+        <h2>@Model.OrderTitle</h2>
+        <form asp-action="Create" method="post">
+            <div asp-validation-summary="All" class="text-danger" role="alert"></div>
+            <input type="hidden" asp-for="OrderId" />
+            <label asp-for="Message"></label><textarea asp-for="Message" rows="5" maxlength="2000" class="form-control"></textarea><span asp-validation-for="Message" class="text-danger"></span>
+            <p class="bf-interest-note">@Labels.InterestPrivacy</p>
+            <button type="submit" class="bf-interest-primary">@Labels.InterestSubmit</button>
+        </form>
+    </div>
+</div></section>

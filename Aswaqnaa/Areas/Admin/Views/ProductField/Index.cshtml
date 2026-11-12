@@ -1,0 +1,49 @@
+﻿@model IEnumerable<AswaqnaDAL.Models.ProductFields>
+
+@{
+    ViewData["Title"] = "حقول المنتجات";
+
+}
+<div>
+    <h1>حقول المنتجات</h1>
+    <p>
+        <a asp-action="Create" class="btn btn-info ">اضافة حقل لمنتج او خدمة</a>
+    </p>
+</div>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Id)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.ProdOrServ.Name)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Field.Name)
+            </th>
+            <th>الادوات</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Id)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.ProdOrServ.Name)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Field.Name)
+                </td>
+                <td>
+                    @Html.ActionLink("تعديل", "Edit", new { item.Id }, new { @class = "text-info" }) |
+                    @Html.ActionLink("تفاصيل", "Details", new { item.Id }, new { @class = "text-success" }) |
+                    @Html.ActionLink("حذف", "Delete", new { item.Id }, new { @class = "text-danger" })
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

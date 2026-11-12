@@ -1,0 +1,11 @@
+PASS: verification database did not previously exist
+PASS: no user, listing or merchant records in reconstructed database
+PASS: one valid configured free plan available
+PASS: public default contact email initialized
+PASS: system roles available
+PASS: reference seed is idempotent before account creation
+PASS: all reconstructed foreign keys and check constraints valid
+PASS: baseline refuses to overwrite existing tables
+PASS: reconstructed schema has matching EF baseline and no pending model changes
+PASS: complete current schema and reference-only installation verified
+Only this newly created disposable verification database was removed.

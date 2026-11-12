@@ -1,0 +1,10 @@
+﻿@model IEnumerable<AswaqnaDAL.Models.Subscriptiontype>
+
+<option value="">-- اختار نوع الاشتراك --</option>
+@if (ViewBag.SubList != null)
+{
+    foreach (var item in ViewBag.SubList)
+    {
+        <option value="@item.Value">@item.Text</option>
+    }
+}

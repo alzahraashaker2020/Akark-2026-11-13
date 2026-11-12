@@ -1,0 +1,165 @@
+﻿@model AswaqnaDAL.Models.FeaturesClients
+@{
+    ViewData["Title"] = "تعديل خدمة ";
+
+}
+
+<h1>تعديل</h1>
+
+<h4>خدمة / ميزة </h4>
+
+<hr />
+<form asp-action="Edit">
+
+    <div class="row">
+        <input type="hidden" asp-for="Id" />
+        <input type="hidden" id="SubscrType" asp-for="Feature.SubscrType" />
+
+        <div class="form-group  col-md-4 offset-md-2">
+            <label asp-for="ClientId" class="control-label">التاجر</label>
+            <select asp-for="ClientId" class="form-control">
+                <option value="">--- اختار التاجر ---</option>
+                @foreach (var item in (IEnumerable<AswaqnaDAL.Models.Clients>)ViewBag.Clients)
+                {
+                    <option value="@item.Id">@item.User.UserName</option>
+                }
+            </select>
+            <span asp-validation-for="ClientId" class="text-danger"></span>
+        </div>
+
+        <div class="form-group  col-md-4 offset-md-2">
+            <label asp-for="SubscrPeriod" class="control-label"> مدة الخدمة/الميزة</label>
+            <select asp-for="SubscrPeriod" class="form-control">
+                @foreach (KeyValuePair<int, string> item in @ViewBag.Period)
+                {
+                    <option value="@item.Key">@item.Value</option>
+                }
+            </select>
+            <span asp-validation-for="SubscrPeriod" class="text-danger"></span>
+        </div>
+        <div class="form-group  col-md-4 offset-md-2">
+            <label asp-for="FeatureId" class="control-label"> الخدمة/الميزة</label>
+            <select asp-for="FeatureId" class="form-control">
+                <option value="">--- اختار  الخدمة او الميزة ---</option>
+                @foreach (var item in (IEnumerable<AswaqnaDAL.Models.Features>)ViewBag.Features)
+                {
+                    <option value="@item.Id">@item.Name</option>
+                }
+
+            </select>
+            <span asp-validation-for="FeatureId" class="text-danger"></span>
+        </div>
+        <div class="form-group  col-md-4 offset-md-2">
+
+            <label class="control-label"> قيمة الاشتراك</label>
+            <input asp-for="SubscrValue" type="text" readonly class="form-control" />
+        </div>
+
+        <div class="form-group  col-md-4 offset-md-2">
+            <label asp-for="SubscrDate" class="control-label">تاريخ الاشتراك</label>
+            <div class="input-group date" data-provide="datepicker">
+                <input asp-for="SubscrDate" autocomplete="off" type="text" class="form-control" asp-format="{0:dd/MM/yyyy}">
+                <div class="input-group-addon">
+                    <span class="glyphicon glyphicon-th"></span>
+                </div>
+            </div>
+            <span asp-validation-for="SubscrDate" class="text-danger"></span>
+        </div>
+
+        <div class="form-group  col-md-4 offset-md-2">
+            <label asp-for="Status" class="control-label">الحالة</label>
+            <select asp-for="Status" class="form-control">
+                <option value="">--- اختار حالة الخدمة او الميزة ---</option>
+                <option value="true">مفعل</option>
+                <option value="false">غير مفعل</option>
+            </select>
+            <span asp-validation-for="Status" class="text-danger"></span>
+        </div>
+
+        <div class="form-group  col-md-4 offset-md-2">
+            <label class="control-label">تاريخ التجديد</label>
+            <div class="input-group">
+                <input asp-for="RenewDate" type="text" readonly class="form-control">
+                <div class="input-group-addon">
+                    <span class="glyphicon glyphicon-th"></span>
+                </div>
+            </div>
+        </div>
+
+
+
+        <div class="form-group w-100">
+            <input type="submit" value="حفظ" class="btn btn-info " />
+            <a asp-action="Index" class="btn btn-info ">العودة للقائمة</a>
+        </div>
+    </div>
+</form>
+
+
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+<script>
+        $(document).ready(function () {
+            
+            var type = $('#SubscrType').val();
+            //for get SubscrPeriod  when select Feature
+            $('#FeatureId').change(function () {
+                var url = '@Url.Content("~/")' +"admin/FeatureClient/GetSubscrPeriod";
+                var ddl_source = $('#FeatureId');
+                $.getJSON(url, { FeatureId: ddl_source.val() }, function (data) {
+                    var items = '';
+                    $('#SubscrPeriod').empty();
+                    console.log(data);
+                    type = data.subcribeType;
+                    items = "<option value=''>---  اختار مدة الخدمة او الميزة ---</option>";
+                    if (type== 'يوم') {
+                        for (var i = 1; i <= 30; i++) {
+                            items += "<option value='" + i + "'>" + i + " يوم</option>";
+                        }
+                    }
+                    if (type == 'اسبوع') {
+                        for (var i = 1; i <= 4; i++) {
+                            items += "<option value='" + i + "'>" + i + " اسبوع</option>";
+                        }
+
+                    }
+                    else if (type == 'شهر') {
+                        for (var i= 1; i <= 12; i++) {
+                            items += "<option value='" + i + "'>" + i + " شهر</option>";
+                        }
+                    }
+                    $('#SubscrPeriod').html(items);
+                });
+            });
+
+            $('#SubscrDate').change(function () {
+                var period = $('#SubscrPeriod').val();
+                var subscrDate = $('#SubscrDate').val();
+
+                var url = '@Url.Content("~/")' +"admin/FeatureClient/GetRenewDate";
+                $.getJSON(url, { Period: period, Type: type, SubscrDate: subscrDate }, function (data) {
+                    //console.log(data);
+                    var jsonDate = data.renewDate;
+                    var date = new Date(jsonDate);
+                    var FinDate = (date.getMonth() + 1) + '/' + date.getDate() + '/' + date.getFullYear();
+                    //console.log(FinDate);
+                    $('#RenewDate').val(FinDate);
+                });
+            });
+            $('#SubscrPeriod').change(function () {
+                var url = '@Url.Content("~/")' + "admin/FeatureClient/GetSubscrPrice";
+                var featureId = $('#FeatureId').val();
+                var period = $('#SubscrPeriod').val();
+                $.getJSON(url, { FeatureId: featureId }, function (data) {
+                    console.log(data.subscPrice);
+                    var subscPrice = Math.ceil(data.subscPrice * period);
+                    $('#SubscrValue').val(subscPrice);
+                });
+                $('#SubscrDate').val("");
+                $('#RenewDate').val("");
+            });
+        });
+
+</script>
+}

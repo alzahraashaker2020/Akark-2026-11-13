@@ -1,0 +1,12 @@
+@using AswaqnaDAL.Resources
+@using AswaqnaDAL.ViewModels
+@model IEnumerable<AswaqnaDAL.Models.FetureSubscription>
+@{ViewData["Title"]=Labels.PackagePlans;var plans=Model.Where(p=>p.IsConfigured).ToList();}
+<div class="bf-packages"><header class="bf-page-head"><div><span class="bf-eyebrow">@Labels.PackagePlans</span><h1>@Labels.PackageAdminTitle</h1><p>@Labels.PackageAdminIntro</p></div><div class="bf-actions"><a class="bf-button" asp-action="Create"><i class="fa fa-plus" aria-hidden="true"></i> @Labels.Create</a><a class="bf-button bf-secondary" asp-controller="ClientSubscription" asp-action="Assign">@Labels.PackageManage</a></div></header>
+@if(TempData["PackageMessage"]!=null){<div class="bf-alert" role="status">@TempData["PackageMessage"]</div>}
+@if(plans.Any()){<partial name="~/Views/Shared/_PackageCards.cshtml" model="new PackageCardsViewModel{Plans=plans,CanEdit=true}" />}else{<div class="bf-empty"><h2>@Labels.PackageNoPlans</h2><p>@Labels.PackageNoPlansHelp</p><div class="bf-actions"><a class="bf-button" asp-action="Create">@Labels.Create</a></div></div>}
+<div class="bf-actions" style="margin:23px 0"><a class="bf-link" asp-controller="PromotionProduct" asp-action="Index">@Labels.PromotionProducts</a><a class="bf-link" asp-controller="OrderPromotion" asp-action="Index">@Labels.PromotionHistory</a></div>
+<p class="bf-note">@Labels.PackageCatalogNotice</p>
+@if(Model.Any(p=>!p.IsConfigured)){<details class="bf-details" style="margin-top:24px"><summary>@Labels.PackageLegacyGroup (@Model.Count(p=>!p.IsConfigured))</summary><p style="padding:0 20px 14px" class="bf-note">@Labels.PackageLegacyReadOnly</p><div class="bf-table-wrap"><table class="bf-table"><thead><tr><th>@Labels.PackageName</th><th>@Labels.State</th><th>@Labels.Actions</th></tr></thead><tbody>@foreach(var p in Model.Where(p=>!p.IsConfigured)){<tr><td>@p.Name</td><td><span class="bf-pill bf-neutral">@(p.State?Labels.Active:Labels.Inactive)</span></td><td><a class="bf-link" asp-action="Details" asp-route-id="@p.Id">@Labels.Details</a></td></tr>}</tbody></table></div></details>}
+</div>
+@section Scripts{<script src="~/js/packages.js" asp-append-version="true"></script>}

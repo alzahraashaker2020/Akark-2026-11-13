@@ -1,0 +1,163 @@
+@using AswaqnaDAL.Resources
+@model AswaqnaDAL.Models.Clients
+@{
+    ViewData["Title"] = "تعديل";
+
+}
+
+
+<form id="" asp-action="ClientEdit" method="post">
+
+    @if(ViewBag.ManagedSubscription==true){<p>@AswaqnaDAL.Resources.ValidationMessages.PackageDatesManaged</p>}
+    <div asp-validation-summary="All" class="text-danger"></div>
+    <div class="form-group">
+        <label asp-for="ClientTypeId"></label>
+        <select asp-for="ClientTypeId" asp-items="ViewBag.ClientTypes" class="form-control">
+            <option value="">@AswaqnaDAL.Resources.Labels.SelectClientType</option>
+        </select>
+        <span asp-validation-for="ClientTypeId" class="text-danger"></span>
+    </div>
+
+
+    @*<div class="form-row">
+        <label class="control-label col-sm-2" asp-for="Id"></label>
+        <div class="col-sm-10">
+            <input class="form-control" readonly asp-for="Id" />
+            <span asp-validation-for="Id" class="text-danger"></span>
+        </div>
+    </div>*@
+    <input type="hidden" asp-for="Id" />
+    <input type="hidden" asp-for="IndustryId" />
+    <input type="hidden" asp-for="UserId" />
+
+
+
+
+    <div class="form-row">
+        <label asp-for="SubscrTypeByMonths" class="control-label col-sm-2">نوع الاشتراك</label>
+
+        <div class="col-sm-10">
+            <select asp-for="SubscrTypeByMonths" class="custom-select">
+                <option value="">--- اختر نوع الاشتراك---</option>
+                <option value="1">شهرى</option>
+                <option value="3">ربع سنوى</option>
+                <option value="6">نصف سنوى</option>
+                <option value="12">سنوى</option>
+            </select>
+            <span asp-validation-for="SubscrTypeByMonths" class="text-danger"></span>
+        </div>
+    </div>
+
+
+
+    <div class="form-row">
+        <label class="control-label col-sm-2" asp-for="User.UserName"></label>
+        <div class="col-sm-10">
+            <input class="form-control" readonly asp-for="User.UserName" />
+            <span asp-validation-for="User.UserName" class="text-danger"></span>
+        </div>
+    </div>
+
+    <div class="form-row">
+        <label asp-for="SubscrDate" class="control-label col-sm-2">تاريخ الاشتراك</label>
+        <div class="input-group date col-sm-10" data-provide="datepicker">
+            <input readonly="@(ViewBag.ManagedSubscription==true?"readonly":null)" asp-for="SubscrDate" type="text" autocomplete="off" class="form-control" asp-format="{0:yyyy-MM-dd}">
+            <span asp-validation-for="SubscrDate" class="text-danger"></span>
+        </div>
+
+    </div>
+
+
+
+    <div class="form-row">
+        <label class="control-label col-sm-2" asp-for="User.RealName"> الاسم بالبطاقة</label>
+        <div class="col-sm-10">
+            <input class="form-control" asp-for="User.RealName" />
+            <span asp-validation-for="User.RealName" class="text-danger"></span>
+        </div>
+    </div>
+
+    <div class="form-row">
+        <label class="control-label col-sm-2"> تاريخ التجديد</label>
+        <div class="input-group date col-sm-10" data-provide="datepicker">
+            <input asp-for="RenewDate" type="text" class="form-control" readonly asp-format="{0:yyyy-MM-dd}">
+        </div>
+    </div>
+
+    <div class="form-row">
+        <label asp-for="User.State" class="control-label col-sm-2">الحالة</label>
+        <div class="col-sm-10">
+            <select asp-for="User.State" class="custom-select">
+                <option value="">---  حالة الحساب ---</option>
+                <option value="true">مفعل</option>
+                <option value="false">غير مفعل</option>
+            </select>
+            <span asp-validation-for="User.State" class="text-danger"></span>
+        </div>
+    </div>
+
+
+    <div class="form-row">
+        <label class="control-label col-sm-2" asp-for="User.Address"> العنوان</label>
+        <div class="col-sm-10">
+            <input class="form-control" asp-for="User.Address" />
+            <span asp-validation-for="User.Address" class="text-danger"></span>
+        </div>
+    </div>
+    <div class="form-row">
+        <label class="control-label col-sm-2" asp-for="User.Email">الايميل</label>
+        <div class="col-sm-10">
+            <input class="form-control" asp-for="User.Email" />
+            <span asp-validation-for="User.Email" class="text-danger"></span>
+        </div>
+    </div>
+
+    <div class="form-group w-100">
+        <input type="submit" value="حفظ" onclick="removeDisabled();" class="btn btn-success " />
+        <a asp-action="GetClients" class="btn btn-outline-secondary ">العودة للقائمة</a>
+    </div>
+
+</form>
+  
+
+
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+<script>
+    function removeDisabled() {
+        $("input:disabled").removeAttr("disabled");
+    }
+    $(document).ready(function () {
+
+        $('.datepicker').datepicker({
+            format: 'yyyy-MM-dd'
+        });
+
+        function GetRenewDat() {
+            var url ='@Url.Content("~/")'+"admin/Login/GetRenewDate";
+            var ddl_source = $('#SubscrTypeByMonths');
+            var subscrDat = $('#SubscrDate').val();
+            $.getJSON(url, { NoOfMonths: ddl_source.val(), date: subscrDat }, function (data) {
+                $('#RenewDate').val(data.renewDate);
+
+            });
+        }
+        //get renew date
+        $('#SubscrTypeByMonths').change(function () {
+            if ($('#SubscrDate').val() != null || $('#SubscrDate').val() != "") {
+                GetRenewDat();
+                console.log($('#RenewDate').val());
+            }
+        });
+
+        $('#SubscrDate').change(function () {
+            if ($('#SubscrTypeByMonths').val() != null || $('#SubscrTypeByMonths').val() != "") {
+                GetRenewDat();
+            }
+        });
+    });
+</script>
+}
+
+<p><a asp-area="Admin" asp-controller="ClientSubscription" asp-action="Index" asp-route-clientId="@Model.Id">@Labels.ClientSubscription</a></p>

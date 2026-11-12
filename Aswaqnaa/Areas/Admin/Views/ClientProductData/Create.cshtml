@@ -1,0 +1,182 @@
+﻿@*@model AswaqnaDAL.ViewModels.ClientProductDataViewModel*@
+@{
+    ViewData["Title"] = "اضافة منتج ";
+
+}
+
+<h1>اضافة</h1>
+
+<h4>منتج </h4>
+
+<hr />
+<form method="post" action="Create">
+    @*<div asp-validation-summary="ModelOnly" class="text-danger"></div>*@
+    <div class="row">
+        <div class="form-group  col-md-4 offset-md-2">
+            <label for="CategoryId" class="control-label">الفئة</label>
+            <select id="CategoryId" name="CategoryId" class="form-control">
+                <option value="">--- اختار الفئة ---</option>
+                @foreach (var item in (IEnumerable<AswaqnaDAL.Models.Categories>)ViewBag.Categories)
+                {
+                    <option value="@item.Id">@item.Name</option>
+                }
+            </select>
+            @*<span asp-validation-for="CategoryId" class="text-danger"></span>*@
+        </div>
+        <div class="form-group  col-md-4 offset-md-2">
+            <label for="ProdOrServId" class="control-label">المنتج او الخدمة</label>
+            <select id="ProdOrServId" name="ProdOrServId" class="form-control" required>
+                @*<option value="">--- اختار المنتج او الخدمة ---</option>
+                @foreach (var item in (IEnumerable<AswaqnaDAL.Models.ProductsOrServices>)ViewBag.ProductsOrServices)
+                {
+                    <option value="@item.Id">@item.Name</option>
+                }*@
+            </select>
+            @*<span asp-validation-for="ProdOrServId" class="text-danger"></span>*@
+        </div>
+        <div id="productDataDiv" style="border:2px solid #ddd;display:none;" class="form-group w-100 p-2">
+
+            <div id="ProductOrserviceDiv" class="form-group w-100">
+                <b>بيانات المنتج او الخدمة </b>
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>
+                                #
+                            </th>
+                            <th>
+                                الاسم
+                            </th>
+                            <th>
+                                الكود
+                            </th>
+                            <th>
+                                الفئة
+                            </th>
+                            <th>
+                                الصوره
+                            </th>
+                            <th>
+                                الحالة
+                            </th>
+                            <th>
+                                الوصف
+                            </th>
+
+                        </tr>
+                    </thead>
+                    <tbody id="tbl_data">
+                    </tbody>
+                </table>
+            </div>
+            <div id="FieldsDiv" class="row"></div>
+            <div id="ProductFieldId"></div>
+
+            <div class="row">
+                <div class="form-group col-md-4 offset-md-1">
+                    <label for="State" class="control-label">الحالة</label>
+                    <select id="stateDrop" name="State" class="form-control" required>
+                        <option value="">--- اختار حالة المنتج ---</option>
+                        <option value="true">متوفر</option>
+                        <option value="false">غير متوفر</option>
+                    </select>
+                    @*<span asp-validation-for="State" class="text-danger"></span>*@
+                </div>
+                @*<div class="form-group col-md-4 offset-md-1">
+                    <label for="Qty" class="control-label">الكمية المتاحة</label>
+                    <input name="Qty" class="form-control" min="0" type="number" required />
+                </div>*@
+            </div>
+        </div>
+
+        <div class="form-group w-100">
+
+            <input type="submit" id="addProductBtn" value="اضافة" class="btn btn-info " />
+            <a asp-action="Index" class="btn btn-info ">العودة للقائمة</a>
+        </div>
+    </div>
+</form>
+
+
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    <script>
+
+        $(document).ready(function () {
+
+            //for get Products or services when select category
+            $('#CategoryId').change(function () {
+                $('#productDataDiv').css('display', 'none');
+                var url ='@Url.Content("~/")'+"admin/ClientProductData/GetProdOrServ";
+                var ddl_source = $('#CategoryId');
+                $.getJSON(url, { CategoryId: ddl_source.val() }, function (data) {
+                    var items = '';
+                    $('#ProdOrServId').empty();
+                    items = "<option value=''>--- اختار المنتج او الخدمة ---</option>";
+                    $.each(data, function (i, ProdOrServ) {
+                        items += "<option value='" + ProdOrServ.value + "'>" + ProdOrServ.text + "</option>";
+
+                    });
+                    $('#ProdOrServId').html(items);
+
+                });
+
+            });
+            //for get product data when select product or service
+            $(document).on('change', '#ProdOrServId',function () {
+                $('#productDataDiv').css('display', 'block');
+                var url = '@Url.Content("~/")' +"admin/ClientProductData/GetProductData";
+                var   = $('#ProdOrServId');
+                $.getJSON(url, { ProdOrServId: ddl_source.val() }, function (data) {
+                    var items = '';
+                    //console.log(ddl_source.val());
+                    //console.log(data.productOrService.category.name);
+                    var prodOrServ = data.productOrService;
+                    items += "<tr><td>" + prodOrServ.id + "</td>";
+                    items += "<td>" + prodOrServ.name + "</td>";
+                    items += "<td>" + prodOrServ.code + "</td>";
+                    items += "<td>" + prodOrServ.category.name+ "</td>";
+                    items += "<td><img id='prod_image' width='80px' height='50px'></td>";
+                    items += "<td>" + prodOrServ.state+ "</td>";
+                    items += "<td>" + prodOrServ.desc + "</td></tr>";
+                    $('#tbl_data').html(items);
+                    $("#prod_image").attr("src", '@Url.Content("~/")'+"images/" + prodOrServ.image);
+                    $("#prod_image").attr("asp-append-version", true);
+
+
+
+                    var fielditems = '';
+                    var productFieldId = '';
+
+                    $.each(data.productFields, function (i, productField) {
+                        productFieldId += "<input id='faildsOrdersList.' name='productFieldIds' value=" + productField.id+" type='hidden'/>";
+                        fielditems += "<div class='form-group col-md-4 offset-md-2>";
+                        fielditems += "<label  class='control-label'>" + productField.field.name + "</label>";
+                        if (productField.fieldId == 1004) {
+                            fielditems += "<" + productField.field.toolAdd + " id='Qty' name='FieldValues' class='form-control' required ></" + productField.field.toolAdd + ">";
+
+                        } else {
+                            fielditems += "<" + productField.field.toolAdd + "  name='FieldValues' class='form-control' required ></" + productField.field.toolAdd + ">";
+                        }
+                            //fielditems += "<span class='text-danger'></span>";
+                        fielditems += "</div >";
+                        $('#FieldsDiv').html(fielditems);
+                        $('#ProductFieldId').html(productFieldId);
+                        @*$("#field" + i).attr("asp-for", '@Model.FieldValues');
+                        $("#validat" + i).attr("asp-validation-for", '@Model.FieldValues');*@
+
+                    });
+
+                });
+
+            });
+
+
+         
+
+
+        });
+
+    </script>
+}

@@ -1,0 +1,1 @@
+Social logo SVG paths: Simple Icons v13.0.0, https://github.com/simple-icons/simple-icons/tree/13.0.0/icons — CC0. Brand marks remain the property of their owners. Colors/gradients adapted for the approved footer layout.

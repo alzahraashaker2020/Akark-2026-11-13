@@ -1,0 +1,55 @@
+﻿@using AswaqnaDAL.Resources
+@using System.Globalization
+@{
+    var pageLanguage = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName;
+    var pageDirection = CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft ? "rtl" : "ltr";
+    var pageAlignment = CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft ? "right" : "left";
+}
+@using System.Security.Claims;
+<!DOCTYPE html>
+<html lang="@pageLanguage" dir="@pageDirection" class="no-js">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - @Labels.BrandName</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/adminDist/css/bootstrap-datepicker3.min.css" />
+    <link rel="stylesheet" href="~/lib/bootstrap/adminDist/css/bootstrap.min.css" />
+    <link href="~/css/font-awesome.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="~/css/site.css" />
+    
+    <style>body { text-align: @pageAlignment; }</style>
+    <link rel="stylesheet" href="~/css/packages.css" asp-append-version="true" />
+    <script defer src="~/js/promotion-badges.js" asp-append-version="true"></script>
+<link rel="stylesheet" href="~/css/interests.css" asp-append-version="true" />
+<link rel="stylesheet" href="~/css/portals.css" asp-append-version="true" />
+<script defer src="~/js/interests.js" asp-append-version="true"></script>
+<link rel="stylesheet" href="~/css/brand.css" asp-append-version="true" /><link rel="icon" type="image/png" href="~/images/brand/better-future-icon.webp" asp-append-version="true" />
+<link rel="stylesheet" href="~/css/workspace.css" asp-append-version="true" />
+<script defer src="~/js/workspace.js" asp-append-version="true"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin /><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet" /><link rel="stylesheet" href="~/css/advertiser.css" asp-append-version="true" />
+<link rel="stylesheet" href="~/css/notifications.css" asp-append-version="true" /><script defer src="~/js/notifications.js" asp-append-version="true"></script>
+@if(Context.Request.RouteValues["controller"]?.ToString()=="Administration"){<link rel="stylesheet" href="~/css/admin-access.css" asp-append-version="true" />}
+</head>
+<body class="bf-workspace" style="text-align:@pageAlignment">
+<partial name="~/Views/Shared/_Language.cshtml" />
+@{ViewData["PortalSurface"]="workspace";}
+<partial name="~/Views/Shared/_PortalContext.cshtml" />
+<div class="bf-workspace-grid">
+<aside class="bf-workspace-sidebar"><a class="bf-workspace-brand" href="@Aswaqnaa.Help.PortalLogin.Landing(User)"><partial name="~/Views/Shared/_BrandIdentity.cshtml" /></a>
+<details class="bf-workspace-navigation" open><summary>@Labels.WorkspaceNavigation</summary><partial name="~/Areas/Admin/Views/Shared/_WorkspaceNavigation.cshtml" /></details></aside>
+<div class="bf-workspace-body"><header class="bf-workspace-heading"><div><span>@Aswaqnaa.Help.PortalLogin.Workspace(Aswaqnaa.Help.PortalLogin.Kind(User))</span><h1>@ViewData["Title"]</h1></div><a href="/">@Labels.PortalBrowse <span aria-hidden="true">↗</span></a></header>
+<div class="bf-workspace-alerts">@await Component.InvokeAsync("UserRequestSummary")</div>
+<div class="bf-workspace-content"><main role="main" id="workspace-content">@Html.Partial("_StatusMessagesPartial") @RenderBody()</main></div>
+<footer class="bf-workspace-footer">© @DateTime.Now.Year @Labels.BrandName <a asp-area="Admin" asp-controller="Home" asp-action="Privacy">@Labels.WorkspacePrivacy</a></footer>
+</div></div>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+
+    @*<script src="~/lib/bootstrap/adminDist/js/moment.js"></script>*@
+    @*<script src="~/lib/jquery/adminDist/jquery-ui.min.js"></script>*@
+    <script src="~/lib/bootstrap/adminDist/js/bootstrap-datepicker.min.js"></script>
+    <script src="~/lib/bootstrap/adminDist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/LoginScript.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @RenderSection("Scripts", required: false)
+</body>
+</html>

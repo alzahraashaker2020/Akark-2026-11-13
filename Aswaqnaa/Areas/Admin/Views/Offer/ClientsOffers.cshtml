@@ -1,0 +1,60 @@
+﻿@model IEnumerable<AswaqnaDAL.Models.Offers>
+@{
+    ViewData["Title"] = "عروض التجار";
+}
+
+<div>
+    <h1>عروض التجار</h1>
+</div>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Id)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Client.User.UserName)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.ProdOrServ.Name)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.DisplayDate)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.NumDays)
+            </th>
+            <th>الادوات</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.Id)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Client.User.UserName)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.ProdOrServ.Name)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.DisplayDate)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.NumDays)
+            </td>
+            <td>
+                @Html.ActionLink("تعديل", "AdminEditOffer", new { item.Id }, new { @class = "text-info" }) @*|*@
+                @*@Html.ActionLink("تفاصيل", "", new { item.Id }, new { @class = "text-success" }) |
+                @Html.ActionLink("حذف", "", new { item.Id }, new { @class = "text-danger" })*@
+            </td>
+        </tr>
+        }
+    </tbody>
+</table>
+
+
+

@@ -1,0 +1,16 @@
+@using AswaqnaDAL.Resources
+@using System.Linq
+@model AswaqnaDAL.Models.SiteContactSettings
+@if(Model?.State==true){
+<section class="bf-contact-strip" data-contact-ui="social-icons-20261111-r2" aria-labelledby="bf-contact-title"><div class="container bf-contact-strip-inner">
+<h2 id="bf-contact-title">@Labels.ContactUs</h2><p>@Labels.ContactFooterIntro</p>
+@{var links=new[]{
+    (string.IsNullOrWhiteSpace(Model.WhatsAppNumber)?null:"https://wa.me/"+Model.WhatsAppNumber,Labels.ContactWhatsAppAction,"whatsapp"),
+    (Model.InstagramUrl,"Instagram","instagram"),(Model.FacebookUrl,"Facebook","facebook"),(Model.XUrl,"X","x"),
+    (Model.YouTubeUrl,"YouTube","youtube"),(Model.TikTokUrl,"TikTok","tiktok"),(Model.LinkedInUrl,"LinkedIn","linkedin")
+}.Where(p=>!string.IsNullOrWhiteSpace(p.Item1)).ToArray();}
+@if(links.Any()){<nav class="bf-contact-icons" aria-label="@Labels.ContactSocial">@foreach(var link in links){
+<a class="bf-contact-icon bf-contact-icon-@link.Item3" href="@link.Item1" target="_blank" rel="noopener noreferrer" aria-label="@link.Item2" title="@link.Item2"><img src="~/images/brand/social/@(link.Item3).svg" asp-append-version="true" width="32" height="32" alt="" aria-hidden="true" decoding="async" /></a>
+}</nav>}
+@if(!string.IsNullOrWhiteSpace(Model.Email)){<a class="bf-contact-strip-email" href="mailto:@Model.Email"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="3" /><path d="m4 7 8 6 8-6" /></svg><span dir="ltr">@Model.Email</span></a>}
+</div></section>}

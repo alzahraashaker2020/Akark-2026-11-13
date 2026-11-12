@@ -1,0 +1,18 @@
+﻿@using AswaqnaDAL.Resources
+@model AswaqnaDAL.ViewModels.ClientDocumentReviewViewModel
+@{ ViewData["Title"] = Labels.DocumentReview; var ar = System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "ar"; }
+<h1>@Labels.DocumentReview</h1><div asp-validation-summary="All" class="text-danger" role="alert"></div><p>@Labels.ReviewInstructions</p>
+@if(TempData["DocumentMessage"] != null){<div class="alert alert-success" role="status">@TempData["DocumentMessage"]</div>}
+<dl class="bf-account-detail"><dt>@Labels.MerchantName</dt><dd>@Model.Document.Client.User.UserName</dd><dt>@Labels.DocumentTypeName</dt><dd>@(ar ? Model.Document.ClientTypeDocument.DocumentType.Name : Model.Document.ClientTypeDocument.DocumentType.NameEn)</dd>
+<dt>@Labels.Version</dt><dd>@Model.Document.Version @if(!Model.IsLatest){<span>(@Labels.Superseded)</span>}</dd><dt>@Labels.SubmittedOn</dt><dd>@Model.Document.SubmittedOn.ToString("yyyy-MM-dd HH:mm")</dd>
+<dt>@Labels.State</dt><dd>@(Model.Document.Status == 1 ? Labels.Approved : Model.Document.Status == 2 ? Labels.Rejected : Labels.PendingReview)</dd><dt>@Labels.ExpiryDate</dt><dd>@Model.Document.ExpiryDate?.ToString("yyyy-MM-dd")</dd><dt>@Labels.ReviewedOn</dt><dd>@Model.Document.ReviewedOn?.ToString("yyyy-MM-dd HH:mm")</dd><dt>@Labels.ReviewNote</dt><dd>@Model.Document.ReviewNote</dd></dl>
+<section class="bf-document-previews"><h2>@Labels.DocumentFiles</h2><p>@Labels.DocumentPreviewHelp</p><div class="bf-document-preview-grid">@foreach(var file in Model.Document.Files){<article><h3>@file.OriginalName</h3>@if(file.ContentType=="image/png" || file.ContentType=="image/jpeg"){<a asp-action="Preview" asp-route-id="@file.Id" target="_blank" rel="noopener"><img asp-append-version="false" src="@Url.Action("Preview",new{id=file.Id})" alt="@Labels.DocumentPreviewAlt" loading="lazy" /></a><a class="btn btn-outline-info" asp-action="Preview" asp-route-id="@file.Id" target="_blank" rel="noopener">@Labels.DocumentPreview</a>}<a class="btn btn-primary" asp-action="Download" asp-route-id="@file.Id">@Labels.Download</a></article>}</div></section>
+@if(Model.Document.Status == 0 && Model.IsLatest){
+@if(!Model.CanApprove){<p class="alert alert-warning">@Labels.RuleChangedNotice</p>}
+<form asp-action="Details" asp-route-id="@Model.Id" method="post"><input type="hidden" asp-for="Id" /><input type="hidden" asp-for="RowVersion" />
+<div class="form-group"><label asp-for="ReviewNote"></label><textarea asp-for="ReviewNote" maxlength="1000" class="form-control"></textarea><span asp-validation-for="ReviewNote" class="text-danger"></span></div>
+@if(Model.CanApprove){<button class="btn btn-success" type="submit" name="Decision" value="1">@Labels.Approve</button>}
+<button class="btn btn-danger" type="submit" name="Decision" value="2">@Labels.Reject</button></form>
+}
+<a asp-action="Index">@Labels.BackToList</a>
+@section Scripts { <partial name="~/Views/Shared/_ValidationScriptsPartial.cshtml" /> }

@@ -1,0 +1,51 @@
+﻿@model AswaqnaDAL.Models.ProductFields
+
+@{
+    ViewData["Title"] = "الحذف";
+
+}
+
+<h1>حذف</h1>
+
+<h3 class="text-danger">هل تريد الحذف بالتاكيد؟</h3>
+<div>
+    <h4>حقل لمنتج او خدمة</h4>
+    <hr />
+    <dl class="row">
+        <div class="col-md-2">
+            <dt>
+                @Html.DisplayNameFor(model => model.Id)
+            </dt>
+        </div>
+        <div class="col-md-10">
+            <dd>
+                @Html.DisplayFor(model => model.Id)
+            </dd>
+        </div>
+        <div class="col-md-2">
+            <dt>
+                @Html.DisplayNameFor(model => model.ProdOrServ.Name)
+            </dt>
+        </div>
+        <div class="col-md-10">
+            <dd>
+                @Html.DisplayFor(model => model.ProdOrServ.Name)
+            </dd>
+        </div>
+        <div class="col-md-2">
+            <dt>
+                @Html.DisplayNameFor(model => model.Field.Name)
+            </dt>
+        </div>
+        <div class="col-md-10">
+            <dd>
+                @Html.DisplayFor(model => model.Field.Name)
+            </dd>
+        </div>
+    </dl>
+
+    <form asp-action="Delete">
+        <input type="submit" value="حذف" class="btn btn-danger" /> |
+        <a asp-action="Index" class="btn btn-outline-info ">العودة للقائمة</a>
+    </form>
+</div>

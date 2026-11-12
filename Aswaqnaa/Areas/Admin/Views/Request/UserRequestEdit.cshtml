@@ -1,0 +1,115 @@
+﻿@*@model AswaqnaDAL.Models.Requests
+@{
+    ViewData["Title"] = "تعديل";
+
+}
+
+<h1>تعديل</h1>
+
+<h4> طلب</h4>
+
+<hr />
+
+<form id="" asp-action="UserRequestEdit">
+    <div class="row">
+        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+        <div class="form-group col-md-4 offset-md-2">
+            <label class="control-label" asp-for="Id">رقم الطلب</label>
+            <input class="form-control" readonly asp-for="Id" />
+        </div>
+
+        <input class="form-control" type="hidden" asp-for="UserId" />
+
+        <div class="form-group col-md-4 offset-md-2">
+            <label class="control-label">تاريخ الطلب</label>
+            <div class="input-group date" data-provide="datepicker">
+                <input asp-for="Date" type="text" class="form-control" readonly asp-format="{0:yyyy/MM/dd}">
+                <div class="input-group-addon">
+                    <span class="glyphicon glyphicon-th"></span>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-group col-md-4 offset-md-2">
+            <label class="control-label">اسم المستخدم</label>
+            <input class="form-control" asp-for="User.UserName" readonly />  
+        </div>
+
+        <div class="form-group col-md-4 offset-md-2">
+            <label asp-for="State" class="control-label">حالة الطلب</label>
+            <select asp-for="State" class="form-control">
+                <option value="">--- اختار حالة الطلب ---</option>
+                <option value="تحت التنفيذ">تحت التنفيذ</option>
+                <option value="تم التنفيذ">تم التنفيذ</option>
+                <option value="تم الالغاء">تم الالغاء</option>
+            </select>
+            <span asp-validation-for="State" class="text-danger"></span>
+        </div>
+        <hr />
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>اسم التاجر</th>
+                    <th>اسم المنتج</th>
+                    <th>صورة المنتج</th>
+                    <th>الكمية</th>
+                    <th>سعر الوحدة</th>
+                    <th>الاجمالى</th>
+                    <th>الحالة</th>
+                    <th>الوصف</th>
+                </tr>
+            </thead>
+            <tbody id="tbodyid">
+                @foreach (var item in Model.RequestDetails)
+                {
+                <tr>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Client.User.UserName)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.ProdOrServ.Name)
+                    </td>
+                    <td>
+                        <img src="~/images/@item.ProdOrServ.Image" asp-append-version="true" width="80px" height="50px">
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Quantity)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Price)
+                    </td>
+                    <div>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.Total)
+                        </td>
+                    </div>
+                    <td class="text-info">
+                        @Html.DisplayFor(modelItem => item.State)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Desc)
+                    </td>
+                </tr>
+                }
+                <tr>
+                    <th colspan="4">اجمالى الطلب</th>
+                    <th colspan="3">@ViewBag.RequestTotal</th>
+                </tr>
+            </tbody>
+        </table>
+        <div class="form-group w-100">
+            <input type="submit" value="حفظ" class="btn btn-info " />
+            <a asp-action="UserRequests" asp-controller="Request" class="btn btn-outline-info  ">الغاء</a>
+
+        </div>
+    </div>
+</form>
+
+
+
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+
+}*@

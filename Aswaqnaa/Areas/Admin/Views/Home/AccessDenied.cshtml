@@ -1,0 +1,8 @@
+﻿@using AswaqnaDAL.Resources
+@{ Layout="~/Views/Shared/_Layout.cshtml"; ViewData["Title"]=Labels.PortalDeniedTitle; }
+<section class="bf-interests"><div class="bf-interest-shell bf-interest-narrow"><div class="bf-interest-panel">
+ <h1>@Labels.PortalDeniedTitle</h1><p>@Labels.PortalDeniedHelp</p>
+ @if(User.Identity.IsAuthenticated){<a class="bf-interest-primary" href="@Aswaqnaa.Help.PortalLogin.Landing(User)">@Labels.PortalOpenWorkspace</a>}
+ <a class="bf-interest-back" href="/Login">@Labels.PortalChange</a>
+ <a class="bf-interest-back" href="/">@Labels.PortalBrowse</a>
+</div></div></section>

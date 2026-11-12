@@ -1,0 +1,27 @@
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms</value>
+  </resheader>
+  <data name="SavedSuccessfully" xml:space="preserve">
+    <value>تم الحفظ بنجاح.</value>
+  </data>
+  <data name="SaveFailed" xml:space="preserve">
+    <value>تعذر الحفظ. يرجى المحاولة مرة أخرى.</value>
+  </data>
+<data name="DeactivatedSuccessfully"><value>تم الإيقاف بنجاح.</value></data><data name="ClientCreated"><value>تم إنشاء حساب التاجر بنجاح.</value></data><data name="DocumentSubmitted"><value>تم إرسال المستند للمراجعة.</value></data><data name="DocumentReviewed"><value>تم حفظ قرار المراجعة.</value></data><data name="TeamPasswordChanged"><value>تم تغيير كلمة المرور؛ سجّل الدخول مرة أخرى.</value></data><data name="PackageAssigned"><value>تم إسناد الباقة بنجاح.</value></data><data name="CreditAdjusted"><value>تم تسجيل حركة الرصيد.</value></data><data name="ListingSaved"><value>تم حفظ الإعلان.</value></data><data name="ListingPaused"><value>تم إيقاف الإعلان.</value></data><data name="ListingRenewed"><value>تمت إعادة نشر الإعلان.</value></data><data name="PromotionCreated"><value>بدأ التمييز واتخصم الرصيد بنجاح.</value></data><data name="PromotionStopped"><value>تم إيقاف التمييز.</value></data><data name="InterestCreated" xml:space="preserve"><value>اتسجل اهتمامك. تقدر تتابع الطلب من هنا.</value></data><data name="InterestSent" xml:space="preserve"><value>تم إرسال رسالتك.</value></data><data name="InterestUpdated" xml:space="preserve"><value>تم تحديث حالة الطلب.</value></data><data name="GuestLinked"><value>تم ربط الطلب بحسابك.</value></data><data name="GuestExisting"><value>عندك طلب سابق لنفس العقار؛ فتحناه بدل إنشاء طلب حساب مكرر. بيانات طلب الزائر محفوظة عند المعلن.</value></data><data name="PortalUserCreated"><value>تم إنشاء حساب الباحث عن عقار. سجّل الدخول للمتابعة.</value></data>  <data name="AccountDeleteFailed" xml:space="preserve"><value>تعذّر حذف الحساب. قد يكون مرتبطًا ببيانات أخرى؛ يمكنك إيقافه من شاشة التعديل بدلًا من حذفه.</value></data>
+  <data name="AccountDeleted" xml:space="preserve"><value>تم حذف الحساب بنجاح.</value></data>
+  <data name="SecurityLegacyUnavailable" xml:space="preserve"><value>المسار القديم غير متاح. استخدم إجراءات الحساب من داخل الموقع.</value></data>
+  <data name="SecurityPasswordChanged" xml:space="preserve"><value>تم تغيير كلمة المرور. سجّل الدخول مرة أخرى.</value></data>
+  <data name="SecurityProfileSaved" xml:space="preserve"><value>تم حفظ بياناتك.</value></data>
+<data name="ClientFreeCreated" xml:space="preserve"><value>تم إنشاء حسابك وتفعيل الباقة المجانية. سجّل الدخول برقم الموبايل وكلمة المرور لإضافة عقارك.</value></data>
+<data name="ClientPaidPending" xml:space="preserve"><value>تم إنشاء حسابك. اشتراكك المدفوع في انتظار موافقة الإدارة.</value></data>
+</root>

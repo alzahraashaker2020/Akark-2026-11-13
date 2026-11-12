@@ -1,0 +1,6 @@
+@using AswaqnaDAL.Resources
+@model AswaqnaDAL.ViewModels.FetureSubscriptionViewModel
+@{ViewData["Title"]=Labels.Create+" · "+Labels.PackagePlans;}
+<div class="bf-packages"><header class="bf-page-head"><div><span class="bf-eyebrow">@Labels.PackagePlans</span><h1>@ViewData["Title"]</h1><p>@Labels.PackageCatalogNotice</p></div><a class="bf-link" asp-action="Index">@Labels.BackToList</a></header>
+<form asp-action="Create" method="post" data-single-submit><partial name="_Fields" model="Model" /><footer class="bf-form-footer"><span class="bf-note">@Labels.PackageBeforeTax</span><div class="bf-actions"><a class="bf-button bf-secondary" asp-action="Index">@Labels.BackToList</a><button class="bf-button" type="submit">@Labels.Save</button></div></footer></form></div>
+@section Scripts{<partial name="~/Views/Shared/_ValidationScriptsPartial.cshtml" /><script src="~/js/packages.js" asp-append-version="true"></script>}

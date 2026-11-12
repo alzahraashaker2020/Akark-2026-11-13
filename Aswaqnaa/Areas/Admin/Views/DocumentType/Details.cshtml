@@ -1,0 +1,9 @@
+@using AswaqnaDAL.Resources
+@model AswaqnaDAL.Models.DocumentType
+@{ ViewData["Title"] = Labels.Details + " - " + Labels.DocumentTypes; }
+<h1>@ViewData["Title"]</h1>
+<dl><dt>@Labels.NameAr</dt><dd lang="ar" dir="rtl">@Model.Name</dd>
+<dt>@Labels.NameEn</dt><dd lang="en" dir="ltr">@Model.NameEn</dd>
+<dt>@Labels.State</dt><dd>@(Model.State ? Labels.Active : Labels.Inactive)</dd></dl>
+<a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-info">@Labels.Edit</a>
+<a asp-action="Index" class="btn btn-secondary">@Labels.BackToList</a>

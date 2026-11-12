@@ -1,0 +1,56 @@
+﻿@model IEnumerable<AswaqnaDAL.Models.Features>
+
+@{
+    ViewData["Title"] = "المزايا";
+
+}
+
+    <h1>المزايا</h1>
+
+<p>
+    <a class="btn btn-info" asp-action="Create">اضافة ميزة</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Id)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Name)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.SubscrType)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.SubscrPrice)
+            </th>
+            <th>الادوات</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Id)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Name)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.SubscrType)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.SubscrPrice)
+                </td>
+                <td>
+
+                    @Html.ActionLink("تعديل", "Edit", new { item.Id }, new { @class = "text-info" }) |
+                    @Html.ActionLink("تفاصيل", "Details", new { item.Id }, new { @class = "text-success" }) |
+                    @Html.ActionLink("حذف", "Delete", new { item.Id }, new { @class = "text-danger" })
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

@@ -1,0 +1,8 @@
+@using AswaqnaDAL.Resources
+@model AswaqnaDAL.Models.ClientTypeDocument
+@{ ViewData["Title"] = Labels.Edit + " - " + Labels.DocumentRequirements; }
+<h1>@ViewData["Title"]</h1><p>@Labels.RequirementsPolicy</p>
+<form asp-action="Edit" method="post"><input type="hidden" asp-for="Id" />
+<partial name="_Fields" model="Model" />
+<button type="submit" class="btn btn-primary">@Labels.Save</button> <a asp-action="Index" class="btn btn-secondary">@Labels.BackToList</a></form>
+@section Scripts { <partial name="~/Views/Shared/_ValidationScriptsPartial.cshtml" /> }

@@ -1,0 +1,29 @@
+﻿@model IEnumerable<AswaqnaDAL.Models.SavedOrder>
+@using AswaqnaDAL.Resources
+@{
+ ViewData["Title"] = Labels.WorkspaceSaved;
+ Layout = "~/Areas/Admin/Views/Shared/_AdminLayout.cshtml";
+}
+<section class="bf-saved-orders">
+ <div class="d-flex flex-wrap justify-content-between align-items-center mb-4">
+  <div><h2><i class="fa fa-heart" aria-hidden="true"></i> @Labels.WorkspaceSaved</h2><p class="text-muted">@Labels.SavedOrdersHelp</p></div>
+  <a class="btn btn-outline-primary" href="/#property-search">@Labels.PortalBrowse</a>
+ </div>
+ @if(!Model.Any()) { <div class="p-4 text-center border rounded"><h3>@Labels.SavedOrdersEmpty</h3><p>@Labels.SavedOrdersHelp</p></div> }
+ else { <div class="row">
+ @foreach(var item in Model) {
+  <article class="col-12 col-md-6 mb-4" data-saved-order="@item.OrderId"><div class="border rounded p-4 h-100">
+   <h3><a asp-area="" asp-controller="Home" asp-action="SingleDetails" asp-route-id="@item.OrderId">@item.Order.Title</a></h3>
+   <p>@item.Order.TypeOfOrder?.Name</p>
+   <p class="text-muted">@Labels.SavedOrdersDate <time>@item.savedon.ToString("yyyy-MM-dd")</time></p>
+   <div class="d-flex flex-wrap" style="gap:.75rem">
+    <a class="btn btn-primary" asp-area="" asp-controller="Home" asp-action="SingleDetails" asp-route-id="@item.OrderId">@Labels.PropertyViewDetails</a>
+    <form asp-area="Admin" asp-controller="SavedOrders" asp-action="unSaveOrder" method="post">
+     <input type="hidden" name="ID" value="@item.OrderId" />
+     <button class="btn btn-outline-secondary" type="submit">@Labels.PropertyUnsave</button>
+    </form>
+   </div>
+  </div></article>
+ }
+ </div> }
+</section>

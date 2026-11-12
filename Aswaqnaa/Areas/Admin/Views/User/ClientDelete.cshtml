@@ -1,0 +1,62 @@
+﻿@model AswaqnaDAL.Models.Clients
+
+@{ ViewData["Title"] = "الحذف";
+                var dumyimge = "noimgs.png"; }
+
+@{dumyimge = Model.User.Image ?? dumyimge; }
+
+<h4 class="text-warning">هل تريد الحذف بالتاكيد؟</h4>
+<h6 class="text-danger"> هذا التاجر قد تكون له منتجات وعروض قد تحذف معه!!</h6>
+
+
+
+
+
+<div class="card mb-4  col-sm-8 " style="border:1px solid #777">
+    <div class="row no-gutters">
+        <div class="col-md-8">
+            <div class="card-body">
+                <h5 class="card-header bg-info">@Model.User.UserName</h5>
+
+                <div><i class="fa fa-info-circle text-info"></i> <span>@Model.Id</span></div>
+                <div><i title="البريد الابكترونى" class="fa fa-envelope-o text-dark"></i> <span class="text-primary">@Model.User.Email</span></div>
+
+                <div><i title="التليفون" class="fa fa-phone-square text-danger"></i> <span class="text-primary">@Model.User.Phone</span></div>
+                <div><i title="تاريخ الاشتراك" class="fa fa-calendar-check-o text-success"></i> <span class="text-primary">@ViewBag.subscrDate</span></div>
+                <div><i title="تاريخ الانتهاء " class="fa fa-calendar-times-o text-secondary"></i> <span class="text-primary">@Model.RenewDate</span></div>
+                <div><i title="العنوان" class="fa fa-map-marker text-danger"></i> <span class="text-primary">@Model.User.Address</span></div>
+                <div>  <i class="fa fa-question-circle-o text-warning"></i> <span class="text-secondary">@((bool)Model.User.State ? "مفعل":"غير مفعل")</span></div>
+
+
+
+
+
+
+            </div>
+
+
+        </div>
+
+        <div class="col-md-4">
+            <img src="/images/@dumyimge" class="card-img img-thumbnail btn-secondary" alt="التاجر">
+        </div>
+
+
+    </div>
+    <div class="card-footer mr-1 " style="text-align:center;background-color:#93adc359">
+        <form asp-action="ClientDelete">
+            <input type="hidden" asp-for="Id" />
+            <input type="submit" value="حذف" class="btn btn-outline-danger" /> 
+            <a asp-action="GetClients" class="btn btn-outline-secondary  ">العوده للقائمة</a>
+        </form>
+
+
+
+    </div>
+
+
+</div>
+
+
+
+

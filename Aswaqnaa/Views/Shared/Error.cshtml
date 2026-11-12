@@ -1,0 +1,4 @@
+﻿@using AswaqnaDAL.Resources
+@model Aswaqnaa.Models.ErrorViewModel
+@{ViewData["Title"]=Labels.SecurityErrorTitle;}
+<section class="container" style="padding:60px 20px"><h1>@Labels.SecurityErrorTitle</h1><p>@Labels.SecurityErrorHelp</p>@if(Model.ShowRequestId){<p>@Labels.SecurityReference: <bdi>@Model.RequestId</bdi></p>}<a href="/">@Labels.SecurityHome</a></section>

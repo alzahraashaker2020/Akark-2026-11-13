@@ -1,0 +1,6 @@
+﻿@model List<AswaqnaDAL.Models.AppUsers>
+@using AswaqnaDAL.Resources
+<h1>@Labels.AdminPhoneConflicts</h1><p class="alert alert-info">@Labels.AdminPhoneHelp</p>
+@if(TempData["PhoneError"]!=null){<p class="alert alert-danger" role="alert">@TempData["PhoneError"]</p>}
+@if(TempData["AccountMessage"]!=null){<p class="alert alert-success" role="status">@TempData["AccountMessage"]</p>}
+<div class="table-responsive"><table class="table"><thead><tr><th>#</th><th>@Labels.PortalUserName</th><th>@Labels.PortalPhone</th><th>@Labels.AdminRole</th><th>@Labels.Edit</th></tr></thead><tbody>@foreach(var u in Model){<tr><td>@u.Id</td><td>@u.UserName</td><td><bdi>@u.Phone</bdi></td><td>@(u.RoleId==3?Labels.WorkspaceUsers:u.RoleId==5?Labels.ClientUsers:Labels.WorkspaceMerchants)</td><td><form asp-action="CorrectPhone" method="post"><input type="hidden" name="id" value="@u.Id"/><input type="hidden" name="version" value="@u.SecurityStamp"/><label for="phone-@u.Id">@Labels.PortalPhone</label><input id="phone-@u.Id" name="phone" value="@u.Phone" type="tel" class="form-control" required/><button class="btn btn-primary" type="submit">@Labels.Save</button></form></td></tr>}</tbody></table></div><a asp-action="Index">@Labels.BackToList</a>

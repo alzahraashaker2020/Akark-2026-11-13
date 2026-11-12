@@ -1,0 +1,11 @@
+@using AswaqnaDAL.Resources
+@model AswaqnaDAL.ViewModels.ClientUserViewModel
+<input type="hidden" asp-for="ClientId" /><div asp-validation-summary="All" class="text-danger" role="alert"></div>
+<div class="form-group"><label asp-for="UserName"></label><input asp-for="UserName" class="form-control" readonly="@(Model.Id > 0)" /><span asp-validation-for="UserName" class="text-danger"></span></div>
+<div class="form-group"><label asp-for="RealName"></label><input asp-for="RealName" class="form-control" /><span asp-validation-for="RealName" class="text-danger"></span></div>
+<div class="form-group"><label asp-for="Email"></label><input asp-for="Email" class="form-control" /><span asp-validation-for="Email" class="text-danger"></span></div>
+<div class="form-group"><label asp-for="Phone"></label><input asp-for="Phone" class="form-control" /><span asp-validation-for="Phone" class="text-danger"></span></div>
+<div class="form-group"><label asp-for="ClientUserRoleId"></label><select asp-for="ClientUserRoleId" asp-items="ViewBag.TeamRoles" class="form-control"><option value="">@Labels.SelectTeamRole</option></select><span asp-validation-for="ClientUserRoleId" class="text-danger"></span></div>
+<div class="form-group">@if(Model.Id == 0){<label asp-for="NewPassword">@Labels.TeamPassword</label>}else{<label asp-for="NewPassword"></label>}<input asp-for="NewPassword" required="@(Model.Id == 0)" type="password" autocomplete="new-password" class="form-control" /><span asp-validation-for="NewPassword" class="text-danger"></span></div>
+<div class="form-group"><label asp-for="ConfirmPassword"></label><input asp-for="ConfirmPassword" required="@(Model.Id == 0)" type="password" autocomplete="new-password" class="form-control" /><span asp-validation-for="ConfirmPassword" class="text-danger"></span></div>
+<div class="form-group"><input asp-for="State" /> <label asp-for="State"></label></div>

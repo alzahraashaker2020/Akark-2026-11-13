@@ -1,0 +1,4 @@
+@using AswaqnaDAL.Resources
+@model AswaqnaDAL.ViewModels.ClientUserViewModel
+<h1>@Labels.Deactivate</h1><p>@Labels.TeamDeactivateConfirmation</p><p>@Model.UserName</p>
+<form asp-action="Delete" asp-route-id="@Model.Id" method="post"><input type="hidden" asp-for="RowVersion" /><div asp-validation-summary="All" class="text-danger"></div><button type="submit" class="btn btn-warning">@Labels.Deactivate</button> <a asp-action="Index" asp-route-clientId="@Model.ClientId">@Labels.BackToList</a></form>

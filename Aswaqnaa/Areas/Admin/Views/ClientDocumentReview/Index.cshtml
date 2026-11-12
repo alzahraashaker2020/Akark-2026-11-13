@@ -1,0 +1,9 @@
+@using AswaqnaDAL.Resources
+@model AswaqnaDAL.ViewModels.ClientDocumentListViewModel
+@{ ViewData["Title"] = Labels.DocumentReview; var ar = System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "ar"; }
+<h1>@Labels.DocumentReview</h1><div class="table-responsive"><table class="table table-bordered"><thead><tr><th>@Labels.MerchantName</th><th>@Labels.DocumentTypeName</th><th>@Labels.Version</th><th>@Labels.SubmittedOn</th><th>@Labels.State</th><th>@Labels.Actions</th></tr></thead><tbody>
+@foreach(var item in Model.Documents){<tr><td>@item.Client.User.UserName</td><td>@(ar ? item.ClientTypeDocument.DocumentType.Name : item.ClientTypeDocument.DocumentType.NameEn)</td><td>@item.Version</td><td>@item.SubmittedOn.ToString("yyyy-MM-dd HH:mm")</td><td>@(item.Status == 1 ? Labels.Approved : item.Status == 2 ? Labels.Rejected : Labels.PendingReview)</td><td><a asp-action="Details" asp-route-id="@item.Id">@Labels.ReviewDocument</a></td></tr>}
+@if(!Model.Documents.Any()){<tr><td colspan="6">@Labels.NoSubmissions</td></tr>}
+</tbody></table></div>
+@if(Model.Page > 1){<a asp-action="Index" asp-route-page="@(Model.Page - 1)">@Labels.PreviousPage</a>}
+@if(Model.HasNext){<a asp-action="Index" asp-route-page="@(Model.Page + 1)">@Labels.NextPage</a>}

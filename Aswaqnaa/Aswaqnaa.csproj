@@ -1,0 +1,98 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <UserSecretsId>8dc4b467-d1a3-4745-9204-d44c1e0a777b</UserSecretsId>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Remove="Controllers\ytbgz2uk.1fl~" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="SkiaSharp" Version="3.119.4" />
+    <PackageReference Include="LinqKit.Core" Version="1.1.23" />
+    <PackageReference Include="Microsoft.AspNetCore.Mvc.NewtonsoftJson" Version="10.0.14" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore" Version="10.0.14" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.14" PrivateAssets="all" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="10.0.14" />
+    <PackageReference Include="X.PagedList.Mvc.Core" Version="10.6.0" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\AswaqnaBLL\AswaqnaBLL.csproj" />
+    <ProjectReference Include="..\AswaqnaDAL\AswaqnaDAL.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Areas\Admin\Views\Category\Create.cshtml" />
+    <None Include="Areas\Admin\Views\Category\Delete.cshtml" />
+    <None Include="Areas\Admin\Views\Category\Details.cshtml" />
+    <None Include="Areas\Admin\Views\Category\Edit.cshtml" />
+    <None Include="Areas\Admin\Views\ClientProductData\Create.cshtml" />
+    <None Include="Areas\Admin\Views\ClientProductData\Delete.cshtml" />
+    <None Include="Areas\Admin\Views\ClientProductData\Details.cshtml" />
+    <None Include="Areas\Admin\Views\ClientProductData\Index.cshtml" />
+    <None Include="Areas\Admin\Views\Field\Create.cshtml" />
+    <None Include="Areas\Admin\Views\Field\Delete.cshtml" />
+    <None Include="Areas\Admin\Views\Field\Details.cshtml" />
+    <None Include="Areas\Admin\Views\Field\Edit.cshtml" />
+    <None Include="Areas\Admin\Views\Field\Index.cshtml" />
+    <None Include="Areas\Admin\Views\Home\Index.cshtml" />
+    <None Include="Areas\Admin\Views\Home\Privacy.cshtml" />
+    <None Include="Areas\Admin\Views\Industry\Create.cshtml" />
+    <None Include="Areas\Admin\Views\Industry\Delete.cshtml" />
+    <None Include="Areas\Admin\Views\Industry\Details.cshtml" />
+    <None Include="Areas\Admin\Views\Industry\Edit.cshtml" />
+    <None Include="Areas\Admin\Views\Industry\Index.cshtml" />
+    <None Include="Areas\Admin\Views\ProductField\Create.cshtml" />
+    <None Include="Areas\Admin\Views\ProductField\Delete.cshtml" />
+    <None Include="Areas\Admin\Views\ProductField\Details.cshtml" />
+    <None Include="Areas\Admin\Views\ProductField\Edit.cshtml" />
+    <None Include="Areas\Admin\Views\ProductField\Index.cshtml" />
+    <None Include="Areas\Admin\Views\ProductOrService\Create.cshtml" />
+    <None Include="Areas\Admin\Views\ProductOrService\Delete.cshtml" />
+    <None Include="Areas\Admin\Views\ProductOrService\Details.cshtml" />
+    <None Include="Areas\Admin\Views\ProductOrService\Edit.cshtml" />
+    <None Include="Areas\Admin\Views\ProductOrService\Index.cshtml" />
+    <None Include="Areas\Admin\Views\Shared\_AdminLayout.cshtml" />
+    <None Include="Areas\Admin\Views\Login\CreatNewClient.cshtml" />
+    <None Include="wwwroot\assets\fonts\fontawesome-webfont.svg" />
+    <None Include="wwwroot\assets\fonts\fontawesome-webfont.woff2" />
+    <None Include="wwwroot\assets\fonts\Pe-icon-7-stroke.svg" />
+    <None Include="wwwroot\assets\js\bootstrap.min.js" />
+    <None Include="wwwroot\assets\js\main.js" />
+    <None Include="wwwroot\assets\js\map-place.js" />
+    <None Include="wwwroot\assets\js\plugins.js" />
+    <None Include="wwwroot\assets\js\popper.min.js" />
+    <None Include="wwwroot\assets\js\vendor\jquery-1.12.4.min.js" />
+    <None Include="wwwroot\assets\js\vendor\jquery-3.4.1.min.js" />
+    <None Include="wwwroot\assets\js\vendor\modernizr-2.8.3.min.js" />
+    <None Include="wwwroot\assets\js\vendor\modernizr-3.7.1.min.js" />
+    <None Include="wwwroot\assets\php\mail.php" />
+    <None Include="wwwroot\assets\scss\helper.scss" />
+    <None Include="wwwroot\assets\scss\style.scss" />
+    <None Include="wwwroot\assets\scss\_about.scss" />
+    <None Include="wwwroot\assets\scss\_agency.scss" />
+    <None Include="wwwroot\assets\scss\_agents.scss" />
+    <None Include="wwwroot\assets\scss\_brand.scss" />
+    <None Include="wwwroot\assets\scss\_comment.scss" />
+    <None Include="wwwroot\assets\scss\_common.scss" />
+    <None Include="wwwroot\assets\scss\_contact.scss" />
+    <None Include="wwwroot\assets\scss\_cta.scss" />
+    <None Include="wwwroot\assets\scss\_download.scss" />
+    <None Include="wwwroot\assets\scss\_feature.scss" />
+    <None Include="wwwroot\assets\scss\_footer.scss" />
+    <None Include="wwwroot\assets\scss\_funfact.scss" />
+    <None Include="wwwroot\assets\scss\_gallery.scss" />
+    <None Include="wwwroot\assets\scss\_header.scss" />
+    <None Include="wwwroot\assets\scss\_hero.scss" />
+    <None Include="wwwroot\assets\scss\_login-register.scss" />
+    <None Include="wwwroot\assets\scss\_news.scss" />
+    <None Include="wwwroot\assets\scss\_property.scss" />
+    <None Include="wwwroot\assets\scss\_review.scss" />
+    <None Include="wwwroot\assets\scss\_search.scss" />
+    <None Include="wwwroot\assets\scss\_service.scss" />
+    <None Include="wwwroot\assets\scss\_sidebar.scss" />
+    <None Include="wwwroot\assets\scss\_variabls.scss" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Remove="App_Data\**" />
+    <None Remove="App_Data\**" />
+  </ItemGroup>
+</Project>

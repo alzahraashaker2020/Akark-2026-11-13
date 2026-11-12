@@ -1,0 +1,14 @@
+@using AswaqnaDAL.Resources
+@model IEnumerable<AswaqnaDAL.Models.ClientTypeDocument>
+@{ ViewData["Title"] = Labels.DocumentRequirements; var ar = System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "ar"; }
+<h1>@Labels.DocumentRequirements</h1><p>@Labels.RequirementsPolicy</p>
+@if (TempData["RequirementMessage"] != null) { <div class="alert alert-success" role="status">@TempData["RequirementMessage"]</div> }
+<p><a asp-action="Create" class="btn btn-info">@Labels.Create</a></p>
+<div class="table-responsive"><table class="table table-bordered"><thead><tr><th>@Labels.ClientTypeName</th><th>@Labels.DocumentTypeName</th><th>@Labels.IsRequired</th><th>@Labels.State</th><th>@Labels.Actions</th></tr></thead><tbody>
+@foreach (var item in Model) {
+<tr><td>@(ar ? item.ClientType.Name : item.ClientType.NameEn)</td><td>@(ar ? item.DocumentType.Name : item.DocumentType.NameEn)</td><td>@(item.IsRequired ? Labels.Yes : Labels.No)</td><td>@(item.State ? Labels.Active : Labels.Inactive)</td>
+<td><a asp-action="Edit" asp-route-id="@item.Id">@Labels.Edit</a> | <a asp-action="Details" asp-route-id="@item.Id">@Labels.Details</a>
+@if(item.State) { <span> | </span><a asp-action="Delete" asp-route-id="@item.Id">@Labels.Deactivate</a> }</td></tr>
+}
+@if (!Model.Any()) { <tr><td colspan="5">@Labels.NoRequirements</td></tr> }
+</tbody></table></div>

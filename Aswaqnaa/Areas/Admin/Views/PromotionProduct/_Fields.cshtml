@@ -1,0 +1,8 @@
+@using AswaqnaDAL.Resources
+@model AswaqnaDAL.Models.PromotionProduct
+<div asp-validation-summary="All" class="bf-validation" role="alert"></div><section class="bf-panel"><div class="bf-fields">
+<div class="bf-field"><label asp-for="Name"></label><input asp-for="Name" class="form-control" /><span asp-validation-for="Name" class="text-danger"></span></div>
+<div class="bf-field"><label asp-for="NameEn"></label><input asp-for="NameEn" class="form-control" dir="ltr" /><span asp-validation-for="NameEn" class="text-danger"></span></div>
+<div class="bf-field"><label asp-for="CreditCost"></label><input asp-for="CreditCost" class="form-control" /><span asp-validation-for="CreditCost" class="text-danger"></span></div>
+<div class="bf-field"><label asp-for="DurationDays"></label><input asp-for="DurationDays" class="form-control" /><span asp-validation-for="DurationDays" class="text-danger"></span></div>
+<div class="bf-check"><input asp-for="State" /><label asp-for="State"></label></div></div></section>

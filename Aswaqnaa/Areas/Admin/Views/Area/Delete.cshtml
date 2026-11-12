@@ -1,0 +1,38 @@
+﻿@model AswaqnaDAL.ViewModels.AreaViewModel
+
+@{
+    ViewData["Title"] = "المناطق";
+}
+
+<h4 class="text-warning">  تاكيد الحذف؟</h4>
+<div class="card " style="width:600px">
+    <div class="card-header"> المنطقة</div>
+    <div class="card-body">
+
+        <div class="form-row">
+            <label asp-for="Id" class="control-label col-sm-2"> الرقم التعريفى</label>
+            <input asp-for="Id" class="form-control col-sm-8" readonly />
+
+        </div>
+        <div class="form-row">
+            <label asp-for="Name" class="control-label col-sm-2"></label>
+            <input asp-for="Name" class="form-control col-sm-8" readonly />
+
+        </div>
+        <div class="form-row">
+            <label asp-for="Cityname" class="control-label col-sm-2"></label>
+            <input asp-for="Cityname" class="form-control col-sm-8" readonly />
+
+        </div>
+
+    </div>
+
+
+
+</div>
+
+<form asp-action="Delete">
+    <input type="hidden" asp-for="Id" />
+    <input type="submit" value="حذف" class="btn btn-outline-danger" /> |
+    <a asp-action="Index" class="btn btn-outline-secondary  ">العوده للقائمة</a>
+</form>

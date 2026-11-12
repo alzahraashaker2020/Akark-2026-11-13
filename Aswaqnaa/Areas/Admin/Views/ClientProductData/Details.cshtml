@@ -1,0 +1,143 @@
+﻿@model AswaqnaDAL.Models.ProductsOrServices
+
+@{
+    ViewData["Title"] = "التفاصيل";
+
+}
+
+<h1>تفاصيل</h1>
+
+<div>
+    <h4>المنتج</h4>
+    <hr />
+    <dl class="row">
+        <div class="col-md-2 p-md-2">
+            <dt>
+                @Html.DisplayNameFor(model => model.Id)
+            </dt>
+        </div>
+        <div class="col-md-4 p-md-2">
+            <dd>
+                @Html.DisplayFor(model => model.Id)
+            </dd>
+        </div>
+        <div class="col-md-2 p-md-2 ">
+            <dt>
+                @Html.DisplayNameFor(model => model.Name)
+            </dt>
+        </div>
+        <div class="col-md-4 p-md-2">
+            <dd>
+                @Html.DisplayFor(model => model.Name)
+            </dd>
+        </div>
+        @*<div class="col-md-2 p-md-2 ">
+            <dt>
+                @Html.DisplayNameFor(model => model.Code)
+            </dt>
+        </div>
+        <div class="col-md-4 p-md-2">
+            <dd>
+                @Html.DisplayFor(model => model.Code)
+            </dd>
+        </div>*@
+        <div class="col-md-2 p-md-2">
+            <dt>
+                @Html.DisplayNameFor(model => model.Category.Name)
+            </dt>
+        </div>
+        <div class="col-md-4 p-md-2">
+            <dd>
+                @Html.DisplayFor(model => model.Category.Name)
+            </dd>
+        </div>
+        <div class="col-md-2 p-md-2">
+            <dt>
+                @Html.DisplayNameFor(model => model.Image)
+            </dt>
+        </div>
+        <div class="col-md-4 p-md-2">
+            <dd>
+                <img src="~/images/@Model.Image" asp-append-version="true" width="80px" height="50px">
+            </dd>
+        </div>
+        <div class="col-md-2 p-md-2">
+            <dt>
+                @Html.DisplayNameFor(model => model.State)
+            </dt>
+        </div>
+        <div class="col-md-4 p-md-2">
+            <dd class="text-info">
+                @((bool)Model.State ? "متوفر":"غير متوفر")
+            </dd>
+        </div>
+        <div class="col-md-2 p-md-2">
+            <dt>
+                @Html.DisplayNameFor(model => model.Desc)
+            </dt>
+        </div>
+        <div class="col-md-4 p-md-2">
+            <dd>
+                @Html.DisplayFor(model => model.Desc)
+            </dd>
+        </div>
+    </dl>
+
+</div>
+
+
+@foreach (var item in (List<AswaqnaDAL.Models.ProductData>)ViewBag.ProductDataLst)
+{
+    <div class="row">
+        <div class="col-md-4 p-md-2">
+            <dt>
+                <Label>@item.ProductField.Field.Name</Label>
+            </dt>
+        </div>
+        <div class="col-md-4 p-md-2">
+            <dd>
+                <input type="hidden" name="prodId" id="prodId" value="@item.ProdOrServId" />
+                @*<input type="hidden" name="value" id="value" />
+                <@item.ProductField.Field.ToolView>@item.Value</@item.ProductField.Field.ToolView>*@
+            </dd>
+        </div>
+        <div class="col-md-4 p-md-2">
+            <td>
+                <button onclick="getEditvalue('@item.ProductField.Field.Name',@item.Id)" class="btn btn-link text-info">تعديل</button> |
+                <a class="text-danger" asp-action="DeleteProductData" asp-route-id="@item.Id" onclick="confirm('هل تريد الحذف بالتأكيد ؟؟')">&nbsp; حذف</a>
+                
+            </td>
+        </div>
+    </div>
+   
+}
+
+<div>
+    <a asp-action="Index" class="btn btn-outline-info  ">العودة للقائمة</a>
+
+</div>
+@section Scripts{
+    <script>
+        function getEditvalue(name, productDataId) {
+            var value = prompt(name);
+            if (value != null) {
+                var productId = $('#prodId').val();
+                $('#value').val(value);
+                var url = '@Url.Content("~/")' + "admin/ClientProductData/Edit";
+
+                $.getJSON(url, { id: productDataId, productId: productId, value: value }, function (data) {
+                    console.log(data);
+                    location.reload(true);
+                    alert("تم التعديل بنجاح ");
+
+                });
+                
+            }
+
+
+        }
+    </script>
+}
+
+
+

@@ -1,0 +1,213 @@
+﻿@model IEnumerable<AswaqnaDAL.Models.RequestDetails>
+
+@{ ViewData["Title"] = "الطلبات"; }
+<h2>طلبات التجار </h2>
+@*<div>
+
+    <div class="row">
+        <div class="form-group col-md-4 offset-md-2">
+            <label class="control-label">اسم التاجر</label>
+            <select id="UserName" name="UserName" asp-items="@(new SelectList(@ViewBag.Clients,"Id", "UserName"))" class="form-control">
+                <option value="">--- اختار اسم التاجر ---</option>
+            </select>
+        </div>
+    </div>
+        <p>
+            <input type="submit" id="UnderExcutedRequest" value="تحت التنفيذ" class="btn btn-outline-info " /> |
+            <input type="submit" id="ExcutedRequest" value="تم التنفيذ" class="btn btn-outline-success " /> |
+            <input type="submit" id="CanceledRequest" value="تم الالغاء" class="btn btn-outline-secondary " />
+            <input type="hidden" value="@ViewBag.ClientId" id="client_id" />
+        </p>
+    </div>*@
+<h4 class="alert alert-warning text-center">
+    <a asp-action="ClientRequests" asp-route-active="1">عدد الطلبات الغير مفعل</a>
+    <span>@ViewBag.notactv.Count</span>
+</h4>
+
+<h4 class="alert alert-success text-center">
+    <a asp-action="ClientRequests" asp-route-active="2">عدد الطلبات المفعل</a>
+    <span>@ViewBag.actv.Count</span>
+</h4>
+
+<table class="table table-bordered table-hover">
+    <thead>
+        <tr>
+            <th class="text-primary">
+                التاجر
+            </th>
+            <th class="text-danger">
+                التليفون
+            </th>
+            <th class="text-info">
+                البريد الالكترونى
+            </th>
+            <th class="text-secondary">
+                تاريخ الطلب
+            </th>
+
+            <th>
+                حالة الطلب
+            </th>
+            @if (ViewBag.change !=null)
+            {
+           <th>تفعيل\تعطيل</th>           
+           
+           }
+
+        </tr>
+    </thead>
+
+
+
+    <tbody id="tbodyid">
+        @using (Html.BeginForm("Active_Req", "Request", FormMethod.Post, new { id = "myform" }))
+        {
+                @foreach (var item in ViewBag.Clients)
+                {
+                <tr>
+                    <td class="text-info">
+                        @item.UserName
+
+                    </td>
+                    <td>
+                        @item.Phone
+
+                    </td>
+                    <td class="text-secondary font-weight-bold">
+                        @item.Email
+
+                    </td>
+
+                    @*//done*@
+                    <td>
+                        @item.SubscrDate
+
+                    </td>
+
+                        <td class="text-info">
+                            @((bool)item.State?"مفعل": "غير مفعل")
+
+                        </td>
+                        @if (ViewBag.change != null)
+                        {
+
+
+                                <td>
+
+                                    <input type="checkbox" value="@item.Id" name="activate" />
+                                </td>
+        
+                         }
+
+
+                    </tr>
+                    
+                    }
+        
+        }
+
+    </tbody>
+
+</table>
+
+@if (ViewBag.change != null)
+{
+
+    @if (ViewBag.change == "actv")
+    {
+        <input type="submit" value="تعطيل" form="myform" class="btn btn-outline-secondary" />
+    }
+    else
+    {
+    
+        <input type="submit" value="تفعيل" form="myform" class="btn btn-outline-success" />
+    }
+
+ }
+
+
+     @section Scripts {
+                    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+                    <script>
+
+    $(document).ready(function () {
+            var user_id;
+        var G_url = '@Url.Content("~/")' + "admin/User/";
+
+            function underExcutedRequests() {
+                var url = '@Url.Content("~/")' + "admin/Request/GetUnderExcutedRequestDetails";
+                var ddl_source = $('#UserName');
+                user_id = ddl_source.val();
+                $("#tbodyid").empty();
+                var items = '';
+                $.getJSON(url, { UserId: user_id }, function (data) {
+                    //console.log(data);
+                    $.each(data.underExcutedRequestDetails, function (i, RequestDetails) {
+                        var jsonDate = RequestDetails.request.date;
+                        var date = new Date(jsonDate);
+                        var FinDate = date.getFullYear() + '/' + (date.getMonth() + 1) + '/' + date.getDate();
+                        items += "<tr><td>" + RequestDetails.id + "</td>";
+                        items += "<td>" + FinDate + "</td>";
+                        items += "<td>" + RequestDetails.total + "</td>";
+                        items += "<td>" + RequestDetails.request.user.userName + "</td>";
+                        items += "<td>" + RequestDetails.state + "</td>";
+                        items += "<td><a href='" + G_url + "ClientRequestEdit/" + RequestDetails.id + "' class='text-info'>تعديل</a> | ";
+                        items += "<a href='" + G_url + "ClientRequestDetails/" + RequestDetails.id + "' class='text-success'>تفاصيل</a>   ";
+                        $('#tbodyid').html(items);
+                    });
+                });
+            }
+        $(document).on('change', '#UserName', function () {
+                underExcutedRequests()
+            });
+            $('#UnderExcutedRequest').on('click', function () {
+                underExcutedRequests()
+            });
+        $('#ExcutedRequest').on('click', function () {
+                $("#tbodyid").empty();
+                var url = '@Url.Content("~/")' +"admin/Request/GetExcutedRequests";
+                var items = '';
+                $.getJSON(url, { UserId: user_id }, function (data) {
+                    $.each(data.excutedRequestDetails, function (i, RequestDetails) {
+                       // console.log(Request);
+                        var jsonDate = RequestDetails.request.date;
+                        var date = new Date(jsonDate);
+                        var FinDate = date.getFullYear() + '/' + (date.getMonth() + 1) + '/' + date.getDate();
+                        items += "<tr><td>" + RequestDetails.id + "</td>";
+                        items += "<td>" + FinDate + "</td>";
+                        items += "<td>" + RequestDetails.total + "</td>";
+                        items += "<td>" + RequestDetails.request.user.userName + "</td>";
+                        items += "<td>" + RequestDetails.state + "</td>";
+                        items += "<td><a href='" + G_url + "ClientRequestEdit/" + RequestDetails.id + "' class='text-info'>تعديل</a> | " ;
+                        items += "<a href='" + G_url + "ClientRequestDetails/" + RequestDetails.id + "' class='text-success'>تفاصيل</a>   ";
+                        //items += "<a href='" + G_url + "ClientRequestancel/" + RequestDetails.id + "' class='text-danger'>الغاء</a></td>";
+                        $('#tbodyid').html(items);
+                    });
+                });
+            });
+        $('#CanceledRequest').on('click', function () {
+                $("#tbodyid").empty();
+                var url = '@Url.Content("~/")' +"admin/Request/GetCanceledRequests";
+                var items = '';
+                $.getJSON(url, { UserId: user_id }, function (data) {
+                    $.each(data.canceledRequestDetails, function (i, RequestDetails) {
+                        //console.log(Request);
+                        var jsonDate = RequestDetails.request.date;
+                        var date = new Date(jsonDate);
+                        var FinDate = date.getFullYear() + '/' + (date.getMonth() + 1) + '/' + date.getDate();
+                        items += "<tr><td>" + RequestDetails.id + "</td>";
+                        items += "<td>" + FinDate + "</td>";
+                        items += "<td>" + RequestDetails.total + "</td>";
+                        items += "<td>" + RequestDetails.request.user.userName + "</td>";
+                        items += "<td>" + RequestDetails.state + "</td>";
+                        items += "<td><a href='" + G_url + "ClientRequestEdit/" + RequestDetails.id + "' class='text-info'>تعديل</a> | ";
+                        items += "<a href='" + G_url + "ClientRequestDetails/" + RequestDetails.id +"' class='text-success'>تفاصيل</a>   ";
+                        //items += "<a href='" + G_url + "ClientRequestCancel/" + RequestDetails.id + "' class='text-danger'>الغاء</a></td>";
+                        $('#tbodyid').html(items);
+                    });
+                });
+            });
+        });
+
+                    </script>
+                }

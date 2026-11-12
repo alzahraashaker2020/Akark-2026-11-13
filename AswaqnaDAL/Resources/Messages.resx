@@ -1,0 +1,27 @@
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms</value>
+  </resheader>
+  <data name="SavedSuccessfully" xml:space="preserve">
+    <value>Saved successfully.</value>
+  </data>
+  <data name="SaveFailed" xml:space="preserve">
+    <value>Could not save. Please try again.</value>
+  </data>
+<data name="DeactivatedSuccessfully"><value>Deactivated successfully.</value></data><data name="ClientCreated"><value>Merchant account created successfully.</value></data><data name="DocumentSubmitted"><value>Document submitted for review.</value></data><data name="DocumentReviewed"><value>Review decision saved.</value></data><data name="TeamPasswordChanged"><value>Password changed. Sign in again.</value></data><data name="PackageAssigned"><value>Package assigned successfully.</value></data><data name="CreditAdjusted"><value>Credit movement recorded.</value></data><data name="ListingSaved"><value>Listing saved.</value></data><data name="ListingPaused"><value>Listing paused.</value></data><data name="ListingRenewed"><value>Listing republished.</value></data><data name="PromotionCreated"><value>Promotion started and credits were deducted successfully.</value></data><data name="PromotionStopped"><value>Promotion stopped.</value></data><data name="InterestCreated" xml:space="preserve"><value>Your interest was submitted. Follow up here.</value></data><data name="InterestSent" xml:space="preserve"><value>Your message was sent.</value></data><data name="InterestUpdated" xml:space="preserve"><value>The enquiry status was updated.</value></data><data name="GuestLinked"><value>The enquiry is now linked to your account.</value></data><data name="GuestExisting"><value>You already have an enquiry for this listing. We opened it instead of creating a duplicate account enquiry. The advertiser retains the guest enquiry.</value></data><data name="PortalUserCreated"><value>Your property-seeker account was created. Sign in to continue.</value></data>  <data name="AccountDeleteFailed" xml:space="preserve"><value>This account could not be deleted. It may be linked to other records; you can deactivate it from Edit instead.</value></data>
+  <data name="AccountDeleted" xml:space="preserve"><value>Account deleted successfully.</value></data>
+  <data name="SecurityLegacyUnavailable" xml:space="preserve"><value>This legacy endpoint is unavailable. Use the account workflows on the website.</value></data>
+  <data name="SecurityPasswordChanged" xml:space="preserve"><value>Password changed. Please sign in again.</value></data>
+  <data name="SecurityProfileSaved" xml:space="preserve"><value>Your profile was saved.</value></data>
+<data name="ClientFreeCreated" xml:space="preserve"><value>Your free merchant account is active. Sign in with your mobile number and password to add your property.</value></data>
+<data name="ClientPaidPending" xml:space="preserve"><value>Your merchant account was created. Your paid subscription is awaiting administration approval.</value></data>
+</root>

@@ -1,0 +1,100 @@
+﻿@model IEnumerable<AswaqnaDAL.Models.Requests>
+
+@{
+    ViewData["Title"] = "طلبات المستخدم";
+
+}
+<div>
+    <h1> الطلبات</h1>
+    <p>
+        <input type="submit" onclick="location.reload();" value="تحت التنفيذ" class="btn btn-outline-info " /> |
+        <input type="submit" id="ExcutedRequst" value="المنفذة" class="btn btn-outline-success " /> |
+        <input type="submit" id="CanceledRequest" value="الملغاه" class="btn btn-outline-secondary " />
+        <input type="hidden" value="@ViewBag.UserId" id="user_id" />
+    </p>
+</div>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                رقم الطلب
+            </th>
+            <th>
+                تاريخ الطلب
+            </th>
+            <th>
+                حالة الطلب
+            </th>
+            <th>الادوات</th>
+        </tr>
+    </thead>
+    <tbody id="tbodyid">
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Id)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Date)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.State)
+                </td>
+                <td>
+                    @Html.ActionLink("تفاصيل", "UserRequestDetails", new { item.Id }, new { @class = "text-info" }) |
+                    <a asp-action="UserRequestEdit" asp-route-id="@item.Id" class="btn btn-outline-success  ">استلام الطلب</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+<script>
+
+        $(document).ready(function () {
+            var G_url = '@Url.Content("~/")' +"admin/User/";
+            $('#ExcutedRequst').on('click', function () {
+                $("#tbodyid").empty();
+                var url = G_url +"GetExcutedUserRequests";
+                var userId = $('#user_id').val();
+                var items = '';
+                $.getJSON(url, { UserId: userId }, function (data) {
+                    $.each(data.excutedUserRequests, function (i, Request) {
+                        //console.log(Request);
+                        var jsonDate = Request.date;
+                        var date = new Date(jsonDate);
+                        var FinDate = date.getFullYear() + '/' + (date.getMonth() + 1) + '/' + date.getDate();
+                        items += "<tr><td>" + Request.id + "</td>";
+                        items += "<td>" + FinDate + "</td>";
+                        items += "<td>" + Request.state + "</td>";
+                        items += "<td><a href='" + G_url +"UserRequestDetails/" + Request.id+"' class='text-success'>تفاصيل</a></td>" ;
+                        $('#tbodyid').html(items);
+                    });
+                });
+            });
+            $('#CanceledRequest').on('click', function () {
+                 $("#tbodyid").empty();
+                var url = G_url +"GetCanceledUserRequests";
+                var userId = $('#user_id').val();
+                var items = '';
+                $.getJSON(url, { UserId: userId }, function (data) {
+                    $.each(data.canceledUserRequests, function (i, Request) {
+                        //console.log(Request);
+                        var jsonDate = Request.date;
+                        var date = new Date(jsonDate);
+                        var FinDate = date.getFullYear() + '/' + (date.getMonth() + 1) + '/' + date.getDate();
+                        items += "<tr><td>" + Request.id + "</td>";
+                        items += "<td>" + FinDate + "</td>";
+                        items += "<td>" + Request.state + "</td>";
+                        items += "<td><a href='" + G_url +"UserRequestDetails/" + Request.id +"' class='text-success'>تفاصيل</a></td>";
+
+                        $('#tbodyid').html(items);
+                    });
+                });
+            });
+        });
+
+</script>
+}

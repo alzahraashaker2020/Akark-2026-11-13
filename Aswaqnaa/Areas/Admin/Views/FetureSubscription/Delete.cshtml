@@ -1,0 +1,3 @@
+@using AswaqnaDAL.Resources
+@model AswaqnaDAL.Models.FetureSubscription
+<div class="bf-packages"><div class="bf-panel"><span class="bf-eyebrow">@Labels.PackagePlans</span><h1>@Labels.Deactivate · @Model.Name</h1><p style="margin:16px 0">@Labels.PackageArchiveNotice</p><form asp-action="Delete" asp-route-id="@Model.Id" method="post"><div asp-validation-summary="All" class="bf-validation"></div><div class="bf-actions"><button class="bf-button bf-danger" type="submit">@Labels.Deactivate</button><a class="bf-button bf-secondary" asp-action="Index">@Labels.BackToList</a></div></form></div></div>

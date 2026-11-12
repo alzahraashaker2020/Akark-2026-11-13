@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <UserSecretsId>57359f13-347f-4e02-a014-bf4622417222</UserSecretsId>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="LinqKit.Core" Version="1.1.23" />
+    <PackageReference Include="Microsoft.AspNetCore.OData" Version="9.5.0" />
+    <PackageReference Include="Microsoft.AspNetCore.Mvc.NewtonsoftJson" Version="10.0.14" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore" Version="10.0.14" />
+    <PackageReference Include="Swashbuckle.AspNetCore.SwaggerGen" Version="10.3.1" />
+    <PackageReference Include="Swashbuckle.AspNetCore.SwaggerUI" Version="10.3.1" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Aswaqnaa\Aswaqnaa.csproj" />
+    <ProjectReference Include="..\AswaqnaDAL\AswaqnaDAL.csproj" />
+    <ProjectReference Include="..\BLL\APIServices.csproj" />
+  </ItemGroup>
+  <!-- The referenced MVC project supplies shared code, not this API host's configuration. -->
+  <Target Name="ExcludeReferencedSiteConfiguration" BeforeTargets="_HandleFileConflictsForPublish">
+    <PropertyGroup>
+      <ReferencedSiteRoot>$([System.IO.Path]::GetFullPath('$(MSBuildProjectDirectory)/../Aswaqnaa/'))</ReferencedSiteRoot>
+    </PropertyGroup>
+    <ItemGroup>
+      <ResolvedFileToPublish Remove="@(ResolvedFileToPublish)" Condition="'%(ResolvedFileToPublish.FullPath)' == '$(ReferencedSiteRoot)appsettings.json' Or '%(ResolvedFileToPublish.FullPath)' == '$(ReferencedSiteRoot)appsettings.Development.json'" />
+    </ItemGroup>
+  </Target>
+</Project>

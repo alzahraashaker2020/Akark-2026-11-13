@@ -1,0 +1,82 @@
+@using AswaqnaDAL.Resources
+@using System.Globalization
+@{
+    var pageLanguage = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName;
+    var pageDirection = CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft ? "rtl" : "ltr";
+    var pageAlignment = CultureInfo.CurrentUICulture.TextInfo.IsRightToLeft ? "right" : "left";
+}
+<!doctype html>
+<html lang="@pageLanguage" dir="@pageDirection" class="no-js">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <title>@ViewData["Title"] — @Labels.BrandName</title>
+    <meta name="description" content="@Labels.BrandAboutText">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- Place favicon.ico in the root directory -->
+    <link rel="icon" type="image/png" href="~/images/brand/better-future-icon.webp" asp-append-version="true">
+    <!-- All css files are included here. -->
+    <link rel="stylesheet" href="~/assets/css/bootstrap.min.css">
+
+    <link rel="stylesheet" href="~/assets/css/iconfont.min.css">
+    <link rel="stylesheet" href="~/assets/css/plugins.css">
+    <link rel="stylesheet" href="~/assets/css/helper.css">
+    <link rel="stylesheet" href="~/assets/css/style.css">
+    <!-- Modernizr JS -->
+    <link rel="preconnect" href="https://fonts.gstatic.com">
+    
+    <script defer src="~/assets/js/vendor/modernizr-3.7.1.min.js"></script>
+@if(ViewData["UsePropertyMap"] as bool? == true){
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.3.0/font/bootstrap-icons.css">
+
+
+
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css" integrity="sha512-xodZBNTC5n17Xt2atTPuE1HxjVMSvLVW9ocqUKLsCC5CXdbqCmblAshOMAS6/keqq/sMZMZ19scR4PsZChSR7A==" crossorigin="" />
+    <script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js" integrity="sha512-XQoYMqMTK8LvdxXYG3nZ448hOEQiglfqkJs1NOQV44cWnUrBc8PkAOcXy20w0vlaXaVUearIOBhiXZ5V3ynxwA==" crossorigin=""></script>
+}
+<style>
+    .headerbg {
+        background-color: #3146ad;
+    }
+
+
+</style>
+    <style>body { text-align: @pageAlignment; }</style>
+    <link rel="stylesheet" href="~/css/packages.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/properties.css" asp-append-version="true" />
+    <script defer src="~/js/property-images.js" asp-append-version="true"></script>
+    <script defer src="~/js/promotion-badges.js" asp-append-version="true"></script>
+<link rel="stylesheet" href="~/css/interests.css" asp-append-version="true" />
+<link rel="stylesheet" href="~/css/portals.css" asp-append-version="true" />
+<script defer src="~/js/interests.js" asp-append-version="true"></script>
+<link rel="stylesheet" href="~/css/brand.css" asp-append-version="true" />
+<link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin /><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet" /><link rel="stylesheet" href="~/css/advertiser.css" asp-append-version="true" />
+<link rel="stylesheet" href="~/css/notifications.css" asp-append-version="true" /><script defer src="~/js/notifications.js" asp-append-version="true"></script>
+<link rel="stylesheet" href="~/css/site-contact.css" asp-append-version="true" />
+<link rel="stylesheet" href="~/css/property-pagination.css" asp-append-version="true" />
+</head>
+
+<body class="bf-public-site">
+<partial name="~/Views/Shared/_Language.cshtml" />
+@{ViewData["PortalSurface"]="public";}
+<partial name="~/Views/Shared/_PortalContext.cshtml" />
+<div class="bf-interest-shortcut">@await Component.InvokeAsync("UserRequestSummary")</div>
+<header class="bf-site-header"><div class="container bf-header-inner">
+<a class="bf-brand-link" asp-controller="Home" asp-action="Index"><partial name="_BrandIdentity" /></a>
+<nav class="bf-desktop-nav" aria-label="@Labels.BrandMenu"><a href="/">@Labels.BrandHome</a><a href="/#property-search">@Labels.BrandBrowse</a><a href="/#packages">@Labels.PackagePlans</a><a href="/#about">@Labels.BrandAbout</a><a class="bf-add-property-link" href="@Aswaqnaa.Help.PortalLogin.AddPropertyUrl(User)">@Labels.AddYourProperty</a><a class="bf-brand-button" href="@(User.Identity.IsAuthenticated ? Aswaqnaa.Help.PortalLogin.Landing(User) : "/Login")">@(User.Identity.IsAuthenticated ? Aswaqnaa.Help.PortalLogin.Workspace(Aswaqnaa.Help.PortalLogin.Kind(User)) : Labels.PortalSignIn)</a></nav>
+<details class="bf-mobile-nav"><summary>@Labels.BrandMenu</summary><nav><a href="/">@Labels.BrandHome</a><a href="/#property-search">@Labels.BrandBrowse</a><a href="/#packages">@Labels.PackagePlans</a><a href="/#about">@Labels.BrandAbout</a><a class="bf-add-property-link" href="@Aswaqnaa.Help.PortalLogin.AddPropertyUrl(User)">@Labels.AddYourProperty</a><a href="@(User.Identity.IsAuthenticated ? Aswaqnaa.Help.PortalLogin.Landing(User) : "/Login")">@(User.Identity.IsAuthenticated ? Aswaqnaa.Help.PortalLogin.Workspace(Aswaqnaa.Help.PortalLogin.Kind(User)) : Labels.PortalSignIn)</a></nav></details>
+</div></header>
+<main id="main-content">@RenderBody()</main>
+@await Component.InvokeAsync("SiteContact")
+<footer class="bf-site-footer"><div class="container bf-footer-grid"><div><a class="bf-brand-link" href="/"><partial name="_BrandIdentity" /></a><p>@Labels.BrandAboutText</p></div><div><h2>@Labels.BrandQuickLinks</h2><nav><a href="/#property-search">@Labels.BrandBrowse</a><a href="/#packages">@Labels.PackagePlans</a><a href="/Login/CreatNewUser">@Labels.PortalRegisterUser</a><a class="bf-add-property-link" href="@Aswaqnaa.Help.PortalLogin.AddPropertyUrl(User)">@Labels.AddYourProperty</a><a href="/Login">@Labels.PortalSignIn</a></nav></div></div><div class="container bf-copyright">© @DateTime.Now.Year @Labels.BrandName. @Labels.BrandRights</div></footer>
+    <script src="~/assets/js/vendor/jquery-3.4.1.min.js"></script>
+    <script src="~/assets/js/popper.min.js"></script>
+    <script src="~/assets/js/bootstrap.min.js"></script>
+    <script src="~/assets/js/plugins.js"></script>
+
+    <script src="~/assets/js/main.js"></script>
+    @RenderSection("Scripts", required: false)
+</body>
+
+</html>

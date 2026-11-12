@@ -1,0 +1,16 @@
+@model AswaqnaDAL.Models.DocumentType
+<div asp-validation-summary="All" class="text-danger" role="alert"></div>
+<div class="form-group">
+    <label asp-for="Name"></label>
+    <input asp-for="Name" class="form-control" lang="ar" dir="rtl" maxlength="100" />
+    <span asp-validation-for="Name" class="text-danger"></span>
+</div>
+<div class="form-group">
+    <label asp-for="NameEn"></label>
+    <input asp-for="NameEn" class="form-control" lang="en" dir="ltr" maxlength="100" />
+    <span asp-validation-for="NameEn" class="text-danger"></span>
+</div>
+<div class="form-group form-check">
+    <input asp-for="State" class="form-check-input" />
+    <label asp-for="State" class="form-check-label"></label>
+</div>

@@ -1,0 +1,89 @@
+﻿
+
+
+.card {
+    border-radius: 10px;
+    background-color: #fff;
+    padding-left: 60px;
+    padding-right: 60px;
+    margin-top: 70px
+}
+
+
+
+
+.head-rate {
+    font-size: 70px;
+    margin-bottom: 0px;
+    cursor: pointer
+}
+
+.subhead-rate {
+    font-size: 20px;
+    font-weight: normal;
+    cursor: pointer
+}
+
+.heading0 {
+    margin-top: -50px
+}
+
+.rating-label {
+    font-weight: bold
+}
+
+.rating-bar {
+    width: 300px;
+    padding: 8px;
+    border-radius: 5px
+}
+
+.bar-container {
+    width: 100%;
+    background-color: #ccc;
+    text-align: center;
+    color: white;
+    border-radius: 20px;
+    cursor: pointer;
+    float: right;
+    margin: 3% auto;
+}
+
+.bar {
+    height: 25px;
+    background-color: #FBC02D;
+    border-radius: 20px;
+    margin: -5px;
+    float:right;
+
+}
+
+
+.star-active {
+    color: #FBC02D;
+    margin-top: 50px;
+    margin-bottom: 10px
+}
+
+    .star-active:hover {
+        color: #F9A825;
+        cursor: pointer
+    }
+
+.review-heading {
+    font-size: 24px
+}
+
+.review-desc {
+    font-size: 15px
+}
+
+.author {
+    font-size: 20px;
+    margin-bottom: 0
+}
+
+.review-date {
+    color: grey;
+    margin-bottom: 50px
+}
