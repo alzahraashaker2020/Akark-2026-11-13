@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.ComponentModel.DataAnnotations;
 using System.Data;
 using System.Linq;
@@ -39,7 +39,7 @@ namespace AswaqnaBLL.Repository
                 result.ListingDurationDays=current.ListingDurationDays;
                 result.MaxImages=current.MaxImages;result.TeamMembersLimit=current.TeamMembersLimit;return result;
             }
-            var free=FreePlan();
+            var free=db.Clients.Any(c=>c.Id==clientId && c.ClientType.AllowFreePlan)?FreePlan():null;
             result.IsFallback=true;result.ListingDurationDays=free?.ListingDurationDays??30;result.MaxImages=free?.MaxImages??8;result.TeamMembersLimit=free?.TeamMembersLimit??1;
             result.InGrace=current!=null && !current.IsFreePlan && current.EndDate.HasValue && current.EndDate<=at && at<current.EndDate.Value.AddDays(7);
             result.ActiveListingLimit=result.InGrace?current.ActiveListingLimit:free?.ActiveListingLimit??0;
@@ -58,6 +58,7 @@ namespace AswaqnaBLL.Repository
             var plan=db.FetureSubscriptions.AsNoTracking().FirstOrDefault(p=>p.Id==planId && p.IsConfigured && p.State);
             if(plan==null || (months!=1 && months!=3 && months!=12))throw new ValidationException(ValidationMessages.PackageInvalid);
             if(!plan.IsDefaultFree && FreePlan()==null)throw new ValidationException(ValidationMessages.PackageFreeRequired);
+            if(plan.IsDefaultFree && !db.Clients.Any(c=>c.Id==clientId && c.ClientTypeId!=null && c.ClientType.AllowFreePlan))throw new ValidationException(Labels.FreePlanNotAllowed);
             var snapshot=AssignCore(clientId,plan,months,actorId,key,at);
             transaction?.Commit();return snapshot;
         }
@@ -82,7 +83,7 @@ namespace AswaqnaBLL.Repository
         }
         private void ReconcileFallback(int clientId,DateTime at)
         {
-            var current=Current(clientId);var free=FreePlan();
+            var current=Current(clientId);var free=db.Clients.Any(c=>c.Id==clientId && c.ClientType.AllowFreePlan)?FreePlan():null;
             if(current==null || current.IsFreePlan || !current.EndDate.HasValue || current.EndDate.Value.AddDays(7)>at || free==null)return;
             AssignCore(clientId,free,1,null,"fallback:"+current.ID,at);
         }

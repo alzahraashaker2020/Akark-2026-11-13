@@ -1,8 +1,8 @@
-@model AswaqnaDAL.ViewModels.HomeViewModel
+﻿@model AswaqnaDAL.ViewModels.HomeViewModel
 @using AswaqnaDAL.Resources
 @using AswaqnaDAL.ViewModels
 @{ViewData["Title"]=Labels.BrandHome; Layout="~/Views/Shared/_Layout.cshtml"; var featured=(IEnumerable<OrderViewModel>)ViewBag.FeaturedOrder;}
-<section class="bf-home-hero"><div class="container bf-hero-grid"><div><span class="bf-eyebrow">@Labels.BrandName · @Labels.BrandTagline</span><h1>@Labels.BrandHeroTitle</h1><p class="bf-hero-slogan">@Labels.BrandHeroSlogan</p><p>@Labels.BrandHeroDescription</p><a class="bf-brand-button" href="#property-search">@Labels.BrandBrowse <span aria-hidden="true">⌕</span></a><a class="bf-brand-button bf-hero-property" href="@Aswaqnaa.Help.PortalLogin.AddPropertyUrl(User)">@Labels.AddYourProperty</a></div><div class="bf-hero-logo"><img src="~/images/brand/better-future-hero.webp" asp-append-version="true" alt="@Labels.BrandName — @Labels.BrandTagline" width="1536" height="1024" /></div></div></section>
+<section class="bf-home-hero"><div class="container bf-hero-grid"><div><h1>@Labels.BrandHeroTitle</h1><p class="bf-hero-slogan">@Labels.BrandHeroSlogan</p><p>@Labels.BrandHeroDescription</p><a class="bf-brand-button" href="#property-search">@Labels.BrandBrowse <span aria-hidden="true">⌕</span></a><a class="bf-brand-button bf-hero-property" href="@Aswaqnaa.Help.PortalLogin.AddPropertyUrl(User)">@Labels.AddYourProperty</a></div><div class="bf-hero-logo"><img src="~/images/brand/better-future-english.png" asp-append-version="true" alt="Better Future" width="2160" height="720" /></div></div></section>
 <section class="container bf-search-section" id="property-search"><div class="bf-search-panel"><h2>@Labels.BrandSearchTitle</h2>
 @if(ViewBag.searchTips != null){<p class="alert alert-warning" role="alert">@Labels.BrandSearchTip</p>}
 <form asp-controller="Home" asp-action="Details" method="get" class="bf-home-search" data-property-search data-all="@Labels.BrandAll" data-error="@Labels.BrandLoadError" data-city-url="@Url.Action("GetCity","Login")" data-area-url="@Url.Action("GetArea","Login")" data-product-url="@Url.Action("GetProudct","Login")">

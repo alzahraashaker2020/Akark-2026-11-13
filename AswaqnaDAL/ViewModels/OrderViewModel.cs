@@ -14,6 +14,9 @@ namespace AswaqnaDAL.ViewModels
         public int Id { get; set; }
         public int? ClientId { get; set; }
         public bool IsFeatured { get; set; }
+        public string MerchantTypeName { get; set; }
+        public string MerchantTypeNameEn { get; set; }
+        public long ListingViews {get;set;}
         public string AdvertiserPhone { get; set; }
         public int? SavedOrderId { get; set; }
         public int PhotoCount { get; set; }

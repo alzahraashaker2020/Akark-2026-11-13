@@ -1,4 +1,4 @@
-<root>
+﻿<root>
   <resheader name="resmimetype">
     <value>text/microsoft-resx</value>
   </resheader>
@@ -282,4 +282,9 @@
 <data name="ContactWhatsAppAction" xml:space="preserve"><value>Chat with us on WhatsApp</value></data>
 <data name="ContactSocial" xml:space="preserve"><value>Follow us on social media</value></data>
 <data name="PropertyPagination" xml:space="preserve"><value>Property result pages</value></data>
+<data name="AllowFreePlan" xml:space="preserve"><value>Allow free plan registration</value></data>
+<data name="FreePlanNotAllowed" xml:space="preserve"><value>This merchant type is not eligible for the free plan. Choose an available paid plan.</value></data>
+<data name="ListingViews" xml:space="preserve"><value>Listing views</value></data>
+<data name="ListingViewsToday" xml:space="preserve"><value>Views today</value></data>
+<data name="ListingViewsHelp" xml:space="preserve"><value>One counted visit per browser, listing and UTC day. Owner and administration previews are excluded. Counts start when this update is installed.</value></data>
 </root>

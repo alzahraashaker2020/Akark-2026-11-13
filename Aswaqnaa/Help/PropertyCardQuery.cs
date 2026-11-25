@@ -34,6 +34,9 @@ namespace Aswaqnaa.Help
         {
             var cards=source.ToList();if(cards.Count==0)return;
             var ids=cards.Select(c=>c.Id).Distinct().ToList();
+            var clientIds=cards.Where(c=>c.ClientId.HasValue).Select(c=>c.ClientId.Value).Distinct().ToList();
+            var types=db.Clients.AsNoTracking().Where(c=>clientIds.Contains(c.Id)).Select(c=>new{c.Id,Name=c.ClientType.Name,NameEn=c.ClientType.NameEn}).ToDictionary(c=>c.Id);
+            foreach(var card in cards)if(card.ClientId.HasValue && types.TryGetValue(card.ClientId.Value,out var type)){card.MerchantTypeName=type.Name;card.MerchantTypeNameEn=type.NameEn;}
             var facts=db.FaildsOrders.AsNoTracking().Where(f=>ids.Contains(f.OrderId))
                 .Select(f=>new{f.OrderId,f.QtyFailds,Name=f.ProductFields.Field.Name}).ToList()
                 .GroupBy(f=>f.OrderId).ToDictionary(g=>g.Key,g=>g.Select(f=>new FaildsOrder{QtyFailds=f.QtyFailds,ProductFields=new ProductFields{Field=new Fields{Name=f.Name}}}).ToList());

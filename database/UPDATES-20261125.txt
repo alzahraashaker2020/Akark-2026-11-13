@@ -1,0 +1,1 @@
+For an existing database apply 03-ClientTypeFreePlan.sql then 04-ListingViews.sql before deploying the updated application. For a new database apply baseline 01, reference seed 02, then 03 and 04. No customer data is included.

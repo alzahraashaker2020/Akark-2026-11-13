@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
@@ -130,6 +130,7 @@ namespace Aswaqnaa.Controllers
             var at=DateTime.UtcNow;var repo=new ClientSubscriptionRepository(db);
             var order=repo.VisibleOrders(at).AsNoTracking().Where(o=>o.Id==id).Select(PropertyCardQuery.Select(at)).FirstOrDefault();
             if(order==null)return NotFound();
+            ListingViewCounter.Record(db,HttpContext,id,order.User_Id,order.ClientId);
             var limit=order.ClientId.HasValue?repo.Effective(order.ClientId.Value,at).MaxImages:8;
             ViewBag.ImageOrder=db.ImageOrder.AsNoTracking().Where(i=>i.ImageOrderId==id).OrderBy(i=>i.Id).Take(limit).ToList();
             ViewBag.Failds=db.FaildsOrders.AsNoTracking().Include(f=>f.ProductFields).ThenInclude(f=>f.Field).Where(f=>f.OrderId==id).Select(f=>new Helper().selectFaildsOrderViewModel(f)).ToList();

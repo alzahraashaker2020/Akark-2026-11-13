@@ -46,7 +46,7 @@
         <div class="bf-card-contact"><a href="tel:+@Model.AdvertiserPhone"><i class="fa fa-phone" aria-hidden="true"></i> @Labels.PropertyCall</a><a href="@("https://wa.me/"+Model.AdvertiserPhone+"?text="+Uri.EscapeDataString(message))" target="_blank" rel="noopener noreferrer"><i class="fa fa-whatsapp" aria-hidden="true"></i> @Labels.PropertyWhatsApp</a></div>
     }
     <footer class="bf-property-footer">
-        <div class="bf-property-advertiser"><i class="fa fa-user-o" aria-hidden="true"></i><div><small>@Labels.PropertyAdvertiser</small><span>@Model.User_Name</span></div></div>
+        <div class="bf-property-advertiser"><i class="fa fa-user-o" aria-hidden="true"></i><div><small>@Labels.PropertyAdvertiser</small><span>@Model.User_Name @if(!string.IsNullOrWhiteSpace(Model.MerchantTypeName)){<small class="bf-merchant-type">· @(CultureInfo.CurrentUICulture.TwoLetterISOLanguageName=="ar"?Model.MerchantTypeName:Model.MerchantTypeNameEn)</small>}</span></div></div>
         <a class="bf-property-details" asp-controller="Home" asp-action="SingleDetails" asp-route-id="@Model.Id">@Labels.PropertyViewDetails <span aria-hidden="true">‹</span></a>
     </footer>
 </article>

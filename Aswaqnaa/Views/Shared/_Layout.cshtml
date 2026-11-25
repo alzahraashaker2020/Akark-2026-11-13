@@ -1,4 +1,4 @@
-@using AswaqnaDAL.Resources
+﻿@using AswaqnaDAL.Resources
 @using System.Globalization
 @{
     var pageLanguage = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName;
@@ -55,16 +55,32 @@
 <link rel="stylesheet" href="~/css/notifications.css" asp-append-version="true" /><script defer src="~/js/notifications.js" asp-append-version="true"></script>
 <link rel="stylesheet" href="~/css/site-contact.css" asp-append-version="true" />
 <link rel="stylesheet" href="~/css/property-pagination.css" asp-append-version="true" />
+    <!-- Meta Pixel Code -->
+    <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '1136690425887945');
+    fbq('track', 'PageView');
+    </script>
+    <!-- End Meta Pixel Code -->
 </head>
 
 <body class="bf-public-site">
-<partial name="~/Views/Shared/_Language.cshtml" />
+    <noscript><img height="1" width="1" style="display:none" alt=""
+        src="https://www.facebook.com/tr?id=1136690425887945&amp;ev=PageView&amp;noscript=1" /></noscript>
+
 @{ViewData["PortalSurface"]="public";}
-<partial name="~/Views/Shared/_PortalContext.cshtml" />
+
 <div class="bf-interest-shortcut">@await Component.InvokeAsync("UserRequestSummary")</div>
 <header class="bf-site-header"><div class="container bf-header-inner">
 <a class="bf-brand-link" asp-controller="Home" asp-action="Index"><partial name="_BrandIdentity" /></a>
-<nav class="bf-desktop-nav" aria-label="@Labels.BrandMenu"><a href="/">@Labels.BrandHome</a><a href="/#property-search">@Labels.BrandBrowse</a><a href="/#packages">@Labels.PackagePlans</a><a href="/#about">@Labels.BrandAbout</a><a class="bf-add-property-link" href="@Aswaqnaa.Help.PortalLogin.AddPropertyUrl(User)">@Labels.AddYourProperty</a><a class="bf-brand-button" href="@(User.Identity.IsAuthenticated ? Aswaqnaa.Help.PortalLogin.Landing(User) : "/Login")">@(User.Identity.IsAuthenticated ? Aswaqnaa.Help.PortalLogin.Workspace(Aswaqnaa.Help.PortalLogin.Kind(User)) : Labels.PortalSignIn)</a></nav>
+<partial name="~/Views/Shared/_Language.cshtml" /><nav class="bf-desktop-nav" aria-label="@Labels.BrandMenu"><a href="/">@Labels.BrandHome</a><a href="/#property-search">@Labels.BrandBrowse</a><a href="/#packages">@Labels.PackagePlans</a><a href="/#about">@Labels.BrandAbout</a><a class="bf-add-property-link" href="@Aswaqnaa.Help.PortalLogin.AddPropertyUrl(User)">@Labels.AddYourProperty</a><a class="bf-brand-button" href="@(User.Identity.IsAuthenticated ? Aswaqnaa.Help.PortalLogin.Landing(User) : "/Login")">@(User.Identity.IsAuthenticated ? Aswaqnaa.Help.PortalLogin.Workspace(Aswaqnaa.Help.PortalLogin.Kind(User)) : Labels.PortalSignIn)</a></nav>
 <details class="bf-mobile-nav"><summary>@Labels.BrandMenu</summary><nav><a href="/">@Labels.BrandHome</a><a href="/#property-search">@Labels.BrandBrowse</a><a href="/#packages">@Labels.PackagePlans</a><a href="/#about">@Labels.BrandAbout</a><a class="bf-add-property-link" href="@Aswaqnaa.Help.PortalLogin.AddPropertyUrl(User)">@Labels.AddYourProperty</a><a href="@(User.Identity.IsAuthenticated ? Aswaqnaa.Help.PortalLogin.Landing(User) : "/Login")">@(User.Identity.IsAuthenticated ? Aswaqnaa.Help.PortalLogin.Workspace(Aswaqnaa.Help.PortalLogin.Kind(User)) : Labels.PortalSignIn)</a></nav></details>
 </div></header>
 <main id="main-content">@RenderBody()</main>

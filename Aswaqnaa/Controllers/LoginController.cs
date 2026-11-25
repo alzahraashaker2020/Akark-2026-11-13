@@ -1,4 +1,4 @@
-using AswaqnaBLL.Repository;
+﻿using AswaqnaBLL.Repository;
 using System.Globalization;
 using AswaqnaDAL.Resources;
 using Microsoft.AspNetCore.Mvc.Rendering;
@@ -101,6 +101,8 @@ namespace Aswaqnaa.Controllers
                 ModelState.AddModelError(nameof(ClientModel.ClientTypeId), ValidationMessages.InvalidClientType);
             if (!db.FetureSubscriptions.Any(p => p.Id == ClientModel.Id_FetureSubscription && p.State && p.IsConfigured))
                 ModelState.AddModelError(nameof(ClientModel.Id_FetureSubscription), ValidationMessages.PackageSelectionInvalid);
+            if (db.FetureSubscriptions.Any(p=>p.Id==ClientModel.Id_FetureSubscription && p.IsDefaultFree) && !db.ClientTypes.Any(t=>t.Id==ClientModel.ClientTypeId && t.State && t.AllowFreePlan))
+                ModelState.AddModelError(nameof(ClientModel.Id_FetureSubscription), Labels.FreePlanNotAllowed);
             if (!ModelState.IsValid) return View(ClientModel);
             if (ModelState.IsValid)
             {
@@ -333,6 +335,7 @@ namespace Aswaqnaa.Controllers
         private void PrepareClientForm(int? clientTypeId=null,List<ClientDocumentUploadViewModel> drafts=null)
         {
             ViewBag.RegistrationDocuments=RegistrationDocumentModels(clientTypeId,drafts);
+            ViewBag.FreePlanTypes=db.ClientTypes.Where(t=>t.State && t.AllowFreePlan).Select(t=>t.Id).ToList();
             ViewBag.PackagePlans=db.FetureSubscriptions.Where(p=>p.IsConfigured && p.State).ToList();
 
             ViewBag.Industries = industries.List();

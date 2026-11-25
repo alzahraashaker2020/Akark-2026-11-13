@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata;
@@ -16,6 +16,7 @@ namespace AswaqnaDAL.Models
         {
         }
 
+        public virtual DbSet<ListingView> ListingViews {get;set;}
         public virtual DbSet<SiteContactSettings> SiteContactSettings { get; set; }
         public virtual DbSet<Categories> Categories { get; set; }
         public virtual DbSet<Clients> Clients { get; set; }
@@ -73,7 +74,9 @@ namespace AswaqnaDAL.Models
 
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
-        {      
+        {
+            modelBuilder.Entity<ListingView>(b=>{b.Property(v=>v.VisitorKey).HasMaxLength(64).IsRequired();b.Property(v=>v.Day).HasColumnType("date");b.HasIndex(v=>new{v.OrderId,v.Day,v.VisitorKey}).IsUnique();b.HasIndex(v=>v.Day);});
+      
             modelBuilder.Entity<PromotionProduct>(entity =>
             {
                 entity.ToTable("PromotionProducts");

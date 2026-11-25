@@ -1,4 +1,4 @@
-using AswaqnaDAL.Resources;
+﻿using AswaqnaDAL.Resources;
 using System.ComponentModel.DataAnnotations;
 using Microsoft.Extensions.Logging;
 using Aswaqnaa.Extensions.Alerts;
@@ -108,6 +108,9 @@ namespace Aswaqnaa.Areas.Admin.Controllers
                 var image=Path.GetFileName(item.UrlImag);
                 item.UrlImag=!string.IsNullOrEmpty(image) && System.IO.File.Exists(Path.Combine(hostingEnvironment.WebRootPath,"images",image))?image:"property-placeholder.svg";
             }
+            var viewIds=model.Items.Select(o=>o.Id).ToList();
+            var viewCounts=Db.ListingViews.Where(v=>viewIds.Contains(v.OrderId)).GroupBy(v=>v.OrderId).Select(g=>new{Id=g.Key,Count=g.LongCount()}).ToDictionary(v=>v.Id,v=>v.Count);
+            foreach(var row in model.Items)row.ListingViews=viewCounts.GetValueOrDefault(row.Id);
             var ids=model.Items.Select(o=>o.Id).ToList();model.VisibleIds=visible.Where(id=>ids.Contains(id)).ToHashSet();
             model.Owners=Db.AppUsers.AsNoTracking().Where(u=>Db.Orders.Any(o=>o.User_Id==u.Id)).OrderBy(u=>u.UserName)
                 .Select(u=>new AdminOrderOptionViewModel{Id=u.Id,Name=u.RealName==null || u.RealName==""?u.UserName:u.RealName+" ("+u.UserName+")"}).ToList();
@@ -128,8 +131,13 @@ namespace Aswaqnaa.Areas.Admin.Controllers
             var query=Db.Orders.AsNoTracking().Where(o=>actor!=null?(o.ClientId==actor.Client.Id || (o.ClientId==null && o.User_Id==owner)):o.User_Id==owner);
             var total=query.Count();var pages=Math.Max(1,(total+19)/20);page=Math.Clamp(page,1,pages);
             var ids=query.Select(o=>o.Id);var visible=subscriptions.VisibleOrders(at).Where(o=>ids.Contains(o.Id)).Select(o=>o.Id);
+            ViewBag.ListingViews=Db.ListingViews.Where(v=>ids.Contains(v.OrderId)).LongCount();
+            ViewBag.ListingViewsToday=Db.ListingViews.Where(v=>ids.Contains(v.OrderId)&&v.Day==at.Date).LongCount();
             ViewBag.TotalListings=total;ViewBag.TotalVisibleListings=visible.Count();ViewBag.Page=page;ViewBag.PageCount=pages;
             var rows=query.OrderByDescending(o=>o.DateIn).ThenByDescending(o=>o.Id).Skip((page-1)*20).Take(20).Select(PropertyCardQuery.Select(at)).ToList();
+            var rowIds=rows.Select(o=>o.Id).ToList();
+            var viewCounts=Db.ListingViews.Where(v=>rowIds.Contains(v.OrderId)).GroupBy(v=>v.OrderId).Select(g=>new{Id=g.Key,Count=g.LongCount()}).ToDictionary(v=>v.Id,v=>v.Count);
+            foreach(var row in rows)row.ListingViews=viewCounts.GetValueOrDefault(row.Id);
             var pageIds=rows.Select(o=>o.Id).ToList();ViewBag.VisibleListingIds=visible.Where(id=>pageIds.Contains(id)).ToHashSet();
             return View(rows);
         }

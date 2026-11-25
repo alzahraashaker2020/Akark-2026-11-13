@@ -1,4 +1,4 @@
-<root>
+﻿<root>
   <resheader name="resmimetype">
     <value>text/microsoft-resx</value>
   </resheader>
@@ -279,4 +279,9 @@
 <data name="ContactWhatsAppAction" xml:space="preserve"><value>راسلنا على واتساب</value></data>
 <data name="ContactSocial" xml:space="preserve"><value>تابعنا على السوشيال ميديا</value></data>
 <data name="PropertyPagination" xml:space="preserve"><value>صفحات نتائج العقارات</value></data>
+<data name="AllowFreePlan" xml:space="preserve"><value>السماح بالتسجيل على الباقة المجانية</value></data>
+<data name="FreePlanNotAllowed" xml:space="preserve"><value>نوع التاجر ده غير متاح له الاشتراك المجاني. اختار باقة مدفوعة من الباقات المتاحة.</value></data>
+<data name="ListingViews" xml:space="preserve"><value>مشاهدات الإعلانات</value></data>
+<data name="ListingViewsToday" xml:space="preserve"><value>مشاهدات اليوم</value></data>
+<data name="ListingViewsHelp" xml:space="preserve"><value>تُحسب زيارة واحدة لكل متصفح وإعلان في اليوم بتوقيت UTC، باستثناء معاينة صاحب الإعلان والإدارة. يبدأ العد من تاريخ تركيب التحديث.</value></data>
 </root>

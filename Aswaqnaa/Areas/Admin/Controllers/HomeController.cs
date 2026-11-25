@@ -48,6 +48,7 @@ namespace Aswaqnaa.Areas.Admin.Controllers
             var merchants=db.Clients.GroupBy(x=>1).Select(g=>new{Total=g.Count(),Today=g.Count(x=>x.SubscrDate>=day && x.SubscrDate<tomorrow)}).FirstOrDefault();
             var users=db.AppUsers.Where(x=>x.RoleId==3).GroupBy(x=>1).Select(g=>new{Total=g.Count(),Today=g.Count(x=>x.SubscrDate>=day && x.SubscrDate<tomorrow)}).FirstOrDefault();
             var listings=db.Orders.GroupBy(x=>1).Select(g=>new{Total=g.Count(),Today=g.Count(x=>x.DateIn>=day && x.DateIn<tomorrow)}).FirstOrDefault();
+            ViewBag.ListingViews=db.ListingViews.LongCount();ViewBag.ListingViewsToday=db.ListingViews.Where(v=>v.Day==DateTime.UtcNow.Date).LongCount();
             ViewBag.TodayRequest=req?.Today??0;ViewBag.TodayClients=merchants?.Today??0;ViewBag.TodayUser=users?.Today??0;ViewBag.TodayOrder=listings?.Today??0;
             return View(new CpanelVModelcs{RequestCount=req?.Total??0,ClientsCount=merchants?.Total??0,UserCount=users?.Total??0,OrderCount=listings?.Total??0});
         }

@@ -1,4 +1,4 @@
-using AswaqnaBLL.IRepository;
+﻿using AswaqnaBLL.IRepository;
 using AswaqnaDAL.Models;
 using AswaqnaDAL.Resources;
 using Microsoft.AspNetCore.Authorization;
@@ -31,7 +31,7 @@ namespace Aswaqnaa.Areas.Admin.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public IActionResult Create([Bind("Name,NameEn,State")] ClientType model)
+        public IActionResult Create([Bind("Name,NameEn,State,AllowFreePlan")] ClientType model)
         {
             Normalize(model);
             if (!ModelState.IsValid) return View(model);
@@ -39,7 +39,7 @@ namespace Aswaqnaa.Areas.Admin.Controllers
             { ModelState.AddModelError(string.Empty, ValidationMessages.DuplicateClientType); return View(model); }
             try
             {
-                clientTypes.Add(new ClientType { Name = model.Name, NameEn = model.NameEn, State = model.State });
+                clientTypes.Add(new ClientType { Name = model.Name, NameEn = model.NameEn, State = model.State, AllowFreePlan = model.AllowFreePlan });
                 TempData["ClientTypeMessage"] = Messages.SavedSuccessfully;
                 return RedirectToAction(nameof(Index));
             }
@@ -55,7 +55,7 @@ namespace Aswaqnaa.Areas.Admin.Controllers
 
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public IActionResult Edit([FromRoute] int id, [Bind("Id,Name,NameEn,State")] ClientType model)
+        public IActionResult Edit([FromRoute] int id, [Bind("Id,Name,NameEn,State,AllowFreePlan")] ClientType model)
         {
             if (id != model.Id) return BadRequest();
             var item = clientTypes.Find(id);
@@ -66,7 +66,7 @@ namespace Aswaqnaa.Areas.Admin.Controllers
             { ModelState.AddModelError(string.Empty, ValidationMessages.DuplicateClientType); return View(model); }
             try
             {
-                item.Name = model.Name; item.NameEn = model.NameEn; item.State = model.State;
+                item.Name = model.Name; item.NameEn = model.NameEn; item.State = model.State; item.AllowFreePlan = model.AllowFreePlan;
                 clientTypes.Update(item);
                 TempData["ClientTypeMessage"] = Messages.SavedSuccessfully;
                 return RedirectToAction(nameof(Index));

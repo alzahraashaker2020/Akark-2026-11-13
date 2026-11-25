@@ -1,10 +1,15 @@
-using System.Globalization;
+﻿using System.Globalization;
 using System.Resources;
 
 namespace AswaqnaDAL.Resources
 {
     public static class Labels
     {
+        public static string ListingViewsHelp => ResourceManager.GetString(nameof(ListingViewsHelp), CultureInfo.CurrentUICulture);
+        public static string ListingViewsToday => ResourceManager.GetString(nameof(ListingViewsToday), CultureInfo.CurrentUICulture);
+        public static string ListingViews => ResourceManager.GetString(nameof(ListingViews), CultureInfo.CurrentUICulture);
+        public static string FreePlanNotAllowed => ResourceManager.GetString(nameof(FreePlanNotAllowed), CultureInfo.CurrentUICulture);
+        public static string AllowFreePlan => ResourceManager.GetString(nameof(AllowFreePlan), CultureInfo.CurrentUICulture);
         public static string PropertyCall => ResourceManager.GetString(nameof(PropertyCall), CultureInfo.CurrentUICulture);
         public static string PropertyWhatsApp => ResourceManager.GetString(nameof(PropertyWhatsApp), CultureInfo.CurrentUICulture);
         public static string PropertyArea => ResourceManager.GetString(nameof(PropertyArea), CultureInfo.CurrentUICulture);

@@ -1,4 +1,4 @@
-﻿@using AswaqnaDAL.Resources
+@using AswaqnaDAL.Resources
 @using Microsoft.AspNetCore.Mvc.Rendering
 @model AswaqnaDAL.ViewModels.AdminOrderIndexViewModel
 @{
@@ -50,7 +50,7 @@
                     var state=!item.State?Labels.AdminOrdersStopped:item.DateOut==null || item.DateOut<today?Labels.AdminOrdersExpired:item.DateIn>today?Labels.AdminOrdersScheduled:live?Labels.AdminOrdersLive:Labels.AdminOrdersHidden;
                     var tone=live?"is-live":!item.State?"is-paused":item.DateOut==null || item.DateOut<today?"is-expired":"is-muted";
                     <tr data-order-id="@item.Id">
-                        <td class="bf-order-property"><div class="bf-order-property-inner"><img src="@Url.Content("~/images/"+System.IO.Path.GetFileName(item.UrlImag))" alt="@Labels.AdminOrdersImage" loading="lazy" /><div><span class="bf-order-id"><bdi>#@item.Id</bdi> · @item.Product_name</span><a class="bf-order-name" asp-action="Details" asp-route-id="@item.Id">@item.Title</a><span class="bf-order-place"><i class="fa fa-map-marker" aria-hidden="true"></i> @item.Gover_name · @item.city_name · @item.Area_name</span>@if(item.IsFeatured && live){<span class="bf-order-featured"><i class="fa fa-star" aria-hidden="true"></i> @Labels.AdminOrdersFeatured</span>}else{<span class="bf-order-ordinary">@Labels.AdminOrdersOrdinary</span>}</div></div></td>
+                        <td class="bf-order-property"><div class="bf-order-property-inner"><img src="@Url.Content("~/images/"+System.IO.Path.GetFileName(item.UrlImag))" alt="@Labels.AdminOrdersImage" loading="lazy" /><div><span class="bf-order-id"><bdi>#@item.Id</bdi> · @item.Product_name</span><a class="bf-order-name" asp-action="Details" asp-route-id="@item.Id">@item.Title</a><small>@Labels.ListingViews: @item.ListingViews.ToString("N0")</small><span class="bf-order-place"><i class="fa fa-map-marker" aria-hidden="true"></i> @item.Gover_name · @item.city_name · @item.Area_name</span>@if(item.IsFeatured && live){<span class="bf-order-featured"><i class="fa fa-star" aria-hidden="true"></i> @Labels.AdminOrdersFeatured</span>}else{<span class="bf-order-ordinary">@Labels.AdminOrdersOrdinary</span>}</div></div></td>
                         <td data-label="@Labels.AdminOrdersOwner"><span class="bf-order-owner">@item.User_Name</span><small><bdi>#@item.User_Id</bdi></small></td>
                         <td data-label="@Labels.AdminOrdersType"><span class="bf-order-offer">@OfferName(item.Type_name)</span></td>
                         <td data-label="@Labels.AdminOrdersPrice"><strong class="bf-order-price"><bdi>@item.Value.ToString("N0")</bdi></strong><small>@Labels.PropertyCurrency</small></td>

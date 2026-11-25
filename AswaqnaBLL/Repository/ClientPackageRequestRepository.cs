@@ -24,6 +24,7 @@ namespace AswaqnaBLL.Repository
             if(db.ClientPackageRequests.Any(r=>r.ClientId==actor.Client.Id && r.Status==0))throw new ValidationException(Labels.PackageUpgradePending);
             var plan=db.FetureSubscriptions.FirstOrDefault(p=>p.Id==model.PlanId && p.State && p.IsConfigured);
             if(plan==null || db.CLientFeatureSubscriptions.Any(s=>s.CLientID==actor.Client.Id && s.IsActive && s.IsManaged && s.FeatureSUbscriptionID==plan.Id))throw new ValidationException(Labels.PackageUpgradeInvalid);
+            if(plan.IsDefaultFree && !db.Clients.Any(c=>c.Id==actor.Client.Id && c.ClientType.AllowFreePlan))throw new ValidationException(Labels.FreePlanNotAllowed);
             var price=Price(plan,model.BillingPeriodMonths);
             if(price!=model.QuotedPrice || plan.TaxRate!=model.QuotedTax || plan.Currency!=model.QuotedCurrency)throw new ValidationException(Labels.PackageUpgradeQuoteChanged);
             var request=new ClientPackageRequest{ClientId=actor.Client.Id,RequestedByUserId=userId,PlanId=plan.Id,PlanName=plan.Name,PlanNameEn=plan.NameEn,Currency=plan.Currency,BillingPeriodMonths=model.BillingPeriodMonths,PriceBeforeTax=price,TaxRate=plan.TaxRate,TotalAmount=Math.Round(price*(1+plan.TaxRate/100),2,MidpointRounding.AwayFromZero),OperationKey=key,CreatedOn=DateTime.UtcNow,Status=0};

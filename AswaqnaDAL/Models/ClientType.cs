@@ -1,4 +1,4 @@
-using System.ComponentModel.DataAnnotations;
+﻿using System.ComponentModel.DataAnnotations;
 using AswaqnaDAL.Resources;
 
 namespace AswaqnaDAL.Models
@@ -24,5 +24,7 @@ namespace AswaqnaDAL.Models
 
         [Display(Name = nameof(Labels.State), ResourceType = typeof(Labels))]
         public bool State { get; set; } = true;
+        [Display(Name = nameof(Labels.AllowFreePlan), ResourceType = typeof(Labels))]
+        public bool AllowFreePlan { get; set; } = true;
     }
 }
