@@ -1,0 +1,13 @@
+@using AswaqnaDAL.Resources
+@model AswaqnaDAL.Models.AdvertisingService
+@{
+    var ar = System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "ar";
+    var icon = Model.Kind switch { "feature" => "star", "top" => "search", "area" or "bannerarea" => "pin", "home" or "bannerhome" => "window", "repost" => "refresh", "project" or "projectpage" => "building", "campaign" => "mail", _ => "megaphone" };
+    var href = User.IsInRole("Admin") ? "/Admin/Advertising" : User.IsInRole("Client") ? "/Admin/Advertising/Create?serviceId=" + Model.Id : "/Login/Login?portal=merchant&returnUrl=" + Uri.EscapeDataString("/Admin/Advertising/Create?serviceId=" + Model.Id);
+}
+<article class="bf-promo-card @(Model.Kind == "feature" ? "bf-promo-card-featured" : "")">
+    <div class="bf-promo-card-top"><span class="bf-promo-card-icon" aria-hidden="true">@await Html.PartialAsync("_PromotionIcon", icon)</span><span class="bf-promo-duration">@if(Model.Kind == "campaign"){@Labels.CampaignPerSend}else{@Model.DurationDays <span>@Labels.PackageDays</span>}</span></div>
+    <h3>@(ar ? Model.Name : Model.NameEn)</h3>
+    <p class="bf-promo-description">@(ar ? Model.Description : Model.DescriptionEn)</p>
+    <div class="bf-promo-card-bottom"><div class="bf-promo-price" dir="ltr"><strong>@Model.Price.ToString("N0")</strong><span>EGP</span></div><a class="bf-button" data-advertising-service="@Model.Id" href="@href">@Labels.ServiceRequest <span class="bf-promo-cta-arrow" aria-hidden="true">@(ar ? "←" : "→")</span></a></div>
+</article>

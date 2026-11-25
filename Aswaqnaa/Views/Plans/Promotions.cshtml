@@ -1,4 +1,54 @@
 @using AswaqnaDAL.Resources
 @model IEnumerable<AswaqnaDAL.Models.AdvertisingService>
-@{ViewData["Title"]=Labels.PromotionsCatalog;var ar=System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName=="ar";}
-<section class="container bf-home-section bf-packages"><header class="bf-page-head"><div><h1>@Labels.PromotionsCatalog</h1><p>@Labels.ServiceApprovalHelp</p></div></header><div class="bf-grid">@foreach(var s in Model){<article class="bf-plan"><h2>@(ar?s.Name:s.NameEn)</h2><p>@(ar?s.Description:s.DescriptionEn)</p><div class="bf-price bf-service-price"><strong>@s.Price.ToString("N0")</strong><span>EGP</span></div><p>@if(s.Kind=="campaign"){<span>@Labels.CampaignPerSend</span>}else{<span>@s.DurationDays @Labels.PackageDays</span>}</p><a class="bf-button" data-advertising-service="@s.Id" href="@(User.IsInRole("Admin")?"/Admin/Advertising":User.IsInRole("Client")?"/Admin/Advertising/Create?serviceId="+s.Id:"/Login/Login?portal=merchant&returnUrl="+Uri.EscapeDataString("/Admin/Advertising/Create?serviceId="+s.Id))">@Labels.ServiceRequest</a></article>}</div><section class="bf-panel"><h2>@Labels.CampaignRules</h2><p>@Labels.CampaignRulesText</p></section></section>
+@{
+    ViewData["Title"] = Labels.PromotionsCatalog;
+    var ar = System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "ar";
+    string L(string arabic, string english) => ar ? arabic : english;
+    var listingKinds = new[] { "feature", "top", "area", "home", "repost" };
+    var services = Model.ToList();
+    var upgrades = services.Where(s => listingKinds.Contains(s.Kind)).OrderBy(s => Array.IndexOf(listingKinds, s.Kind)).ToList();
+    var campaigns = services.Where(s => !listingKinds.Contains(s.Kind)).ToList();
+}
+<section class="container bf-home-section bf-packages bf-promotions">
+    <header class="bf-promo-hero">
+        <div class="bf-promo-hero-copy">
+            <span class="bf-promo-eyebrow">@L("فرص أكبر لعقارك وعلامتك", "More visibility for your property and brand")</span>
+            <h1>@Labels.PromotionsCatalog</h1>
+            <p>@L("اختار الظهور اللي يناسب هدفك؛ من تمييز عقار واحد لحملة متكاملة لشركتك.", "Choose the visibility that fits your goal, from a single listing to a campaign for your business.")</p>
+            <nav class="bf-promo-jumps" aria-label="@L("أقسام الخدمات", "Service categories")">
+                <a href="#listing-upgrades">@L("ترقيات ظهور العقار", "Listing upgrades") <span aria-hidden="true">↙</span></a>
+                <a href="#business-campaigns">@L("المساحات الإعلانية", "Advertising spaces") <span aria-hidden="true">↙</span></a>
+                <a href="#promotion-rules">@Labels.CampaignRules <span aria-hidden="true">↙</span></a>
+            </nav>
+        </div>
+        <div class="bf-promo-hero-art" aria-hidden="true">
+            <div class="bf-promo-orbit"></div><div class="bf-promo-orbit bf-promo-orbit-small"></div>
+            <div class="bf-promo-art-icon">@await Html.PartialAsync("_PromotionIcon", "growth")</div>
+            <span class="bf-promo-spark bf-promo-spark-one">✦</span><span class="bf-promo-spark bf-promo-spark-two">✧</span>
+        </div>
+    </header>
+    @if(upgrades.Any())
+    {
+        <section id="listing-upgrades" class="bf-promo-section" aria-labelledby="listing-upgrades-title">
+            <header class="bf-promo-section-head"><span class="bf-promo-section-icon" aria-hidden="true">@await Html.PartialAsync("_PromotionIcon", "growth")</span><div><span class="bf-promo-kicker">01 / @L("لعقارك", "FOR YOUR LISTING")</span><h2 id="listing-upgrades-title">@L("ترقيات ظهور العقار", "Listing visibility upgrades")</h2><p>@L("تمييز، أولوية وظهور مستمر؛ اختار الأنسب لإعلانك.", "Stand out, gain priority or stay visible. Choose what suits your listing.")</p></div></header>
+            <div class="bf-promo-grid bf-promo-grid-upgrades">@foreach(var service in upgrades){@await Html.PartialAsync("_PromotionServiceCard", service)}</div>
+        </section>
+    }
+    @if(campaigns.Any())
+    {
+        <section id="business-campaigns" class="bf-promo-section bf-promo-business" aria-labelledby="business-campaigns-title">
+            <header class="bf-promo-section-head"><span class="bf-promo-section-icon" aria-hidden="true">@await Html.PartialAsync("_PromotionIcon", "megaphone")</span><div><span class="bf-promo-kicker">02 / @L("لعلامتك ومشروعك", "FOR YOUR BRAND & PROJECT")</span><h2 id="business-campaigns-title">@L("المساحات الإعلانية للشركات والمطورين", "Advertising spaces for businesses and developers")</h2><p>@L("مساحات لحملاتك ومشروعاتك، بالتنسيق والمراجعة مع فريق الإدارة.", "Spaces for your campaigns and projects, coordinated and reviewed by our team.")</p></div></header>
+            <div class="bf-promo-grid">@foreach(var service in campaigns){@await Html.PartialAsync("_PromotionServiceCard", service)}</div>
+        </section>
+    }
+    @if(!services.Any()){<div class="bf-empty">@L("لا توجد خدمات متاحة حاليًا.", "No services are currently available.")</div>}
+    <section id="promotion-rules" class="bf-promo-section bf-promo-rules" aria-labelledby="promotion-rules-title">
+        <header class="bf-promo-section-head"><span class="bf-promo-section-icon" aria-hidden="true">@await Html.PartialAsync("_PromotionIcon", "shield")</span><div><span class="bf-promo-kicker">03 / @L("وضوح وثقة", "CLARITY & TRUST")</span><h2 id="promotion-rules-title">@Labels.CampaignRules</h2></div></header>
+        <div class="bf-promo-rule-grid">
+            <article><span aria-hidden="true">01</span><h3>@L("ممول بوضوح", "Clearly sponsored")</h3><p>@L("المواضع المدفوعة تحمل شارة «ممول»، وتظهر منفصلة عن النتائج العادية.", "Paid placements carry a sponsored badge and appear separately from organic results.")</p></article>
+            <article><span aria-hidden="true">02</span><h3>@L("التوثيق مستقل", "Independent verification")</h3><p>@L("الدفع لا يمنح شارة التوثيق؛ التوثيق مرتبط بمراجعة المستندات واعتمادها.", "Payment does not grant verification. Verification depends on document review and approval.")</p></article>
+            <article><span aria-hidden="true">03</span><h3>@L("ظهور عادل ومرتبط بالبحث", "Fair, relevant visibility")</h3><p>@L("المواضع تتناوب بين المعلنين المؤهلين، مع احترام فلاتر البحث وترتيب النتائج العادية.", "Eligible advertisers rotate through placements while search filters and organic sorting are respected.")</p></article>
+        </div>
+        <div class="bf-promo-notice"><span aria-hidden="true">@await Html.PartialAsync("_PromotionIcon", "shield")</span><p>@Labels.ServiceApprovalHelp</p></div>
+    </section>
+</section>
