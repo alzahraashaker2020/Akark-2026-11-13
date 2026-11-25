@@ -335,4 +335,32 @@
 <data name="ManagerAssign" xml:space="preserve"><value>تعيين مدير الحساب</value></data>
 <data name="AdvertiserImage" xml:space="preserve"><value>صورة شخصية أو لوجو</value></data>
 <data name="AdvertiserImageHelp" xml:space="preserve"><value>اختياري: JPG أو PNG أو WebP حتى 5 ميجابايت. هتظهر بجوار اسمك في الإعلانات، وتقدر تغيرها من بياناتي بعد تسجيل الدخول.</value></data>
+<data name="AdRequestAccount" xml:space="preserve"><value>الحساب غير نشط أو غير مرتبط بتاجر.</value></data>
+<data name="AdSelectService" xml:space="preserve"><value>اختار خدمة واحدة على الأقل من الخدمات المتاحة.</value></data>
+<data name="AdPriceChanged" xml:space="preserve"><value>التكلفة اتغيرت أو لم يتم تأكيدها. راجع الإجمالي ثم أكد الطلب مرة أخرى.</value></data>
+<data name="AdDateInvalid" xml:space="preserve"><value>اختار تاريخ بداية من اليوم وحتى 180 يومًا قادمين بتوقيت UTC.</value></data>
+<data name="AdListingRequired" xml:space="preserve"><value>الخدمات المختارة تحتاج إعلانًا منشورًا وساريًا. أضف إعلانك وفعّله ثم ارجع لطلب الخدمة.</value></data>
+<data name="AdListingUnavailable" xml:space="preserve"><value>الإعلان المختار غير متاح أو لا يخص حسابك.</value></data>
+<data name="AdBriefRequired" xml:space="preserve"><value>اكتب تفاصيل الحملة أو وصف المشروع للخدمات الإعلانية المختارة.</value></data>
+<data name="AdAreaRequired" xml:space="preserve"><value>اختار منطقة واحدة على الأقل للخدمة المحددة.</value></data>
+<data name="AdAreaInvalid" xml:space="preserve"><value>اختار حتى 20 منطقة صحيحة من نتائج البحث.</value></data>
+<data name="AdPlacementUnavailable" xml:space="preserve"><value>أحد المواضع المختارة محجوز في هذه الفترة. راجع المناطق والتواريخ.</value></data>
+<data name="AdPricePerArea" xml:space="preserve"><value>السعر لكل منطقة</value></data>
+<data name="AdPricingHelp" xml:space="preserve"><value>لخدمات بانر المنطقة وحملات Email/Push: عند التفعيل يُضرب السعر في عدد المناطق؛ عند الإلغاء يغطي نفس السعر كل المناطق المختارة. باقي الخدمات سعرها لكل خدمة. الطلبات السابقة تحتفظ بسعرها.</value></data>
+<data name="AdNoListings" xml:space="preserve"><value>ما عندكش إعلانات منشورة وسارية حاليًا. خدمات تمييز العقار تحتاج إعلانًا، وتقدر تطلب خدمات الحملات والمشروعات من هنا.</value></data>
+<data name="AdMultiHelp" xml:space="preserve"><value>اختار أكثر من خدمة في طلب واحد. كل خدمة لها طلب مستقل للمراجعة، والإرسال يتم للخدمات كلها معًا.</value></data>
+<data name="AdRegionHelp" xml:space="preserve"><value>حتى 20 منطقة للحملات وبانرات المناطق. تمييز العقار مرتبط بموقع الإعلان، والرئيسية والمشروعات خدمات مستقلة عن استهداف المناطق.</value></data>
+<data name="AdRegionSearch" xml:space="preserve"><value>ابحث باسم المحافظة أو المدينة أو المنطقة</value></data>
+<data name="AdSinglePrice" xml:space="preserve"><value>سعر واحد لكل المناطق المختارة</value></data>
+<data name="AdTotal" xml:space="preserve"><value>إجمالي الخدمات المختارة</value></data>
+<data name="AdConfirm" xml:space="preserve"><value>تأكيد وإرسال الطلبات</value></data>
+<data name="AdQuoteHelp" xml:space="preserve"><value>الإجمالي يراعي إعداد السعر واستحقاقات الباقة. راجع التفاصيل قبل التأكيد.</value></data>
+<data name="AdQuoteLoading" xml:space="preserve"><value>جاري حساب التكلفة…</value></data>
+<data name="AdNetworkError" xml:space="preserve"><value>تعذر حساب التكلفة. حاول مرة أخرى.</value></data>
+<data name="AdRefreshQuote" xml:space="preserve"><value>حساب التكلفة</value></data>
+<data name="AdChooseListing" xml:space="preserve"><value>اختار إعلانًا منشورًا للخدمات المرتبطة بالعقار</value></data>
+<data name="AdAreaSearchHelp" xml:space="preserve"><value>ابدأ البحث واختر المناطق من النتائج؛ الاختيارات السابقة تفضل محفوظة أثناء البحث.</value></data>
+<data name="AdNoAreas" xml:space="preserve"><value>لا توجد مناطق مطابقة.</value></data>
+<data name="AdChooseServices" xml:space="preserve"><value>الخدمات المطلوبة</value></data>
+<data name="AdAreaCount" xml:space="preserve"><value>عدد المناطق</value></data>
 </root>

@@ -338,4 +338,32 @@
 <data name="ManagerAssign" xml:space="preserve"><value>Assign account manager</value></data>
 <data name="AdvertiserImage" xml:space="preserve"><value>Profile photo or logo</value></data>
 <data name="AdvertiserImageHelp" xml:space="preserve"><value>Optional: JPG, PNG or WebP, up to 5 MB. Shown beside your name on listings. You can change it from My profile after signing in.</value></data>
+<data name="AdRequestAccount" xml:space="preserve"><value>The account is inactive or is not linked to a merchant.</value></data>
+<data name="AdSelectService" xml:space="preserve"><value>Select at least one available service.</value></data>
+<data name="AdPriceChanged" xml:space="preserve"><value>The cost changed or has not been confirmed. Review the total and confirm again.</value></data>
+<data name="AdDateInvalid" xml:space="preserve"><value>Choose a UTC start date between today and the next 180 days.</value></data>
+<data name="AdListingRequired" xml:space="preserve"><value>The selected services require an active published listing. Create and activate a listing, then return here.</value></data>
+<data name="AdListingUnavailable" xml:space="preserve"><value>The selected listing is unavailable or does not belong to your account.</value></data>
+<data name="AdBriefRequired" xml:space="preserve"><value>Enter campaign details or a project description for the selected advertising services.</value></data>
+<data name="AdAreaRequired" xml:space="preserve"><value>Select at least one area for the selected service.</value></data>
+<data name="AdAreaInvalid" xml:space="preserve"><value>Select up to 20 valid areas from the search results.</value></data>
+<data name="AdPlacementUnavailable" xml:space="preserve"><value>A selected placement is booked for these dates. Review the areas and dates.</value></data>
+<data name="AdPricePerArea" xml:space="preserve"><value>Price per area</value></data>
+<data name="AdPricingHelp" xml:space="preserve"><value>For area banners and Email/Push campaigns: enable to multiply the price by the number of areas; disable for one price covering all selected areas. Other services use a price per service. Existing requests keep their quoted prices.</value></data>
+<data name="AdNoListings" xml:space="preserve"><value>You currently have no active published listings. Listing upgrades require a listing; campaign and project services remain available here.</value></data>
+<data name="AdMultiHelp" xml:space="preserve"><value>Choose multiple services in one submission. Each service is reviewed separately; all selected requests are saved together.</value></data>
+<data name="AdRegionHelp" xml:space="preserve"><value>Up to 20 areas for campaigns and area banners. Listing upgrades follow the property location. Homepage and project services do not use regional targeting.</value></data>
+<data name="AdRegionSearch" xml:space="preserve"><value>Search by governorate, city or area</value></data>
+<data name="AdSinglePrice" xml:space="preserve"><value>One price for all selected areas</value></data>
+<data name="AdTotal" xml:space="preserve"><value>Total for selected services</value></data>
+<data name="AdConfirm" xml:space="preserve"><value>Confirm and submit requests</value></data>
+<data name="AdQuoteHelp" xml:space="preserve"><value>The total reflects pricing policy and package entitlements. Review the details before confirming.</value></data>
+<data name="AdQuoteLoading" xml:space="preserve"><value>Calculating cost…</value></data>
+<data name="AdNetworkError" xml:space="preserve"><value>Could not calculate the cost. Please try again.</value></data>
+<data name="AdRefreshQuote" xml:space="preserve"><value>Calculate cost</value></data>
+<data name="AdChooseListing" xml:space="preserve"><value>Select a published listing for listing upgrades</value></data>
+<data name="AdAreaSearchHelp" xml:space="preserve"><value>Search and choose areas from the results; previous selections stay selected while searching.</value></data>
+<data name="AdNoAreas" xml:space="preserve"><value>No matching areas.</value></data>
+<data name="AdChooseServices" xml:space="preserve"><value>Requested services</value></data>
+<data name="AdAreaCount" xml:space="preserve"><value>Area count</value></data>
 </root>

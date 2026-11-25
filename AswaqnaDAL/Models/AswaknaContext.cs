@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata;
@@ -76,11 +76,14 @@ namespace AswaqnaDAL.Models
         public virtual DbSet<CLientFeatureSubscription> CLientFeatureSubscriptions { get; set; }
 
 
+        public virtual DbSet<AdvertisingRequestArea> AdvertisingRequestAreas {get;set;}
+
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
+            modelBuilder.Entity<AdvertisingRequestArea>(b=>{b.HasIndex(a=>new{a.RequestId,a.AreaId}).IsUnique();b.HasIndex(a=>a.AreaId);b.HasOne<AdvertisingRequest>().WithMany(r=>r.TargetAreas).HasForeignKey(a=>a.RequestId).OnDelete(DeleteBehavior.Cascade);b.HasOne<Areaes>().WithMany().HasForeignKey(a=>a.AreaId).OnDelete(DeleteBehavior.Restrict);});
             modelBuilder.Entity<ProjectUnit>(b=>{b.HasIndex(u=>new{u.AdvertisingRequestId,u.OrderId}).IsUnique();});
             modelBuilder.Entity<AdvertisingService>(b=>{b.Property(s=>s.Price).HasPrecision(18,2);});
-            modelBuilder.Entity<AdvertisingRequest>(b=>{b.Property(s=>s.Price).HasPrecision(18,2);b.HasIndex(s=>new{s.Status,s.StartsOn,s.EndsOn});b.HasIndex(s=>s.ClientId);});
+            modelBuilder.Entity<AdvertisingRequest>(b=>{b.Property(s=>s.Price).HasPrecision(18,2);b.Property(s=>s.UnitPrice).HasPrecision(18,2);b.HasIndex(s=>new{s.Status,s.StartsOn,s.EndsOn});b.HasIndex(s=>s.ClientId);});
             modelBuilder.Entity<ListingView>(b=>{b.Property(v=>v.VisitorKey).HasMaxLength(64).IsRequired();b.Property(v=>v.Day).HasColumnType("date");b.HasIndex(v=>new{v.OrderId,v.Day,v.VisitorKey}).IsUnique();b.HasIndex(v=>v.Day);});
       
             modelBuilder.Entity<PromotionProduct>(entity =>

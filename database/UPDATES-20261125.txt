@@ -1,2 +1,4 @@
-Existing website database: run 05-Commercial-Update-20261125.sql in SSMS before replacing application files. It includes guarded earlier updates 03/04, so no need to run those separately.
-New database: run baseline 01, reference seed 02, then 05. It was verified twice on an empty reference-only database. No user/listing/payment data is included. Existing subscription snapshots are not rewritten; proposed paid catalog prices apply to new assignments.
+Current commercial database (05 already installed): run 06-Advertising-Multi-20261125.sql only.
+Older website database: run 07-Current-Combined-Update-20261125.sql; includes guarded earlier updates 03 through 06. Do not run those separately if using 07.
+New database: run baseline 01, reference seed 02, then 07. The combined update was verified twice on an empty reference-only database.
+Stop the application before the database update, then overwrite application files and restart. No customer/listing/payment data is included. Existing subscription snapshots and booking prices are preserved.
