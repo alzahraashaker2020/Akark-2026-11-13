@@ -79,13 +79,13 @@ namespace Aswaqnaa.Controllers
             catch(Exception ex){ModelState.AddModelError(string.Empty,ex is System.ComponentModel.DataAnnotations.ValidationException?ex.Message:Messages.SaveFailed);return View(model);}
         }
 
-        public IActionResult CreatNewClient()
+        public IActionResult CreatNewClient(int? planId=null)
         {
             PrepareClientForm();
             ViewBag.feture = feture.List();
             var CurDate = DateTime.Today;
             ViewBag.CurrentDate = CurDate.Year + "-" + CurDate.Month + "-" + CurDate.Day;
-            return View();
+            return View(new ClientViewModel{Id_FetureSubscription=planId.HasValue&&db.FetureSubscriptions.Any(p=>p.Id==planId&&p.IsConfigured&&p.State)?planId.Value:0,SubscrTypeByMonths=1});
         }
         [HttpPost]
         [ValidateAntiForgeryToken]

@@ -1,16 +1,15 @@
-@using AswaqnaDAL.Resources
+﻿@using AswaqnaDAL.Resources
 @using Aswaqnaa.Models
 @using X.PagedList
 @model AswaqnaDAL.ViewModels.HomeViewModel
 @{ViewData["Title"]=Labels.BrandSearchTitle;Layout="~/Views/Shared/_Layout.cshtml";var filters=(searchParams)ViewBag.SearchPrms;var pages=(IPagedList)Model.OrderList;}
+@if(filters.Area_Id.HasValue){@await Component.InvokeAsync("AdvertisingBanner",new{areaId=filters.Area_Id})}
 <section class="bf-property-page bf-search-results" data-listings-ui="pagination-20261112"><div class="container"><div class="row">
-<div class="col-lg-8 col-12 mb-4"><div class="row" id="search-results">
-@if(!Model.OrderList.Any()){<div class="bf-property-empty" role="status"><i class="fa fa-search" aria-hidden="true"></i><h2>@Labels.PropertyNoResults</h2><p>@Labels.PropertyNoResultsHelp</p></div>}
+<div class="col-lg-8 col-12 mb-4">@{var sponsored=(IEnumerable<AswaqnaDAL.ViewModels.OrderViewModel>)ViewBag.FeaturedOrder;}@if(sponsored.Any()){<section class="bf-panel"><h2>@Labels.Sponsored</h2><div class="row">@foreach(var ad in sponsored){<div class="col-md-6"><partial name="_PropertyCard" model="ad"/></div>}</div></section>}<p class="bf-note">@Labels.SearchDiversityHelp</p><div class="row" id="search-results">
+@if(!Model.OrderList.Any() && !sponsored.Any()){<div class="bf-property-empty" role="status"><i class="fa fa-search" aria-hidden="true"></i><h2>@Labels.PropertyNoResults</h2><p>@Labels.PropertyNoResultsHelp</p></div>}
 @foreach(var item in Model.OrderList){<div class="col-md-6 col-12 mb-4"><partial name="_PropertyCard" model="item" /></div>}
-</div><partial name="_PropertyPagination" model='new PropertyPaginationViewModel{Pages=pages,PageUrl=number=>Url.Action("Details","Home",new{page=number,filters.Country_Id,filters.Gover_Id,filters.city_Id,filters.Area_Id,filters.Category_Id,filters.Product_Id,filters.Type_Id,filters.MinPrice,filters.MaxPrice})+"#search-results"}' /></div>
+</div><partial name="_PropertyPagination" model='new PropertyPaginationViewModel{Pages=pages,PageUrl=number=>Url.Action("Details","Home",new{page=number,filters.Country_Id,filters.Gover_Id,filters.city_Id,filters.Area_Id,filters.Category_Id,filters.Product_Id,filters.Type_Id,filters.MinPrice,filters.MaxPrice,filters.Sort})+"#search-results"}' /></div>
 <aside class="col-lg-4 col-12"><div class="bf-search-panel bf-search-filter-panel"><h2>@Labels.PropertySearchAgain</h2><partial name="_PropertySearchForm" model="filters" /></div>
-@{var featured=(IEnumerable<AswaqnaDAL.ViewModels.OrderViewModel>)ViewBag.FeaturedOrder;}
-@if(featured.Any()){<section class="mt-4"><h2>@Labels.FeaturedListings</h2>@foreach(var item in featured){<partial name="_PropertyCard" model="item" />}</section>}
 </aside>
 </div></div></section>
 @section Scripts{<script defer src="~/js/property-search.js" asp-append-version="true"></script>}

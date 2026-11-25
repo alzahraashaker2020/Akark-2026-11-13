@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 
 namespace Aswaqnaa.Models
 {
@@ -11,6 +11,7 @@ namespace Aswaqnaa.Models
         public int? Category_Id{ get; set; }
         public int? Product_Id { get; set; }
         public int? Type_Id { get; set; }
+        public string Sort {get;set;}
         public string MinPrice { get; set; }
         public string MaxPrice { get; set; }
 

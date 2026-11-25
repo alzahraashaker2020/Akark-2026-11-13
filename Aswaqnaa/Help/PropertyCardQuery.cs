@@ -35,8 +35,15 @@ namespace Aswaqnaa.Help
             var cards=source.ToList();if(cards.Count==0)return;
             var ids=cards.Select(c=>c.Id).Distinct().ToList();
             var clientIds=cards.Where(c=>c.ClientId.HasValue).Select(c=>c.ClientId.Value).Distinct().ToList();
+            var verifiedTypes=db.ClientTypeDocuments.AsNoTracking().Where(r=>r.State&&r.IsRequired&&r.DocumentType.State).Select(r=>new{r.Id,r.ClientTypeId}).ToList();
+            var documents=db.ClientDocuments.AsNoTracking().Where(d=>clientIds.Contains(d.ClientId)).Select(d=>new{d.ClientId,d.ClientTypeDocumentId,d.Status,d.ReviewedByUserId,d.ExpiryDate,d.Version}).ToList().GroupBy(d=>new{d.ClientId,d.ClientTypeDocumentId}).Select(g=>g.OrderByDescending(d=>d.Version).First()).ToList();
+            var clientTypes=db.Clients.Where(c=>clientIds.Contains(c.Id)).Select(c=>new{c.Id,c.ClientTypeId}).ToDictionary(c=>c.Id,c=>c.ClientTypeId);
+            foreach(var card in cards){if(!card.ClientId.HasValue||!clientTypes.TryGetValue(card.ClientId.Value,out var typeId))continue;var required=verifiedTypes.Where(r=>r.ClientTypeId==typeId).ToList();card.IsVerifiedAccount=required.Count>0&&required.All(r=>documents.Any(d=>d.ClientId==card.ClientId&&d.ClientTypeDocumentId==r.Id&&d.Status==1&&d.ReviewedByUserId!=null&&(d.ExpiryDate==null||d.ExpiryDate>=DateTime.UtcNow.Date)));}
             var types=db.Clients.AsNoTracking().Where(c=>clientIds.Contains(c.Id)).Select(c=>new{c.Id,Name=c.ClientType.Name,NameEn=c.ClientType.NameEn}).ToDictionary(c=>c.Id);
             foreach(var card in cards)if(card.ClientId.HasValue && types.TryGetValue(card.ClientId.Value,out var type)){card.MerchantTypeName=type.Name;card.MerchantTypeNameEn=type.NameEn;}
+            var now=DateTime.UtcNow;
+            var paid=db.AdvertisingRequests.AsNoTracking().Where(r=>r.OrderId.HasValue&&ids.Contains(r.OrderId.Value)&&r.Status==1&&r.StartsOn<=now&&r.EndsOn>now&&new[]{"feature","top","area","home"}.Contains(r.Kind)).Select(r=>new{Id=r.OrderId.Value,r.EndsOn}).ToList().GroupBy(r=>r.Id).ToDictionary(g=>g.Key,g=>g.Max(r=>r.EndsOn));
+            foreach(var card in cards)if(paid.TryGetValue(card.Id,out var end)){card.IsSponsored=true;card.IsFeatured=true;if(!card.FeaturedUntil.HasValue||end>card.FeaturedUntil)card.FeaturedUntil=end;}
             var facts=db.FaildsOrders.AsNoTracking().Where(f=>ids.Contains(f.OrderId))
                 .Select(f=>new{f.OrderId,f.QtyFailds,Name=f.ProductFields.Field.Name}).ToList()
                 .GroupBy(f=>f.OrderId).ToDictionary(g=>g.Key,g=>g.Select(f=>new FaildsOrder{QtyFailds=f.QtyFailds,ProductFields=new ProductFields{Field=new Fields{Name=f.Name}}}).ToList());

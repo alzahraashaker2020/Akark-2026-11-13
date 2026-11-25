@@ -1,0 +1,5 @@
+﻿@using AswaqnaDAL.Resources
+@using Microsoft.AspNetCore.Mvc.Rendering
+@model IEnumerable<AswaqnaDAL.Models.Clients>
+@{ViewData["Title"]=Labels.AccountSupport;var managers=(List<SelectListItem>)ViewBag.Managers;}
+<div class="bf-packages"><h1>@Labels.AccountSupport</h1>@if(ViewBag.SupportEmail!=null){<a href="mailto:@ViewBag.SupportEmail">@ViewBag.SupportEmail</a>}@foreach(var client in Model){<section class="bf-panel"><h2>@(client.User.RealName??client.User.UserName)</h2><p>@Labels.AccountManager: @(managers.FirstOrDefault(m=>m.Value==client.AccountManagerUserId?.ToString())?.Text??Labels.ManagerNotAssigned)</p>@if(User.IsInRole("Admin")){<form asp-action="Assign" method="post"><input name="clientId" value="@client.Id" type="hidden"/><label>@Labels.ManagerAssign</label><select name="managerId" class="form-control"><option value="">—</option>@foreach(var manager in managers){<option value="@manager.Value" selected="@(manager.Value==client.AccountManagerUserId?.ToString())">@manager.Text</option>}</select><button class="bf-button">@Labels.Save</button></form>}</section>}</div>

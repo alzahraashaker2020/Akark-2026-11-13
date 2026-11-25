@@ -287,4 +287,53 @@
 <data name="ListingViews" xml:space="preserve"><value>Listing views</value></data>
 <data name="ListingViewsToday" xml:space="preserve"><value>Views today</value></data>
 <data name="ListingViewsHelp" xml:space="preserve"><value>One counted visit per browser, listing and UTC day. Owner and administration previews are excluded. Counts start when this update is installed.</value></data>
+<data name="PlansCompare" xml:space="preserve"><value>Compare plans</value></data>
+<data name="PromotionsCatalog" xml:space="preserve"><value>Promotions and advertising</value></data>
+<data name="AnnualSaving" xml:space="preserve"><value>Annual billing includes a 15% discount for the proposed paid plans.</value></data>
+<data name="CampaignRules" xml:space="preserve"><value>Sponsored placement rules</value></data>
+<data name="Sponsored" xml:space="preserve"><value>Sponsored</value></data>
+<data name="ServiceRequest" xml:space="preserve"><value>Request this service</value></data>
+<data name="ServicePrice" xml:space="preserve"><value>Price (EGP)</value></data>
+<data name="ServiceDuration" xml:space="preserve"><value>Duration (days)</value></data>
+<data name="ServiceApprovalHelp" xml:space="preserve"><value>Submit a request. Activation follows administration review, payment confirmation and placement availability. Email/push campaigns require an operational sending service and explicit administration fulfilment.</value></data>
+<data name="CampaignRulesText" xml:space="preserve"><value>Paid placements are labelled Sponsored and are separate from ordinary results. Verification is independent of payment. Sponsored slots rotate between eligible merchants, up to two per merchant per placement. Filters and the visitor’s chosen organic sort remain respected.</value></data>
+<data name="ServicesAdmin" xml:space="preserve"><value>Advertising requests</value></data>
+<data name="ServiceSubmitted" xml:space="preserve"><value>Request submitted for review.</value></data>
+<data name="ServiceInvalid" xml:space="preserve"><value>Check the service, listing, dates and current price.</value></data>
+<data name="ServicePaid" xml:space="preserve"><value>Payment confirmed</value></data>
+<data name="ServiceReviewNote" xml:space="preserve"><value>Review note / payment reference</value></data>
+<data name="ServicePending" xml:space="preserve"><value>Pending review</value></data>
+<data name="ServiceActive" xml:space="preserve"><value>Approved / scheduled</value></data>
+<data name="ServiceRejected" xml:space="preserve"><value>Rejected</value></data>
+<data name="ServiceStopped" xml:space="preserve"><value>Stopped</value></data>
+<data name="ServiceStart" xml:space="preserve"><value>Start date (UTC)</value></data>
+<data name="ServiceEnd" xml:space="preserve"><value>End date (UTC)</value></data>
+<data name="ServiceListing" xml:space="preserve"><value>Listing (when required)</value></data>
+<data name="ServiceMessage" xml:space="preserve"><value>Campaign details / project brief</value></data>
+<data name="ServiceNoRequests" xml:space="preserve"><value>No advertising requests yet.</value></data>
+<data name="ServiceApprove" xml:space="preserve"><value>Approve and confirm payment</value></data>
+<data name="ServiceReject" xml:space="preserve"><value>Reject request</value></data>
+<data name="ServiceStop" xml:space="preserve"><value>Stop campaign</value></data>
+<data name="ServiceOrder" xml:space="preserve"><value>Service</value></data>
+<data name="ServiceCreate" xml:space="preserve"><value>New advertising request</value></data>
+<data name="PackageProjects" xml:space="preserve"><value>Project pages</value></data>
+<data name="PackageHomepageCredits" xml:space="preserve"><value>Monthly homepage placements</value></data>
+<data name="ProjectUnits" xml:space="preserve"><value>Project units</value></data>
+<data name="CampaignImage" xml:space="preserve"><value>Campaign image (PNG/JPG/WebP, up to 5 MB)</value></data>
+<data name="ProjectUnitsHelp" xml:space="preserve"><value>CSV of existing listing IDs owned by this merchant, one ID per line, up to 300 units.</value></data>
+<data name="Upload" xml:space="preserve"><value>Upload</value></data>
+<data name="ServiceArea" xml:space="preserve"><value>Target area</value></data>
+<data name="VerifiedAccount" xml:space="preserve"><value>Verified account</value></data>
+<data name="SearchSort" xml:space="preserve"><value>Sort results</value></data>
+<data name="PriceAscending" xml:space="preserve"><value>Lowest price first</value></data>
+<data name="PriceDescending" xml:space="preserve"><value>Highest price first</value></data>
+<data name="NewestFirst" xml:space="preserve"><value>Newest first</value></data>
+<data name="CampaignPerSend" xml:space="preserve"><value>Per send</value></data>
+<data name="BulkImportDrafts" xml:space="preserve"><value>Import units as drafts</value></data>
+<data name="BulkDraftHelp" xml:space="preserve"><value>CSV imports create inactive drafts. Complete images and property details, then activate the listing from your dashboard.</value></data>
+<data name="SearchDiversityHelp" xml:space="preserve"><value>Default first-page results are limited to two listings per advertiser. Remaining listings are available on following pages. Explicit price sorting keeps the natural price order.</value></data>
+<data name="AccountSupport" xml:space="preserve"><value>Account management and support</value></data>
+<data name="AccountManager" xml:space="preserve"><value>Account manager</value></data>
+<data name="ManagerNotAssigned" xml:space="preserve"><value>An account manager has not been assigned yet. Contact platform support.</value></data>
+<data name="ManagerAssign" xml:space="preserve"><value>Assign account manager</value></data>
 </root>

@@ -22,7 +22,7 @@ namespace Aswaqnaa.Help
             var action = context.ActionDescriptor as ControllerActionDescriptor;
             var controller = action?.ControllerName; var name = action?.ActionName;
             string area = null; action?.RouteValues.TryGetValue("area",out area);
-            if((controller == "Login" && (name == "Logout" || name == "Login" || (string.IsNullOrEmpty(area) && (name == "Index" || name == "CreatNewUser")))) || (controller == "Language" && name == "Change") ||
+            if((controller == "Login" && (name == "Logout" || name == "Login" || (string.IsNullOrEmpty(area) && (name == "Index" || name == "CreatNewUser")))) || (controller == "Language" && name == "Change") || (context.HttpContext.Request.Method=="GET" && string.IsNullOrEmpty(area) && controller=="Plans") ||
                 (context.HttpContext.Request.Method == "GET" && string.IsNullOrEmpty(area) && controller == "Home" && new[] { "Index", "Details", "SingleDetails" }.Contains(name)))
             { await next(); return; }
             if(!int.TryParse(user.FindFirstValue(ClaimTypes.PrimarySid),out var id)) { context.Result = new ForbidResult(); return; }

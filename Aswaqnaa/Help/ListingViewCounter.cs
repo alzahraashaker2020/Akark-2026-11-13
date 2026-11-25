@@ -10,8 +10,9 @@ using AswaqnaDAL.Models;
 namespace Aswaqnaa.Help {
 public static class ListingViewCounter {
 public static void Record(AswaknaContext db,HttpContext context,int orderId,int ownerId,int? clientId) {
- if(context.User.IsInRole("Admin")||context.User.IsInRole("Supervisor")||context.User.FindFirstValue(ClaimTypes.NameIdentifier)==ownerId.ToString())return;
+ if(context.User.IsInRole("Admin")||context.User.IsInRole("Supervisor")||context.User.FindFirstValue(ClaimTypes.PrimarySid)==ownerId.ToString())return;
  if(context.Items["ClientUserContext"] is ClientUserContext actor && actor.Client.Id==clientId)return;
+ if(context.User.IsInRole("ClientUser") && int.TryParse(context.User.FindFirstValue(ClaimTypes.PrimarySid),out var memberId) && db.ClientUsers.Any(m=>m.UserId==memberId && m.ClientId==clientId))return;
  var agent=context.Request.Headers["User-Agent"].ToString().ToLowerInvariant();
  if(string.IsNullOrWhiteSpace(agent)||new[]{"bot","crawler","spider","preview"}.Any(agent.Contains)||context.Request.Headers["Sec-Purpose"].ToString().Contains("prefetch")||context.Request.Headers["Purpose"].ToString().Contains("prefetch"))return;
  var key=context.Request.Cookies["bf_listing_visitor"];

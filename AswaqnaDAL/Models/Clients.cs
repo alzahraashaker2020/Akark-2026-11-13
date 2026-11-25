@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
@@ -21,6 +21,7 @@ namespace AswaqnaDAL.Models
 
         [DisplayName("#")]
         public int Id { get; set; }
+        public int? AccountManagerUserId {get;set;}
 
         [Required(ErrorMessage = " يجب اختيار مجال العمل ")]
         public int? IndustryId { get; set; }

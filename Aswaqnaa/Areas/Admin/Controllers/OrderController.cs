@@ -102,7 +102,7 @@ namespace Aswaqnaa.Areas.Admin.Controllers
                 .Include(o=>o.Areaes).ThenInclude(a=>a.City).ThenInclude(c=>c.Governorates).ThenInclude(g=>g.Country)
                 .Include(o=>o.ProductsOrServices).ThenInclude(p=>p.Category).Include(o=>o.AppUsers)
                 .Include(o=>o.OrderPromotions).Include(o=>o.Image_Orders).Include(o=>o.TypeOfOrder).ToList();
-            var helper=new Helper();model.Items=rows.Select(o=>helper.selectOrderViewModel(o)).ToList();
+            var helper=new Helper();model.Items=rows.Select(o=>helper.selectOrderViewModel(o)).ToList();PropertyCardQuery.Complete(Db,model.Items);
             foreach(var item in model.Items)
             {
                 var image=Path.GetFileName(item.UrlImag);
@@ -138,6 +138,7 @@ namespace Aswaqnaa.Areas.Admin.Controllers
             var rowIds=rows.Select(o=>o.Id).ToList();
             var viewCounts=Db.ListingViews.Where(v=>rowIds.Contains(v.OrderId)).GroupBy(v=>v.OrderId).Select(g=>new{Id=g.Key,Count=g.LongCount()}).ToDictionary(v=>v.Id,v=>v.Count);
             foreach(var row in rows)row.ListingViews=viewCounts.GetValueOrDefault(row.Id);
+            PropertyCardQuery.Complete(Db,rows);
             var pageIds=rows.Select(o=>o.Id).ToList();ViewBag.VisibleListingIds=visible.Where(id=>pageIds.Contains(id)).ToHashSet();
             return View(rows);
         }

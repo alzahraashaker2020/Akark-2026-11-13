@@ -1,0 +1,12 @@
+﻿@using AswaqnaDAL.Resources
+@model AswaqnaDAL.ViewModels.PackageCardsViewModel
+@{var ar=System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName=="ar";}
+<section class="bf-panel"><h2>@Labels.PlansCompare</h2><p>@Labels.AnnualSaving</p><div class="bf-table-wrap"><table class="bf-table"><thead><tr><th>@Labels.PackageLimits</th>@foreach(var p in Model.Plans){<th>@(ar?p.Name:p.NameEn)</th>}</tr></thead><tbody>
+<tr><th>@Labels.PackageListings</th>@foreach(var p in Model.Plans){<td>@p.ActiveListingLimit</td>}</tr>
+<tr><th>@Labels.PackageDays</th>@foreach(var p in Model.Plans){<td>@p.ListingDurationDays</td>}</tr>
+<tr><th>@Labels.PackageImages</th>@foreach(var p in Model.Plans){<td>@p.MaxImages</td>}</tr>
+<tr><th>@Labels.PackageSeats</th>@foreach(var p in Model.Plans){<td>@p.TeamMembersLimit</td>}</tr>
+<tr><th>@Labels.PackageCredits</th>@foreach(var p in Model.Plans){<td>@p.MonthlyPromotionCredits</td>}</tr>
+<tr><th>@Labels.PackageProjects</th>@foreach(var p in Model.Plans){<td>@p.ProjectLimit</td>}</tr><tr><th>@Labels.PackageHomepageCredits</th>@foreach(var p in Model.Plans){<td>@p.MonthlyHomepageCredits</td>}</tr><tr><th>@Labels.BillingMonthly</th>@foreach(var p in Model.Plans){<td>@p.MonthlyPrice.ToString("N0") @p.Currency</td>}</tr>
+<tr><th>@Labels.BillingAnnual</th>@foreach(var p in Model.Plans){<td>@p.AnnualPrice.ToString("N2") @p.Currency</td>}</tr>
+</tbody></table></div></section>

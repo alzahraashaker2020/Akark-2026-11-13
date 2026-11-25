@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
@@ -40,6 +40,8 @@ namespace AswaqnaDAL.Models
         public int ListingDurationDays { get; set; } = 30;
         public int MaxImages { get; set; } = 8;
         public int TeamMembersLimit { get; set; } = 1;
+        public int ProjectLimit {get;set;}
+        public int MonthlyHomepageCredits {get;set;}
         public int MonthlyPromotionCredits { get; set; }
         public decimal MonthlyPrice { get; set; }
         public decimal QuarterlyPrice { get; set; }

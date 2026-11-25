@@ -1,1 +1,2 @@
-For an existing database apply 03-ClientTypeFreePlan.sql then 04-ListingViews.sql before deploying the updated application. For a new database apply baseline 01, reference seed 02, then 03 and 04. No customer data is included.
+Existing website database: run 05-Commercial-Update-20261125.sql in SSMS before replacing application files. It includes guarded earlier updates 03/04, so no need to run those separately.
+New database: run baseline 01, reference seed 02, then 05. It was verified twice on an empty reference-only database. No user/listing/payment data is included. Existing subscription snapshots are not rewritten; proposed paid catalog prices apply to new assignments.

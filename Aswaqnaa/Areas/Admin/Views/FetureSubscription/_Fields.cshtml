@@ -1,4 +1,4 @@
-@using AswaqnaDAL.Resources
+﻿@using AswaqnaDAL.Resources
 @model AswaqnaDAL.ViewModels.FetureSubscriptionViewModel
 <div asp-validation-summary="All" class="bf-validation" role="alert"></div>
 <section class="bf-panel"><div class="bf-panel-head"><span class="bf-eyebrow">01</span><h2>@Labels.PackageIdentity</h2></div><div class="bf-fields">
@@ -20,3 +20,4 @@
 </div></section><section class="bf-panel"><div class="bf-panel-head"><span class="bf-eyebrow">04</span><h2>@Labels.PackageAvailability</h2></div><div class="bf-fields">
 <div class="bf-field bf-wide"><label asp-for="Id_Subscriptiontype"></label><select asp-for="Id_Subscriptiontype" asp-items="@(new SelectList(ViewBag.Subscrip,"Id","Name"))" class="form-control"><option value="">@Labels.PackageClassification</option></select><span asp-validation-for="Id_Subscriptiontype" class="text-danger"></span></div>
 <div class="bf-check"><input asp-for="IsDefaultFree" /><div><label asp-for="IsDefaultFree"></label><p class="bf-note">@Labels.PackageNoFreeNotice</p></div></div><div class="bf-check"><input asp-for="State" /><label asp-for="State"></label></div></div></section>
+<section class="bf-panel"><div class="bf-fields"><div class="bf-field"><label>@Labels.PackageProjects</label><input asp-for="ProjectLimit" type="number" min="0" max="1000" class="form-control"/></div><div class="bf-field"><label>@Labels.PackageHomepageCredits</label><input asp-for="MonthlyHomepageCredits" type="number" min="0" max="1000" class="form-control"/></div></div></section>

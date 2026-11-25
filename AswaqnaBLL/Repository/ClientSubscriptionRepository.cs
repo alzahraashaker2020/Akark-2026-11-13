@@ -72,7 +72,7 @@ namespace AswaqnaBLL.Repository
                 StartDate=at.Date,EndDate=plan.IsDefaultFree?(DateTime?)null:at.Date.AddMonths(months),BillingPeriodMonths=months,
                 PlanName=plan.Name,PlanNameEn=plan.NameEn,Currency=plan.Currency,BaseAmount=price,TaxRate=plan.TaxRate,TotalAmount=amount,
                 ActiveListingLimit=plan.ActiveListingLimit,ListingDurationDays=plan.ListingDurationDays,MaxImages=plan.MaxImages,
-                TeamMembersLimit=plan.TeamMembersLimit,MonthlyPromotionCredits=plan.MonthlyPromotionCredits,CreatedByUserId=actorId,OperationKey=key,
+                TeamMembersLimit=plan.TeamMembersLimit,MonthlyPromotionCredits=plan.MonthlyPromotionCredits,ProjectLimit=plan.ProjectLimit,MonthlyHomepageCredits=plan.MonthlyHomepageCredits,CreatedByUserId=actorId,OperationKey=key,
                 TotalValue=(int)decimal.Round(amount,0,MidpointRounding.AwayFromZero),Valuetype="PackageSnapshot"};
             db.CLientFeatureSubscriptions.Add(sub);
             var client=db.Clients.Single(c=>c.Id==clientId);client.SubscrDate=sub.StartDate;client.RenewDate=sub.EndDate??DateTime.MaxValue.Date;client.SubscrTypeByMonths=months;

@@ -41,6 +41,7 @@ namespace Aswaqnaa
         // This method gets called by the runtime. Use this method to add services to the container.
         public void ConfigureServices(IServiceCollection services)
         {
+            services.AddHostedService<Aswaqnaa.Help.AdvertisingRenewalWorker>();
             if(string.IsNullOrWhiteSpace(Configuration.GetConnectionString("AswaknaDB")))throw new InvalidOperationException("Configure ConnectionStrings:AswaknaDB using deployment settings before starting the application.");
 
             services.AddLocalization();

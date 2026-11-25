@@ -1,0 +1,3 @@
+﻿@using AswaqnaDAL.Resources
+@model AswaqnaDAL.Models.AdvertisingRequest
+@if(Model!=null){<aside class="container bf-panel"><span class="bf-pill">@Labels.Sponsored</span><a href="/Plans/Project/@Model.Id"><img src="@Url.Content("~/images/campaigns/"+System.IO.Path.GetFileName(Model.ImageName))" alt="@Model.ServiceName" style="width:100%;max-height:340px;object-fit:contain" loading="lazy"/><h2>@Model.ServiceName</h2></a></aside>}

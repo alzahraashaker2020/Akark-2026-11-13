@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Linq;
 using System.Collections.Generic;
 using System.Security.Claims;
@@ -26,6 +26,8 @@ namespace Aswaqnaa.Help
   public bool Primary(ClaimsPrincipal user)=>Actor(user)?.RoleId==1&&Actor(user).IsPrimaryAdmin;
   public bool Can(ClaimsPrincipal user,string permission){var a=Actor(user);if(a==null)return false;if(a.IsPrimaryAdmin&&a.RoleId==1)return true;return Keys(a.RoleId??0).Contains(permission)&&("|"+(a.AdminPermissions??"")+"|").Contains("|"+permission+"|");}
   public static string Section(string controller,string action){
+   if(controller=="AccountSupport")return "merchants";
+   if(controller=="Advertising")return "packages";
    if(controller=="SiteContact")return "settings";
    if(controller=="Home")return "overview";
    if(controller=="Order")return "listings";

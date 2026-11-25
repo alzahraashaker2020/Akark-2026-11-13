@@ -1,0 +1,7 @@
+﻿@using AswaqnaDAL.Resources
+@model AswaqnaDAL.Models.AdvertisingService
+@{ViewData["Title"]=Labels.Edit;}
+<div class="bf-packages"><h1>@Labels.Edit — @Model.Name</h1><form asp-action="Edit" method="post" class="bf-panel"><input asp-for="Id" type="hidden"/><div asp-validation-summary="All" class="text-danger"></div><div class="bf-fields">
+<div class="bf-field"><label>@Labels.NameAr</label><input asp-for="Name" class="form-control"/></div><div class="bf-field"><label>@Labels.NameEn</label><input asp-for="NameEn" class="form-control"/></div>
+<div class="bf-field"><label>@Labels.ServiceMessage</label><textarea asp-for="Description" class="form-control"></textarea></div><div class="bf-field"><label>@Labels.NameEn</label><textarea asp-for="DescriptionEn" class="form-control"></textarea></div>
+<div class="bf-field"><label>@Labels.ServicePrice</label><input asp-for="Price" type="number" min="0" step="0.01" class="form-control"/></div><div class="bf-field"><label>@Labels.ServiceDuration</label><input asp-for="DurationDays" type="number" min="1" max="365" class="form-control"/></div><label><input asp-for="State"/>@Labels.State</label></div><button class="bf-button">@Labels.Save</button></form></div>

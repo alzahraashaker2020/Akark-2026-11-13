@@ -83,7 +83,10 @@ namespace AswaqnaDAL.Migrations
                 b.HasKey("Id"); b.HasIndex("OperationKey").IsUnique();b.HasIndex("ClientSubscriptionId","PeriodStart");b.HasIndex("ClientId");b.HasIndex("CreatedByUserId");
                 b.HasCheckConstraint("CK_PromotionCreditLedgers_Period","[ExpiresOn]>[PeriodStart] AND [Delta]<>0");b.ToTable("PromotionCreditLedgers");
             });
-            modelBuilder.Entity("AswaqnaDAL.Models.ListingView", b=>{b.Property<long>("Id").ValueGeneratedOnAdd().HasColumnType("bigint").HasAnnotation("SqlServer:ValueGenerationStrategy",SqlServerValueGenerationStrategy.IdentityColumn);b.Property<int>("OrderId").HasColumnType("int");b.Property<DateTime>("Day").HasColumnType("date");b.Property<string>("VisitorKey").IsRequired().HasMaxLength(64).HasColumnType("nvarchar(64)");b.HasKey("Id");b.HasIndex("Day");b.HasIndex("OrderId","Day","VisitorKey").IsUnique();b.ToTable("ListingViews");});
+            modelBuilder.Entity("AswaqnaDAL.Models.AdvertisingService",b=>{b.Property<int>("Id").ValueGeneratedOnAdd().HasColumnType("int").HasAnnotation("SqlServer:ValueGenerationStrategy",SqlServerValueGenerationStrategy.IdentityColumn);b.HasKey("Id");b.Property<decimal>("Price").HasPrecision(18,2).HasColumnType("decimal(18,2)");b.Property<string>("Name").IsRequired().HasMaxLength(100).HasColumnType("nvarchar(100)");b.Property<string>("NameEn").IsRequired().HasMaxLength(100).HasColumnType("nvarchar(100)");b.Property<string>("Description").IsRequired().HasMaxLength(1000).HasColumnType("nvarchar(1000)");b.Property<string>("DescriptionEn").IsRequired().HasMaxLength(1000).HasColumnType("nvarchar(1000)");b.Property<string>("Kind").IsRequired().HasMaxLength(20).HasColumnType("nvarchar(20)");b.Property<int>("DurationDays").HasColumnType("int");b.Property<bool>("State").HasColumnType("bit");b.ToTable("AdvertisingServices");});
+modelBuilder.Entity("AswaqnaDAL.Models.AdvertisingRequest",b=>{b.Property<int>("Id").ValueGeneratedOnAdd().HasColumnType("int").HasAnnotation("SqlServer:ValueGenerationStrategy",SqlServerValueGenerationStrategy.IdentityColumn);b.Property<int?>("ActivatedByUserId").HasColumnType("int");b.Property<DateTime?>("ActivatedOn").HasColumnType("datetime2");b.Property<string>("PaymentReference").HasMaxLength(1000).HasColumnType("nvarchar(1000)");b.HasKey("Id");b.Property<decimal>("Price").HasPrecision(18,2).HasColumnType("decimal(18,2)");b.Property<string>("ServiceName").IsRequired().HasMaxLength(100).HasColumnType("nvarchar(100)");b.Property<string>("ServiceNameEn").IsRequired().HasMaxLength(100).HasColumnType("nvarchar(100)");b.Property<string>("Kind").IsRequired().HasMaxLength(20).HasColumnType("nvarchar(20)");b.Property<string>("Brief").HasMaxLength(2000).HasColumnType("nvarchar(2000)");b.Property<string>("ReviewNote").HasMaxLength(1000).HasColumnType("nvarchar(1000)");b.Property<string>("ImageName").HasMaxLength(100).HasColumnType("nvarchar(100)");b.Property<int>("ClientId").HasColumnType("int");b.Property<int>("RequestedByUserId").HasColumnType("int");b.Property<int>("ServiceId").HasColumnType("int");b.Property<int>("DurationDays").HasColumnType("int");b.Property<int>("Status").HasColumnType("int");b.Property<DateTime>("StartsOn").HasColumnType("datetime2");b.Property<DateTime>("EndsOn").HasColumnType("datetime2");b.Property<DateTime>("CreatedOn").HasColumnType("datetime2");b.Property<int?>("OrderId").HasColumnType("int");b.Property<int?>("AreaId").HasColumnType("int");b.Property<int?>("ReviewedByUserId").HasColumnType("int");b.Property<DateTime?>("ReviewedOn").HasColumnType("datetime2");b.Property<DateTime?>("LastRenewedOn").HasColumnType("datetime2");b.Property<byte[]>("RowVersion").IsConcurrencyToken().ValueGeneratedOnAddOrUpdate().HasColumnType("rowversion");b.HasIndex("ClientId");b.HasIndex("Status","StartsOn","EndsOn");b.ToTable("AdvertisingRequests");});
+modelBuilder.Entity("AswaqnaDAL.Models.ProjectUnit",b=>{b.Property<int>("Id").ValueGeneratedOnAdd().HasColumnType("int").HasAnnotation("SqlServer:ValueGenerationStrategy",SqlServerValueGenerationStrategy.IdentityColumn);b.Property<int>("AdvertisingRequestId").HasColumnType("int");b.Property<int>("OrderId").HasColumnType("int");b.HasKey("Id");b.HasIndex("AdvertisingRequestId","OrderId").IsUnique();b.ToTable("ProjectUnits");});
+modelBuilder.Entity("AswaqnaDAL.Models.ListingView", b=>{b.Property<long>("Id").ValueGeneratedOnAdd().HasColumnType("bigint").HasAnnotation("SqlServer:ValueGenerationStrategy",SqlServerValueGenerationStrategy.IdentityColumn);b.Property<int>("OrderId").HasColumnType("int");b.Property<DateTime>("Day").HasColumnType("date");b.Property<string>("VisitorKey").IsRequired().HasMaxLength(64).HasColumnType("nvarchar(64)");b.HasKey("Id");b.HasIndex("Day");b.HasIndex("OrderId","Day","VisitorKey").IsUnique();b.ToTable("ListingViews");});
             modelBuilder.Entity("AswaqnaDAL.Models.ClientType", b =>
                 {
                     b.Property<int>("Id").ValueGeneratedOnAdd().HasColumnType("int")
@@ -379,6 +382,8 @@ namespace AswaqnaDAL.Migrations
 
             modelBuilder.Entity("AswaqnaDAL.Models.CLientFeatureSubscription", b =>
                 {
+ b.Property<int>("ProjectLimit").HasColumnType("int");b.Property<int>("MonthlyHomepageCredits").HasColumnType("int");
+
                     b.Property<int>("ID")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("int")
@@ -492,6 +497,8 @@ namespace AswaqnaDAL.Migrations
 
             modelBuilder.Entity("AswaqnaDAL.Models.Clients", b =>
                 {
+ b.Property<int?>("AccountManagerUserId").HasColumnType("int");
+
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("int")
@@ -656,6 +663,8 @@ namespace AswaqnaDAL.Migrations
 
             modelBuilder.Entity("AswaqnaDAL.Models.FetureSubscription", b =>
                 {
+ b.Property<int>("ProjectLimit").HasColumnType("int");b.Property<int>("MonthlyHomepageCredits").HasColumnType("int");
+
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("int")

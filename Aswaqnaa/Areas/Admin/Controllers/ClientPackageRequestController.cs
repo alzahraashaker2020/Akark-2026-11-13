@@ -21,7 +21,7 @@ namespace Aswaqnaa.Areas.Admin.Controllers
         private int? OwnerClientId()=>users.Resolve(UserId)?.IsOwner==true?users.Resolve(UserId).Client.Id:(int?)null;
         public IActionResult Index(int page=1){var owner=OwnerClientId();if(!User.IsInRole("Admin") && !owner.HasValue)return NotFound();page=Math.Max(1,Math.Min(page,100000));var rows=requests.List(User.IsInRole("Admin")?null:owner).OrderByDescending(r=>r.Id).Skip((page-1)*25).Take(26).ToList();ViewBag.Page=page;ViewBag.HasNext=rows.Count>25;return View(rows.Take(25).ToList());}
         [Authorize(Roles="Client"),HttpGet]
-        public IActionResult Create(){var id=OwnerClientId();if(!id.HasValue)return NotFound();var model=new ClientPackageRequestViewModel();Prepare(model,id.Value);return View(model);}
+        public IActionResult Create(int? planId=null){var id=OwnerClientId();if(!id.HasValue)return NotFound();var model=new ClientPackageRequestViewModel{PlanId=planId??0};Prepare(model,id.Value);if(!model.Plans.Any(p=>p.Id==model.PlanId))model.PlanId=0;return View(model);}
         [Authorize(Roles="Client"),HttpPost,ValidateAntiForgeryToken]
         public IActionResult Create([Bind("PlanId,BillingPeriodMonths,QuotedPrice,QuotedTax,QuotedCurrency,OperationKey")]ClientPackageRequestViewModel model)
         {

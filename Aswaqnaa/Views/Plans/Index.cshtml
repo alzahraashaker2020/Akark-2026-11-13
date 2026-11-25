@@ -1,0 +1,5 @@
+﻿@using AswaqnaDAL.Resources
+@model AswaqnaDAL.ViewModels.PackageCardsViewModel
+@{ViewData["Title"]=Labels.PackagePlans;}
+<section class="container bf-home-section bf-packages"><header class="bf-page-head"><div><h1>@Labels.PackagePlans</h1><p>@Labels.AnnualSaving</p></div><a class="bf-button" href="@Aswaqnaa.Help.PortalLogin.AddPropertyUrl(User)">@Labels.AddYourProperty</a></header><partial name="~/Views/Shared/_PackageCards.cshtml" model="Model"/><partial name="~/Views/Shared/_PlanComparison.cshtml" model="Model"/></section>
+@section Scripts{<script src="~/js/packages.js" asp-append-version="true"></script>}

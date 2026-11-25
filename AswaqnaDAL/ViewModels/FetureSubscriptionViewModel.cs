@@ -1,4 +1,4 @@
-using System.ComponentModel.DataAnnotations;
+﻿using System.ComponentModel.DataAnnotations;
 using AswaqnaDAL.Resources;
 namespace AswaqnaDAL.ViewModels
 {
@@ -41,6 +41,8 @@ namespace AswaqnaDAL.ViewModels
         public int TeamMembersLimit { get; set; } = 1;
         [Display(Name = nameof(Labels.MonthlyPromotionCredits), ResourceType = typeof(Labels))]
         [Range(0, 1000000, ErrorMessageResourceType = typeof(ValidationMessages), ErrorMessageResourceName = nameof(ValidationMessages.PackageRange))]
+        public int ProjectLimit {get;set;}
+        public int MonthlyHomepageCredits {get;set;}
         public int MonthlyPromotionCredits { get; set; } = 0;
         [Display(Name = nameof(Labels.MonthlyPrice), ResourceType = typeof(Labels))]
         [Range(typeof(decimal), "0", "1000000000", ErrorMessageResourceType = typeof(ValidationMessages), ErrorMessageResourceName = nameof(ValidationMessages.PackageRange))]

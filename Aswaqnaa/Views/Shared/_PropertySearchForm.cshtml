@@ -1,4 +1,4 @@
-@using AswaqnaDAL.Resources
+﻿@using AswaqnaDAL.Resources
 @model Aswaqnaa.Models.searchParams
 <form asp-controller="Home" asp-action="Details" method="get" class="bf-home-search bf-search-filter-form" data-property-search data-all="@Labels.BrandAll" data-error="@Labels.BrandLoadError" data-city-url="@Url.Action("GetCity","Login")" data-area-url="@Url.Action("GetArea","Login")" data-product-url="@Url.Action("GetProudct","Login")">
 <div asp-validation-summary="All" class="text-danger bf-search-errors" role="alert"></div>
@@ -11,5 +11,5 @@
 <label for="IdProudct">@Labels.BrandPropertyType<select asp-for="Product_Id" id="IdProudct" asp-items="ViewBag.Products"><option value="">@Labels.BrandAll</option></select></label>
 <label for="MinPrice">@Labels.BrandMinPrice<input type="number" name="MinPrice" id="MinPrice" value="@Model.MinPrice" min="0" step="any" placeholder="@Labels.BrandOptional" /></label>
 <label for="MaxPrice">@Labels.BrandMaxPrice<input type="number" name="MaxPrice" id="MaxPrice" value="@Model.MaxPrice" min="0" step="any" placeholder="@Labels.BrandOptional" /></label>
-<div class="bf-search-actions"><p data-search-status role="status" aria-live="polite"></p><button type="submit" class="bf-brand-button">@Labels.BrandSearch</button></div>
+<label>@Labels.SearchSort<select asp-for="Sort"><option value="newest">@Labels.NewestFirst</option><option value="price-asc">@Labels.PriceAscending</option><option value="price-desc">@Labels.PriceDescending</option></select></label><div class="bf-search-actions"><p data-search-status role="status" aria-live="polite"></p><button type="submit" class="bf-brand-button">@Labels.BrandSearch</button></div>
 </form>

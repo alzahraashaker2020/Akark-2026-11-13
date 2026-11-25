@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Linq;
 using AswaqnaBLL.IRepository;
 using AswaqnaDAL.Models;
@@ -55,6 +55,7 @@ namespace Aswaqnaa.Areas.Admin.Controllers
         }
         private void ValidatePlan(FetureSubscriptionViewModel model)
         {
+            if(model.ProjectLimit<0||model.ProjectLimit>1000||model.MonthlyHomepageCredits<0||model.MonthlyHomepageCredits>1000)ModelState.AddModelError("",Labels.ServiceInvalid);
             if(!subscrip.List().Any(s=>s.Id==model.Id_Subscriptiontype))ModelState.AddModelError(nameof(model.Id_Subscriptiontype),ValidationMessages.PackageClassificationInvalid);
             if(model.IsDefaultFree && (!model.State || model.MonthlyPrice!=0 || model.QuarterlyPrice!=0 || model.AnnualPrice!=0 || model.MonthlyPromotionCredits!=0))ModelState.AddModelError(string.Empty,ValidationMessages.PackageFreeInvalid);
             if(future.List().Any(p=>p.Id!=model.Id && (string.Equals(p.Name,model.Name?.Trim(),StringComparison.OrdinalIgnoreCase) || (!string.IsNullOrEmpty(p.NameEn) && string.Equals(p.NameEn,model.NameEn?.Trim(),StringComparison.OrdinalIgnoreCase)))))ModelState.AddModelError(string.Empty,ValidationMessages.PackageDuplicate);
@@ -78,7 +79,7 @@ namespace Aswaqnaa.Areas.Admin.Controllers
             entity.ListingDurationDays=model.ListingDurationDays;
             entity.MaxImages=model.MaxImages;
             entity.TeamMembersLimit=model.TeamMembersLimit;
-            entity.MonthlyPromotionCredits=model.MonthlyPromotionCredits;
+            entity.MonthlyPromotionCredits=model.MonthlyPromotionCredits;entity.ProjectLimit=model.ProjectLimit;entity.MonthlyHomepageCredits=model.MonthlyHomepageCredits;
             entity.MonthlyPrice=model.MonthlyPrice;
             entity.QuarterlyPrice=model.QuarterlyPrice;
             entity.AnnualPrice=model.AnnualPrice;
@@ -104,7 +105,7 @@ namespace Aswaqnaa.Areas.Admin.Controllers
             ListingDurationDays=plan.ListingDurationDays,
             MaxImages=plan.MaxImages,
             TeamMembersLimit=plan.TeamMembersLimit,
-            MonthlyPromotionCredits=plan.MonthlyPromotionCredits,
+            MonthlyPromotionCredits=plan.MonthlyPromotionCredits,ProjectLimit=plan.ProjectLimit,MonthlyHomepageCredits=plan.MonthlyHomepageCredits,
             MonthlyPrice=plan.MonthlyPrice,
             QuarterlyPrice=plan.QuarterlyPrice,
             AnnualPrice=plan.AnnualPrice,

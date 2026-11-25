@@ -16,6 +16,9 @@ namespace AswaqnaDAL.Models
         {
         }
 
+        public virtual DbSet<ProjectUnit> ProjectUnits {get;set;}
+        public virtual DbSet<AdvertisingService> AdvertisingServices {get;set;}
+        public virtual DbSet<AdvertisingRequest> AdvertisingRequests {get;set;}
         public virtual DbSet<ListingView> ListingViews {get;set;}
         public virtual DbSet<SiteContactSettings> SiteContactSettings { get; set; }
         public virtual DbSet<Categories> Categories { get; set; }
@@ -75,6 +78,9 @@ namespace AswaqnaDAL.Models
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
+            modelBuilder.Entity<ProjectUnit>(b=>{b.HasIndex(u=>new{u.AdvertisingRequestId,u.OrderId}).IsUnique();});
+            modelBuilder.Entity<AdvertisingService>(b=>{b.Property(s=>s.Price).HasPrecision(18,2);});
+            modelBuilder.Entity<AdvertisingRequest>(b=>{b.Property(s=>s.Price).HasPrecision(18,2);b.HasIndex(s=>new{s.Status,s.StartsOn,s.EndsOn});b.HasIndex(s=>s.ClientId);});
             modelBuilder.Entity<ListingView>(b=>{b.Property(v=>v.VisitorKey).HasMaxLength(64).IsRequired();b.Property(v=>v.Day).HasColumnType("date");b.HasIndex(v=>new{v.OrderId,v.Day,v.VisitorKey}).IsUnique();b.HasIndex(v=>v.Day);});
       
             modelBuilder.Entity<PromotionProduct>(entity =>

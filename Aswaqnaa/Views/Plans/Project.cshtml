@@ -1,0 +1,4 @@
+﻿@using AswaqnaDAL.Resources
+@model IEnumerable<AswaqnaDAL.ViewModels.OrderViewModel>
+@{var c=(AswaqnaDAL.Models.AdvertisingRequest)ViewBag.Campaign;ViewData["Title"]=c.ServiceName;}
+<section class="container bf-home-section"><span class="bf-pill">@Labels.Sponsored</span><h1>@c.ServiceName</h1><p>@c.Brief</p>@if(c.ImageName!=null){<img src="@Url.Content("~/images/campaigns/"+System.IO.Path.GetFileName(c.ImageName))" alt="@c.ServiceName" style="max-width:100%;max-height:400px;object-fit:contain"/>}<h2>@Labels.ProjectUnits</h2><div class="row">@foreach(var unit in Model){<div class="col-lg-4 col-md-6"><partial name="~/Views/Shared/_PropertyCard.cshtml" model="unit"/></div>}</div></section>

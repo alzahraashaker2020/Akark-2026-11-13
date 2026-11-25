@@ -1,4 +1,4 @@
-@using AswaqnaDAL.Resources
+﻿@using AswaqnaDAL.Resources
 @using Aswaqnaa.Help
 @using System.Security.Claims
 @using System.Collections.Generic
@@ -19,7 +19,7 @@
   groups.Add((Labels.WorkspaceAccounts,"users",accounts));
   if(admin){
    groups.Add((Labels.WorkspaceDocuments,"file-text-o",new List<(string,string)>{("/Admin/DocumentType/Index",Labels.DocumentTypes),("/Admin/ClientTypeDocument/Index",Labels.DocumentRequirements),("/Admin/ClientDocumentReview/Index",Labels.DocumentReview)}));
-   groups.Add((Labels.WorkspacePlans,"diamond",new List<(string,string)>{("/Admin/FetureSubscription/Index",Labels.PackagePlans),("/Admin/ClientPackageRequest/Index",Labels.PackageUpgradeRequests),("/Admin/ClientSubscription/Assign",Labels.AssignPackage),("/Admin/PromotionProduct/Index",Labels.PromotionProducts),("/Admin/OrderPromotion/Index",Labels.PromotionHistory)}));
+   groups.Add((Labels.WorkspacePlans,"diamond",new List<(string,string)>{("/Admin/FetureSubscription/Index",Labels.PackagePlans),("/Admin/ClientPackageRequest/Index",Labels.PackageUpgradeRequests),("/Admin/Advertising/Index",Labels.ServicesAdmin),("/Admin/AccountSupport/Index",Labels.AccountSupport),("/Admin/ClientSubscription/Assign",Labels.AssignPackage),("/Admin/PromotionProduct/Index",Labels.PromotionProducts),("/Admin/OrderPromotion/Index",Labels.PromotionHistory)}));
    groups.Add((Labels.WorkspaceLocations,"map-marker",new List<(string,string)>{("/Admin/Governorates/Index",Labels.BrandGovernorate),("/Admin/Cites/Index",Labels.BrandCity),("/Admin/Area/Index",Labels.BrandArea)}));
    groups.Add((Labels.WorkspaceCatalog,"sliders",new List<(string,string)>{("/Admin/Category/Index",Labels.WorkspaceCategories),("/Admin/ProductOrService/Index",Labels.WorkspaceProducts),("/Admin/Field/Index",Labels.WorkspaceFields),("/Admin/ProductField/Index",Labels.WorkspaceProductFields)}));
   }
@@ -31,7 +31,7 @@
   if(owner || actor?.CanManageOrders==true)links.Add(("/Admin/Order/Create",Labels.WorkspaceNewListing));
   if(owner || actor?.CanManageInterests==true)links.Add(("/UserRequest",Labels.InterestTitle));
   groups.Add((Labels.WorkspaceListings,"building-o",links));
-  if(owner)groups.Add((Labels.WorkspacePlans,"diamond",new List<(string,string)>{("/Admin/ClientSubscription/Index",Labels.MySubscription),("/Admin/ClientPackageRequest/Index",Labels.PackageUpgradeRequests)}));
+  if(owner)groups.Add((Labels.WorkspacePlans,"diamond",new List<(string,string)>{("/Admin/ClientSubscription/Index",Labels.MySubscription),("/Admin/ClientPackageRequest/Index",Labels.PackageUpgradeRequests),("/Admin/Advertising/Index",Labels.ServicesAdmin),("/Admin/AccountSupport/Index",Labels.AccountSupport)}));
   groups.Add((Labels.WorkspaceAccounts,"users",new List<(string,string)>{("/Admin/ClientUser/Index",staff?Labels.TeamWelcome:Labels.ClientUsers)}));
   if(owner || actor?.CanManageDocuments==true)groups.Add((Labels.WorkspaceDocuments,"file-text-o",new List<(string,string)>{("/Admin/ClientDocument/Index",Labels.MerchantDocumentCenter)}));
  }

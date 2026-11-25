@@ -16,6 +16,8 @@ namespace AswaqnaDAL.ViewModels
         public bool IsFeatured { get; set; }
         public string MerchantTypeName { get; set; }
         public string MerchantTypeNameEn { get; set; }
+        public bool IsVerifiedAccount {get;set;}
+        public bool IsSponsored {get;set;}
         public long ListingViews {get;set;}
         public string AdvertiserPhone { get; set; }
         public int? SavedOrderId { get; set; }

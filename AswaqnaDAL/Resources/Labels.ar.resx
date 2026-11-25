@@ -284,4 +284,53 @@
 <data name="ListingViews" xml:space="preserve"><value>مشاهدات الإعلانات</value></data>
 <data name="ListingViewsToday" xml:space="preserve"><value>مشاهدات اليوم</value></data>
 <data name="ListingViewsHelp" xml:space="preserve"><value>تُحسب زيارة واحدة لكل متصفح وإعلان في اليوم بتوقيت UTC، باستثناء معاينة صاحب الإعلان والإدارة. يبدأ العد من تاريخ تركيب التحديث.</value></data>
+<data name="PlansCompare" xml:space="preserve"><value>مقارنة الباقات</value></data>
+<data name="PromotionsCatalog" xml:space="preserve"><value>التمييز والإعلانات</value></data>
+<data name="AnnualSaving" xml:space="preserve"><value>أسعار الدفع السنوي للباقات المدفوعة المقترحة تشمل خصم 15%.</value></data>
+<data name="CampaignRules" xml:space="preserve"><value>قواعد الظهور الممول</value></data>
+<data name="Sponsored" xml:space="preserve"><value>ممول</value></data>
+<data name="ServiceRequest" xml:space="preserve"><value>طلب الخدمة</value></data>
+<data name="ServicePrice" xml:space="preserve"><value>السعر بالجنيه المصري</value></data>
+<data name="ServiceDuration" xml:space="preserve"><value>المدة بالأيام</value></data>
+<data name="ServiceApprovalHelp" xml:space="preserve"><value>أرسل طلبك، ويبدأ التفعيل بعد مراجعة الإدارة وتأكيد الدفع وتوافر الموضع. حملات البريد والإشعارات تتطلب خدمة إرسال جاهزة وتنفيذًا صريحًا من الإدارة.</value></data>
+<data name="CampaignRulesText" xml:space="preserve"><value>المواضع المدفوعة تحمل شارة ممول وتُفصل عن النتائج العادية. التوثيق مستقل عن الدفع. تتناوب المواضع بين المعلنين المؤهلين بحد أقصى موضعين لكل معلن في الموضع الواحد، مع احترام الفلاتر وترتيب النتائج العادية.</value></data>
+<data name="ServicesAdmin" xml:space="preserve"><value>طلبات الخدمات الإعلانية</value></data>
+<data name="ServiceSubmitted" xml:space="preserve"><value>تم إرسال الطلب للمراجعة.</value></data>
+<data name="ServiceInvalid" xml:space="preserve"><value>راجع الخدمة والإعلان والتواريخ والسعر الحالي.</value></data>
+<data name="ServicePaid" xml:space="preserve"><value>تم تأكيد الدفع</value></data>
+<data name="ServiceReviewNote" xml:space="preserve"><value>ملاحظة المراجعة / مرجع الدفع</value></data>
+<data name="ServicePending" xml:space="preserve"><value>بانتظار المراجعة</value></data>
+<data name="ServiceActive" xml:space="preserve"><value>مقبول / مجدول</value></data>
+<data name="ServiceRejected" xml:space="preserve"><value>مرفوض</value></data>
+<data name="ServiceStopped" xml:space="preserve"><value>متوقف</value></data>
+<data name="ServiceStart" xml:space="preserve"><value>تاريخ البداية UTC</value></data>
+<data name="ServiceEnd" xml:space="preserve"><value>تاريخ النهاية UTC</value></data>
+<data name="ServiceListing" xml:space="preserve"><value>الإعلان عند الحاجة</value></data>
+<data name="ServiceMessage" xml:space="preserve"><value>تفاصيل الحملة / وصف المشروع</value></data>
+<data name="ServiceNoRequests" xml:space="preserve"><value>لا توجد طلبات خدمات إعلانية بعد.</value></data>
+<data name="ServiceApprove" xml:space="preserve"><value>قبول وتأكيد الدفع</value></data>
+<data name="ServiceReject" xml:space="preserve"><value>رفض الطلب</value></data>
+<data name="ServiceStop" xml:space="preserve"><value>إيقاف الحملة</value></data>
+<data name="ServiceOrder" xml:space="preserve"><value>الخدمة</value></data>
+<data name="ServiceCreate" xml:space="preserve"><value>طلب خدمة إعلانية جديد</value></data>
+<data name="PackageProjects" xml:space="preserve"><value>صفحات المشروعات</value></data>
+<data name="PackageHomepageCredits" xml:space="preserve"><value>ظهور بالرئيسية شهريًا</value></data>
+<data name="ProjectUnits" xml:space="preserve"><value>وحدات المشروع</value></data>
+<data name="CampaignImage" xml:space="preserve"><value>صورة الحملة PNG/JPG/WebP حتى 5 ميجابايت</value></data>
+<data name="ProjectUnitsHelp" xml:space="preserve"><value>ملف CSV بأرقام الإعلانات التابعة لهذا التاجر، رقم واحد في كل سطر، حتى 300 وحدة.</value></data>
+<data name="Upload" xml:space="preserve"><value>رفع</value></data>
+<data name="ServiceArea" xml:space="preserve"><value>المنطقة المستهدفة</value></data>
+<data name="VerifiedAccount" xml:space="preserve"><value>حساب موثق</value></data>
+<data name="SearchSort" xml:space="preserve"><value>ترتيب النتائج</value></data>
+<data name="PriceAscending" xml:space="preserve"><value>السعر من الأقل</value></data>
+<data name="PriceDescending" xml:space="preserve"><value>السعر من الأعلى</value></data>
+<data name="NewestFirst" xml:space="preserve"><value>الأحدث أولًا</value></data>
+<data name="CampaignPerSend" xml:space="preserve"><value>لكل إرسال</value></data>
+<data name="BulkImportDrafts" xml:space="preserve"><value>استيراد الوحدات كمسودات</value></data>
+<data name="BulkDraftHelp" xml:space="preserve"><value>الاستيراد ينشئ مسودات غير منشورة. أكمل الصور وتفاصيل العقار ثم فعّل الإعلان من لوحة التاجر.</value></data>
+<data name="SearchDiversityHelp" xml:space="preserve"><value>للتنوع، تظهر نتيجتان بحد أقصى لكل معلن في الصفحة الأولى بالترتيب الافتراضي. باقي الإعلانات متاحة في الصفحات التالية، وفرز السعر يحتفظ بترتيبه الطبيعي.</value></data>
+<data name="AccountSupport" xml:space="preserve"><value>إدارة الحساب والدعم</value></data>
+<data name="AccountManager" xml:space="preserve"><value>مدير الحساب</value></data>
+<data name="ManagerNotAssigned" xml:space="preserve"><value>لم يتم تعيين مدير حساب بعد. تواصل مع دعم المنصة.</value></data>
+<data name="ManagerAssign" xml:space="preserve"><value>تعيين مدير الحساب</value></data>
 </root>

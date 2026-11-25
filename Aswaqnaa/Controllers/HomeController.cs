@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
@@ -87,12 +87,16 @@ namespace Aswaqnaa.Controllers
             var featured=repo.FeaturedOrders(at).AsNoTracking().OrderByDescending(o=>o.DateIn).ThenByDescending(o=>o.Id).Take(2).Select(PropertyCardQuery.Select(at)).ToList();
             var query=repo.VisibleOrders(at).AsNoTracking().Where(new Helper().GetPredecetListOrder());
             var total=query.Count();var number=Math.Clamp(page??1,1,Math.Max(1,(total+pageSize-1)/pageSize));
-            var items=query.OrderByDescending(o=>o.DateIn).ThenByDescending(o=>o.Id).Skip((number-1)*pageSize).Take(pageSize).Select(PropertyCardQuery.Select(at)).ToList();
+            featured=AdvertisingPlacement.Cards(db,query,new[]{"home","feature"}).Concat(featured).GroupBy(c=>c.Id).Select(g=>g.First()).Take(2).ToList();
+            var items=OrganicListingPage.Load(query,page??1,"newest",at,total,out var paginationTotal,featured);
+            number=Math.Clamp(page??1,1,Math.Max(1,(paginationTotal+pageSize-1)/pageSize));ViewBag.ActualResultCount=total;
+
+            featured=featured.Where(c=>!items.Any(i=>i.Id==c.Id)).ToList();
             PropertyCardQuery.Complete(db,items.Concat(featured));ViewBag.FeaturedOrder=featured;BindSavedCards(items.Concat(featured));
-            return View(new HomeViewModel{OrderList=new StaticPagedList<OrderViewModel>(items,number,pageSize,total)});
+            return View(new HomeViewModel{OrderList=new StaticPagedList<OrderViewModel>(items,number,pageSize,paginationTotal)});
         }
         [HttpGet]
-        public IActionResult Details(int? Country_Id,int? Gover_Id,int? city_Id,int? Area_Id,int? Category_Id,int? Product_Id,int? Type_Id,string MinPrice,string MaxPrice,int? page)
+        public IActionResult Details(int? Country_Id,int? Gover_Id,int? city_Id,int? Area_Id,int? Category_Id,int? Product_Id,int? Type_Id,string MinPrice,string MaxPrice,int? page,string Sort=null)
         {
             const int pageSize=9;
             MinPrice=SearchPrice(MinPrice,out var minValid);MaxPrice=SearchPrice(MaxPrice,out var maxValid);
@@ -103,7 +107,8 @@ namespace Aswaqnaa.Controllers
             // Accept old bookmarked links without forwarding their artificial maximum-price sentinel.
             if(max==double.MaxValue){max=null;MaxPrice=null;}
             if(min.HasValue&&max.HasValue&&min>max)ModelState.AddModelError(nameof(MaxPrice),AswaqnaDAL.Resources.ValidationMessages.PropertyPriceRangeInvalid);
-            var filters=new searchParams{Country_Id=Country_Id,Gover_Id=Gover_Id,Area_Id=Area_Id,city_Id=city_Id,Category_Id=Category_Id,Product_Id=Product_Id,Type_Id=Type_Id,MinPrice=MinPrice,MaxPrice=MaxPrice};
+            Sort=new[]{"price-asc","price-desc"}.Contains(Sort)?Sort:"newest";
+            var filters=new searchParams{Sort=Sort,Country_Id=Country_Id,Gover_Id=Gover_Id,Area_Id=Area_Id,city_Id=city_Id,Category_Id=Category_Id,Product_Id=Product_Id,Type_Id=Type_Id,MinPrice=MinPrice,MaxPrice=MaxPrice};
             ViewBag.SearchPrms=filters;SearchLookups(filters);
             var at=DateTime.UtcNow;var repo=new ClientSubscriptionRepository(db);
             var query=repo.VisibleOrders(at).AsNoTracking().Where(o=>o.Areaes.City.Governorates.CountryID==(Country_Id??1));
@@ -117,11 +122,15 @@ namespace Aswaqnaa.Controllers
             if(max.HasValue)query=query.Where(o=>o.Value<=max.Value);
             if(!ModelState.IsValid)query=query.Where(o=>false);
             var total=query.Count();var number=Math.Clamp(page??1,1,Math.Max(1,(total+pageSize-1)/pageSize));
-            var rows=query.OrderByDescending(o=>o.DateIn).ThenByDescending(o=>o.Id).Skip((number-1)*pageSize).Take(pageSize).Select(PropertyCardQuery.Select(at)).ToList();
+            var sorted=Sort=="price-asc"?query.OrderBy(o=>o.Value).ThenByDescending(o=>o.Id):Sort=="price-desc"?query.OrderByDescending(o=>o.Value).ThenByDescending(o=>o.Id):query.OrderByDescending(o=>o.DateIn).ThenByDescending(o=>o.Id);
+            var paid=AdvertisingPlacement.Cards(db,query,new[]{"top","area","feature"});
+            if(paid.Count<2){var paidIds=paid.Select(c=>c.Id).ToList();paid.AddRange(query.Where(o=>!paidIds.Contains(o.Id)&&o.OrderPromotions.Any(p=>p.StoppedOn==null&&p.StartsOn<=at&&p.EndsOn>at&&p.AccessEndsOn>at)).OrderByDescending(o=>o.DateIn).ThenByDescending(o=>o.Id).Take(2-paid.Count).Select(PropertyCardQuery.Select(at)).ToList());}
+            var rows=OrganicListingPage.Load(query,page??1,Sort,at,total,out var paginationTotal,paid);
+            number=Math.Clamp(page??1,1,Math.Max(1,(paginationTotal+pageSize-1)/pageSize));ViewBag.ActualResultCount=total;
             var ids=rows.Select(o=>o.Id).ToList();
-            var featured=query.Where(o=>!ids.Contains(o.Id)&&o.OrderPromotions.Any(p=>p.StoppedOn==null&&p.StartsOn<=at&&p.EndsOn>at&&p.AccessEndsOn>at)).OrderByDescending(o=>o.DateIn).ThenByDescending(o=>o.Id).Take(2).Select(PropertyCardQuery.Select(at)).ToList();
+            var featured=paid.Where(c=>!rows.Any(r=>r.Id==c.Id)).ToList();
             PropertyCardQuery.Complete(db,rows.Concat(featured));ViewBag.FeaturedOrder=featured;BindSavedCards(rows.Concat(featured));
-            return View(new HomeViewModel{OrderList=new StaticPagedList<OrderViewModel>(rows,number,pageSize,total)});
+            return View(new HomeViewModel{OrderList=new StaticPagedList<OrderViewModel>(rows,number,pageSize,paginationTotal)});
         }
 
         [HttpGet]

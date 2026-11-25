@@ -9,6 +9,7 @@
     <a class="bf-property-photo" asp-controller="Home" asp-action="SingleDetails" asp-route-id="@Model.Id" aria-label="@Model.Title">
         <img data-property-image src="@Url.Action("Thumbnail","PropertyImage",new{name=Model.UrlImag})" alt="@Model.Title" loading="lazy" width="640" height="420" />
         <span class="bf-property-tags">
+            @if(Model.IsSponsored || Model.IsFeatured){<span class="bf-featured-badge">@Labels.Sponsored</span>}
             @if (Model.IsFeatured)
             {
                 <span class="bf-featured-badge" data-featured-until="@Model.FeaturedUntil?.ToString("O", CultureInfo.InvariantCulture)"><i class="fa fa-star" aria-hidden="true"></i> @Labels.PromotionBadge</span>
@@ -46,7 +47,7 @@
         <div class="bf-card-contact"><a href="tel:+@Model.AdvertiserPhone"><i class="fa fa-phone" aria-hidden="true"></i> @Labels.PropertyCall</a><a href="@("https://wa.me/"+Model.AdvertiserPhone+"?text="+Uri.EscapeDataString(message))" target="_blank" rel="noopener noreferrer"><i class="fa fa-whatsapp" aria-hidden="true"></i> @Labels.PropertyWhatsApp</a></div>
     }
     <footer class="bf-property-footer">
-        <div class="bf-property-advertiser"><i class="fa fa-user-o" aria-hidden="true"></i><div><small>@Labels.PropertyAdvertiser</small><span>@Model.User_Name @if(!string.IsNullOrWhiteSpace(Model.MerchantTypeName)){<small class="bf-merchant-type">· @(CultureInfo.CurrentUICulture.TwoLetterISOLanguageName=="ar"?Model.MerchantTypeName:Model.MerchantTypeNameEn)</small>}</span></div></div>
+        <div class="bf-property-advertiser"><i class="fa fa-user-o" aria-hidden="true"></i><div><small>@Labels.PropertyAdvertiser</small>@if(Model.IsVerifiedAccount){<small class="bf-pill">✓ @Labels.VerifiedAccount</small>}<span>@Model.User_Name @if(!string.IsNullOrWhiteSpace(Model.MerchantTypeName)){<small class="bf-merchant-type">· @(CultureInfo.CurrentUICulture.TwoLetterISOLanguageName=="ar"?Model.MerchantTypeName:Model.MerchantTypeNameEn)</small>}</span></div></div>
         <a class="bf-property-details" asp-controller="Home" asp-action="SingleDetails" asp-route-id="@Model.Id">@Labels.PropertyViewDetails <span aria-hidden="true">‹</span></a>
     </footer>
 </article>
