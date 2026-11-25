@@ -1,4 +1,4 @@
-﻿@using AswaqnaDAL.Resources
+@using AswaqnaDAL.Resources
 @model AswaqnaDAL.ViewModels.UserEditProfileViewModel
 
 @{
@@ -15,7 +15,7 @@ dumyimge = Model.ExistingImagePath ?? dumyimge;
 <hr />
 <div class="row">
     <div class="col-md-6">
-        <form asp-action="EditUserProfile" enctype="multipart/form-data">
+        <form asp-action="EditUserProfile" method="post" enctype="multipart/form-data">
             <div asp-validation-summary="ModelOnly" class="text-danger"></div>
             
             <div class="form-group">
@@ -65,21 +65,8 @@ dumyimge = Model.ExistingImagePath ?? dumyimge;
                 </div>
             </div>
             <br />
-            <div class="form-row">
-
-                <label asp-for="Image" class="control-label col-sm-2 text-secondary">@Labels.SecurityProfileImage</label>
-                <div>
-                    <img asp-for="Image" src="~/images/@dumyimge" asp-append-version="true" width="100px" height="80px" />
-                </div>
-                <span asp-validation-for="Image" class="text-danger"></span>
-            </div>
-                <br />
-                <div class="custom-file">
-                    <input asp-for="Image" class="form-control  custom-file-input" />
-                    <label class="custom-file-label">@Labels.SecurityProfileImage</label>
-                </div>
-
-
+            <partial name="~/Views/Shared/_ProfileImageUpload.cshtml" model="@(Model.ExistingImagePath ?? string.Empty)" />
+            <span asp-validation-for="Image" class="text-danger"></span>
 
             <div class="form-group">
                 <input type="submit" value="@Labels.Save" class="btn btn-info " />

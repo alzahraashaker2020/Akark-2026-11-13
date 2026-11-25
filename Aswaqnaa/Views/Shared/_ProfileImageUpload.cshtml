@@ -1,0 +1,6 @@
+@using AswaqnaDAL.Resources
+@model string
+<div class="bf-profile-upload" data-profile-upload>
+    <div class="bf-profile-preview"><span aria-hidden="true">@await Html.PartialAsync("_PromotionIcon", "building")</span><img data-profile-preview src="@(string.IsNullOrWhiteSpace(Model)?null:Url.Action("Thumbnail","PropertyImage",new{area="",name=Model}))" alt="@Labels.AdvertiserImage" hidden="@(string.IsNullOrWhiteSpace(Model))" width="96" height="96" /></div>
+    <div class="bf-field"><label for="Image">@Labels.AdvertiserImage</label><input id="Image" name="Image" type="file" accept="image/jpeg,image/png,image/webp" class="form-control" data-profile-file aria-describedby="profile-image-help"/><p id="profile-image-help" class="bf-note">@Labels.AdvertiserImageHelp</p></div>
+</div>

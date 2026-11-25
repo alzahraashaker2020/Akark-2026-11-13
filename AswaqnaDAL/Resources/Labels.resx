@@ -1,4 +1,4 @@
-﻿<root>
+<root>
   <resheader name="resmimetype">
     <value>text/microsoft-resx</value>
   </resheader>
@@ -336,4 +336,6 @@
 <data name="AccountManager" xml:space="preserve"><value>Account manager</value></data>
 <data name="ManagerNotAssigned" xml:space="preserve"><value>An account manager has not been assigned yet. Contact platform support.</value></data>
 <data name="ManagerAssign" xml:space="preserve"><value>Assign account manager</value></data>
+<data name="AdvertiserImage" xml:space="preserve"><value>Profile photo or logo</value></data>
+<data name="AdvertiserImageHelp" xml:space="preserve"><value>Optional: JPG, PNG or WebP, up to 5 MB. Shown beside your name on listings. You can change it from My profile after signing in.</value></data>
 </root>

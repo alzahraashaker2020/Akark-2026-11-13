@@ -1,4 +1,4 @@
-﻿@model AswaqnaDAL.ViewModels.OrderViewModel
+@model AswaqnaDAL.ViewModels.OrderViewModel
 
 @{
     ViewData["Title"] = Model.Title;
@@ -166,7 +166,7 @@
                     <!--Client Card INFO-->
                     <div class="card">
                         <div class="card-header text-center">
-                            <i class="bi bi-person-circle" style="font-size: 2rem; color:Highlight; display:inline-block;"></i>
+                            @await Html.PartialAsync("_AdvertiserAvatar",Model.AdvertiserImage ?? string.Empty)
                             <span style="vertical-align:-6px">@Model.User_Name</span>
                         </div>
 

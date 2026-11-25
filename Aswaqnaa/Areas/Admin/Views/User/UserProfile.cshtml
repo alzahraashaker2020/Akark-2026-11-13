@@ -1,4 +1,4 @@
-﻿@model AswaqnaDAL.Models.AppUsers
+@model AswaqnaDAL.Models.AppUsers
 
 @{ ViewData["Title"] = "بياناتى";
     var dumyimge = "noimgs.png"; }
@@ -33,7 +33,7 @@
         </div>
 
         <div class="col-md-4">
-            <img src="/images/@dumyimge" class="card-img img-thumbnail" alt="التاجر">
+            <div class="bf-profile-current">@await Html.PartialAsync("~/Views/Shared/_AdvertiserAvatar.cshtml",Model.Image ?? string.Empty)</div>
         </div>
 
 

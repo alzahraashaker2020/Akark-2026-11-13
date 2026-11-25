@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Linq.Expressions;
@@ -23,6 +23,7 @@ namespace Aswaqnaa.Help
                 Title=o.Title,Description=o.Description,Value=o.Value,DateIn=o.DateIn,DateOut=o.DateOut,State=o.State,
                 lat=o.Latute,longu=o.Longute,User_Id=o.User_Id,
                 User_Name=o.AppUsers.RealName==null || o.AppUsers.RealName==""?o.AppUsers.UserName:o.AppUsers.RealName,
+                AdvertiserImage=o.AppUsers.Image,
                 AdvertiserPhone=o.AppUsers.RoleId==2 && o.AppUsers.State==true?o.AppUsers.Phone:null,
                 UrlImag=o.Image_Orders.Where(i=>i.Primery).OrderBy(i=>i.Id).Select(i=>i.Url).FirstOrDefault()??"noimgs.png",
                 PhotoCount=o.Image_Orders.Count(),
@@ -39,8 +40,8 @@ namespace Aswaqnaa.Help
             var documents=db.ClientDocuments.AsNoTracking().Where(d=>clientIds.Contains(d.ClientId)).Select(d=>new{d.ClientId,d.ClientTypeDocumentId,d.Status,d.ReviewedByUserId,d.ExpiryDate,d.Version}).ToList().GroupBy(d=>new{d.ClientId,d.ClientTypeDocumentId}).Select(g=>g.OrderByDescending(d=>d.Version).First()).ToList();
             var clientTypes=db.Clients.Where(c=>clientIds.Contains(c.Id)).Select(c=>new{c.Id,c.ClientTypeId}).ToDictionary(c=>c.Id,c=>c.ClientTypeId);
             foreach(var card in cards){if(!card.ClientId.HasValue||!clientTypes.TryGetValue(card.ClientId.Value,out var typeId))continue;var required=verifiedTypes.Where(r=>r.ClientTypeId==typeId).ToList();card.IsVerifiedAccount=required.Count>0&&required.All(r=>documents.Any(d=>d.ClientId==card.ClientId&&d.ClientTypeDocumentId==r.Id&&d.Status==1&&d.ReviewedByUserId!=null&&(d.ExpiryDate==null||d.ExpiryDate>=DateTime.UtcNow.Date)));}
-            var types=db.Clients.AsNoTracking().Where(c=>clientIds.Contains(c.Id)).Select(c=>new{c.Id,Name=c.ClientType.Name,NameEn=c.ClientType.NameEn}).ToDictionary(c=>c.Id);
-            foreach(var card in cards)if(card.ClientId.HasValue && types.TryGetValue(card.ClientId.Value,out var type)){card.MerchantTypeName=type.Name;card.MerchantTypeNameEn=type.NameEn;}
+            var types=db.Clients.AsNoTracking().Where(c=>clientIds.Contains(c.Id)).Select(c=>new{c.Id,Name=c.ClientType.Name,NameEn=c.ClientType.NameEn,Image=c.User.Image}).ToDictionary(c=>c.Id);
+            foreach(var card in cards)if(card.ClientId.HasValue && types.TryGetValue(card.ClientId.Value,out var type)){card.AdvertiserImage=type.Image;card.MerchantTypeName=type.Name;card.MerchantTypeNameEn=type.NameEn;}
             var now=DateTime.UtcNow;
             var paid=db.AdvertisingRequests.AsNoTracking().Where(r=>r.OrderId.HasValue&&ids.Contains(r.OrderId.Value)&&r.Status==1&&r.StartsOn<=now&&r.EndsOn>now&&new[]{"feature","top","area","home"}.Contains(r.Kind)).Select(r=>new{Id=r.OrderId.Value,r.EndsOn}).ToList().GroupBy(r=>r.Id).ToDictionary(g=>g.Key,g=>g.Max(r=>r.EndsOn));
             foreach(var card in cards)if(paid.TryGetValue(card.Id,out var end)){card.IsSponsored=true;card.IsFeatured=true;if(!card.FeaturedUntil.HasValue||end>card.FeaturedUntil)card.FeaturedUntil=end;}

@@ -1,4 +1,4 @@
-﻿using System.Globalization;
+using System.Globalization;
 using System.Resources;
 
 namespace AswaqnaDAL.Resources
@@ -107,6 +107,8 @@ namespace AswaqnaDAL.Resources
         public static string Edit => ResourceManager.GetString(nameof(Edit), CultureInfo.CurrentUICulture);
         public static string Details => ResourceManager.GetString(nameof(Details), CultureInfo.CurrentUICulture);
         public static string Deactivate => ResourceManager.GetString(nameof(Deactivate), CultureInfo.CurrentUICulture);
+        public static string AdvertiserImage => ResourceManager.GetString(nameof(AdvertiserImage), CultureInfo.CurrentUICulture);
+        public static string AdvertiserImageHelp => ResourceManager.GetString(nameof(AdvertiserImageHelp), CultureInfo.CurrentUICulture);
         public static string BackToList => ResourceManager.GetString(nameof(BackToList), CultureInfo.CurrentUICulture);
         public static string Actions => ResourceManager.GetString(nameof(Actions), CultureInfo.CurrentUICulture);
         public static string Active => ResourceManager.GetString(nameof(Active), CultureInfo.CurrentUICulture);

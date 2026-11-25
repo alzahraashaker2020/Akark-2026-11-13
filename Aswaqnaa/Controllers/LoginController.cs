@@ -1,4 +1,4 @@
-﻿using AswaqnaBLL.Repository;
+using AswaqnaBLL.Repository;
 using System.Globalization;
 using AswaqnaDAL.Resources;
 using Microsoft.AspNetCore.Mvc.Rendering;
@@ -91,7 +91,7 @@ namespace Aswaqnaa.Controllers
         [ValidateAntiForgeryToken]
         [RequestSizeLimit(110100480)]
         [RequestFormLimits(MultipartBodyLengthLimit=110100480)]
-        public async Task<IActionResult> CreatNewClient(ClientViewModel ClientModel,[FromServices] ClientDocumentStorage documentStorage)
+        public async Task<IActionResult> CreatNewClient(ClientViewModel ClientModel,[FromServices] ClientDocumentStorage documentStorage,[FromServices] AdvertiserImageStorage profileImages)
         {
             ClientModel.SubscrTypeByMonths = ClientModel.SubscrTypeByMonths ?? 1;
             PrepareClientForm(ClientModel.ClientTypeId,ClientModel.Documents);
@@ -103,17 +103,22 @@ namespace Aswaqnaa.Controllers
                 ModelState.AddModelError(nameof(ClientModel.Id_FetureSubscription), ValidationMessages.PackageSelectionInvalid);
             if (db.FetureSubscriptions.Any(p=>p.Id==ClientModel.Id_FetureSubscription && p.IsDefaultFree) && !db.ClientTypes.Any(t=>t.Id==ClientModel.ClientTypeId && t.State && t.AllowFreePlan))
                 ModelState.AddModelError(nameof(ClientModel.Id_FetureSubscription), Labels.FreePlanNotAllowed);
+            try { profileImages.Validate(ClientModel.Image); }
+            catch(System.ComponentModel.DataAnnotations.ValidationException ex) { ModelState.AddModelError(nameof(ClientModel.Image),ex.Message); }
             if (!ModelState.IsValid) return View(ClientModel);
             if (ModelState.IsValid)
             {
                 var stagedDocuments=new List<ClientDocument>();
+                string stagedImage=null;
                 try
                 {
                     using var transaction = db.Database.BeginTransaction(System.Data.IsolationLevel.Serializable);
                     stagedDocuments=await new MerchantRegistrationDocuments(db,documentStorage).Prepare(ClientModel.ClientTypeId.Value,ClientModel.Documents,HttpContext.RequestAborted);
+                    if(ClientModel.Image!=null) stagedImage=profileImages.Save(ClientModel.Image);
                     AppUsers User = new AppUsers
                     {
                         UserName = ClientModel.UserName,
+                        Image = stagedImage,
                         Email = ClientModel.Email,
                         Phone = ClientModel.Phone,
                         SubscrDate = DateTime.UtcNow.Date,
@@ -152,6 +157,7 @@ namespace Aswaqnaa.Controllers
                 catch (Exception ex)
                 {
                     documentStorage.Delete(stagedDocuments.SelectMany(d=>d.Files));
+                    if(stagedImage!=null)profileImages.Delete(new[]{stagedImage});
                     ModelState.AddModelError(string.Empty,ex is System.ComponentModel.DataAnnotations.ValidationException?ex.Message:Messages.SaveFailed);
                     return View(ClientModel);
                 }

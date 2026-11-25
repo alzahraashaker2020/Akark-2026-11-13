@@ -1,4 +1,4 @@
-﻿<root>
+<root>
   <resheader name="resmimetype">
     <value>text/microsoft-resx</value>
   </resheader>
@@ -333,4 +333,6 @@
 <data name="AccountManager" xml:space="preserve"><value>مدير الحساب</value></data>
 <data name="ManagerNotAssigned" xml:space="preserve"><value>لم يتم تعيين مدير حساب بعد. تواصل مع دعم المنصة.</value></data>
 <data name="ManagerAssign" xml:space="preserve"><value>تعيين مدير الحساب</value></data>
+<data name="AdvertiserImage" xml:space="preserve"><value>صورة شخصية أو لوجو</value></data>
+<data name="AdvertiserImageHelp" xml:space="preserve"><value>اختياري: JPG أو PNG أو WebP حتى 5 ميجابايت. هتظهر بجوار اسمك في الإعلانات، وتقدر تغيرها من بياناتي بعد تسجيل الدخول.</value></data>
 </root>

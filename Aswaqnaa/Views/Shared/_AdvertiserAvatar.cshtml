@@ -1,0 +1,2 @@
+@model string
+<span class="bf-advertiser-avatar"><span aria-hidden="true">@await Html.PartialAsync("_PromotionIcon", "building")</span>@if(!string.IsNullOrWhiteSpace(Model)){<img data-advertiser-avatar src="@Url.Action("Thumbnail","PropertyImage",new{area="",name=Model})" alt="" loading="lazy" width="48" height="48" />}</span>

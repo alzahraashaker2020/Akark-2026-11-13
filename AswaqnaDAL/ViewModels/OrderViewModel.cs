@@ -1,4 +1,4 @@
-﻿using AswaqnaDAL.Models;
+using AswaqnaDAL.Models;
 using Microsoft.AspNetCore.Http;
 using System;
 using System.Collections.Generic;
@@ -19,6 +19,7 @@ namespace AswaqnaDAL.ViewModels
         public bool IsVerifiedAccount {get;set;}
         public bool IsSponsored {get;set;}
         public long ListingViews {get;set;}
+        public string AdvertiserImage {get;set;}
         public string AdvertiserPhone { get; set; }
         public int? SavedOrderId { get; set; }
         public int PhotoCount { get; set; }

@@ -1,4 +1,4 @@
-﻿using Microsoft.AspNetCore.Authentication;
+using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Http;
 using Microsoft.EntityFrameworkCore;
 using System.Globalization;
@@ -262,7 +262,7 @@ namespace Aswaqnaa.Areas.Admin.Controllers
             return View(new UserEditProfileViewModel{Id=actor,UserName=user.UserName,Phone=user.Phone,Email=user.Email,ExistingImagePath=user.Image,Address=user.Address});
         }
         [HttpPost,ValidateAntiForgeryToken,RequestSizeLimit(6291456)]
-        public async Task<IActionResult> EditUserProfile([Bind("Id,UserName,Phone,Email,Address,Image")]UserEditProfileViewModel model,[FromServices]Aswaqnaa.Help.ListingImageStorage images)
+        public async Task<IActionResult> EditUserProfile([Bind("Id,UserName,Phone,Email,Address,Image")]UserEditProfileViewModel model,[FromServices]Aswaqnaa.Help.AdvertiserImageStorage images)
         {
             var actor=AccountActor();if(actor==0 || model.Id!=actor)return NotFound();
             var user=users.Find(actor);if(user==null)return NotFound();model.ExistingImagePath=user.Image;
@@ -272,7 +272,7 @@ namespace Aswaqnaa.Areas.Admin.Controllers
             string saved=null;var old=user.Image;var renamed=user.UserName!=name;
             try
             {
-                if(model.Image!=null){images.Validate(new[]{model.Image});saved=images.Save(model.Image);}
+                if(model.Image!=null){saved=images.Save(model.Image);}
                 user.UserName=name;user.Phone=model.Phone.Trim();user.Email=model.Email.Trim();user.Address=model.Address?.Trim();
                 if(saved!=null)user.Image=saved;users.Update(user);
             }

@@ -1,4 +1,4 @@
-﻿using Microsoft.AspNetCore.RateLimiting;
+using Microsoft.AspNetCore.RateLimiting;
 using System.Threading.RateLimiting;
 using System.Security.Claims;
 using Microsoft.AspNetCore.DataProtection;
@@ -154,6 +154,7 @@ namespace Aswaqnaa
             services.AddScoped<IClientDocumentRepository, ClientDocumentRepository>();
             services.AddScoped<IRepository<ClientUserRole>, ClientUserRoleRepository>();
             services.AddScoped<Aswaqnaa.Help.ListingImageStorage>();
+            services.AddScoped<Aswaqnaa.Help.AdvertiserImageStorage>();
             services.AddScoped<IClientSubscriptionRepository, ClientSubscriptionRepository>();
             services.AddScoped<IClientUserRepository, ClientUserRepository>();
             services.AddScoped<Aswaqnaa.Help.ClientUserAccessFilter>();
